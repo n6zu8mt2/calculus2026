@@ -993,3 +993,9 @@ table.d41-drop-table td.on { background: color-mix(in srgb, var(--accent) 12%, t
 /* 4.3(3) 速度ベクトル */
 #w-vel .panel.two { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) { #w-vel .readout .row { flex-wrap: wrap; row-gap: 2px; } #w-vel .readout .row > .tex { flex-basis: 100%; } }
+
+/* 節の解説動画（YouTube 埋め込み） */
+.lecture-video { margin: 18px 0 8px; }
+.lecture-video .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.lecture-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lecture-video .cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
