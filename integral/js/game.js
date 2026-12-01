@@ -2,7 +2,7 @@
  * 依存: assets/common.js (Lab), assets/plot.js, assets/game.js, diff/js/diff-common.js (Diff), integral/js/int-common.js (Int)
  * 色の約束: 関数 f = 青、面積の塗り = 青のうす塗り、置換した変数 = 金
  *
- *   1. 川とダムの地図：各節のチャレンジ（'5-1:game' … '5-9:game'）の★を読んで表示。★の合計でダムの水位が上がる
+ *   1. 川とダムの地図：各節のチャレンジ（'5-1:game' … '5-10:game'）の★を読んで表示。★の合計でダムの水位が上がる
  *   2. 総合ステージ「ダムを満たせ」（'5-range:game'、5ステージ）
  *   3. 章のバッジ「積分マスター」（'5-badge' に { master: 1 } を記録）
  */
@@ -28,7 +28,8 @@
     { key: '5-6:game', no: '5.6', name: '分解せよ', skill: '部分分数分解', id: 'w-game-pf', x: 318, y: 236 },
     { key: '5-7:game', no: '5.7', name: 'どのパターン？', skill: '三角関数の積分', id: 'w-game-pat', x: 262, y: 160 },
     { key: '5-8:game', no: '5.8', name: 'ワイングラスを作れ', skill: '回転体の体積', id: 'w-game-glass', x: 330, y: 92 },
-    { key: '5-9:game', no: '5.9', name: '有限か無限か', skill: '広義積分', id: 'w-game-imp', x: 420, y: 150 },
+    { key: '5-9:game', no: '5.9', name: '有限か無限か', skill: '広義積分', id: 'w-game-imp', x: 410, y: 162 },
+    { key: '5-10:game', no: '5.10', name: '近似値を当てろ', skill: '数値積分', id: 'w-game-nint', x: 480, y: 68 },
   ];
   SPOTS.forEach((s) => { s.href = s.key.split(':')[0] + '.html' + (s.id ? '#' + s.id : ''); });
   const MAXS = SPOTS.length * 15;

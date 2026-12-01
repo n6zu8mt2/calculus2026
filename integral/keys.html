@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-1.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-1.css?v=202612020205">
 </head>
 <body class="chapter calm keys-page">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -118,6 +119,7 @@
         <tr><th>①半角</th><td>$\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ で次数を下げる。$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$</td></tr>
         <tr><th>②積を和に</th><td>$\sin\alpha\cos\beta=\frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ など。$\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0\ (m\neq n)$</td></tr>
         <tr><th>③奇数乗</th><td>奇数乗から1つ取り出し、$t=\sin x$ か $t=\cos x$ で置換。両方偶数なら半角</td></tr>
+        <tr><th>$\sin^n,\ \cos^n$</th><td>部分積分の漸化式。ウォリス積分 $\displaystyle I_n=\int_0^{\pi/2}\sin^nx\,dx=\frac{n-1}{n}I_{n-2}$、$I_0=\frac\pi2,\ I_1=1$</td></tr>
         <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$、$\displaystyle\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx$</td></tr>
         <tr><th>⑤万能の置換</th><td>$t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2},\ \sin x=\dfrac{2t}{1+t^2},\ dx=\dfrac{2\,dt}{1+t^2}$（$C$ は積分定数）</td></tr>
         <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、メルカトル図法 $\int_0^\varphi\frac{d\varphi}{\cos\varphi}$</td></tr>
@@ -148,11 +150,23 @@
       </tbody></table></div>
     </div>
     </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-10.html">5.10数値積分：コンピュータで足す</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>数値積分</th><td>原始関数が式で書けない関数（$e^{-x^2}$、$\frac{\sin x}{x}$ など）は、分けた点での値を足して近似する</td></tr>
+        <tr><th>台形公式</th><td>$\dfrac{h}{2}\bigl\{f_0+2f_1+\cdots+2f_{n-1}+f_n\bigr\}$。誤差は $\dfrac1{n^2}$ に比例</td></tr>
+        <tr><th>シンプソン</th><td>$\dfrac{h}{3}\bigl\{f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n\bigr\}$（$n$ は偶数）。誤差は $\dfrac1{n^4}$ に比例</td></tr>
+        <tr><th>例</th><td>$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$、$\displaystyle\int_0^1e^{-x^2}\,dx\approx0.7468$</td></tr>
+        <tr><th>現実の話</th><td>ゲームの物理 $x\leftarrow x+v\Delta t$ は長方形の和（ずれは $\Delta t$ に比例）。加速度のずれ $\varepsilon$ は、位置では $\frac12\varepsilon t^2$ にふくらむ</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
 </main>
 </div>
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 覚えることのまとめ（tools/build.py で自動生成）</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
 </body>
 </html>

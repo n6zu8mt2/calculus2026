@@ -77,7 +77,8 @@
       // 1/2 より下の部分（動かない）
       I.fill(g, (x) => Math.min(f(x), 0.5), 0, PI, { alpha: 0.2 });
       g.line(0, 0.5, PI, 0.5, { color: c.muted, width: 1.4, dash: [6, 5] });
-      if (st.p >= 0.999) { ctx.save(); ctx.strokeStyle = c.primary; ctx.lineWidth = 2; ctx.strokeRect(g.X(0), g.Y(0.5), g.X(PI) - g.X(0), g.Y(0) - g.Y(0.5)); ctx.restore(); }
+      if (st.p >= 0.999) { ctx.save(); ctx.strokeStyle = c.primary; ctx.lineWidth = 2; ctx.strokeRect(g.X(0), g.Y(0.5), g.X(PI) - g.X(0), g.Y(0) - g.Y(0.5)); ctx.restore();
+        g.texPx('\\displaystyle\\int_0^{\\pi}' + F().tex + '\\,dx=\\frac{\\pi}{2}', g.X(PI / 2), g.Y(0.25), { align: 'center', size: 14, color: c.primary }); }
       // 動く山
       F().pieces.forEach(function (P) {
         const pts = [], n = 60;
@@ -119,7 +120,7 @@
       tex(root, 'sin', '\\sin x=' + fm(Math.sin(x), 4) + ',\\quad \\dfrac{2\\amber{t}}{1+\\amber{t}^2}=' + fm(2 * t / (1 + t2), 4));
       setHTML(R(root, 'how'), Math.abs(x) > 2.4
         ? '$x$ が $\\pi$ に近づくと、点 P は A に近づき、直線は縦に近づいて $t=\\tan\\frac x2$ はとても大きくなります（$x=\\pi$ では使えない）。'
-        : 'A での角（円周角）はいつも中心角 $x$ の半分。直線 AP が $Y$ 軸と交わる高さ（茶色）が $t=\\tan\\frac x2$ です。');
+        : 'A での角（円周角）はいつも中心角 $x$ の半分。直線 AP が $Y$ 軸と交わる高さ（緑）が $t=\\tan\\frac x2$ です。');
       plot.invalidate();
     }
     plot.draw = function (g) {
@@ -152,6 +153,57 @@
         g.tex('\\amber{t}', 0, t, { align: 'right', dx: -9, dy: t >= 0 ? -10 : 10, size: 16 });
       } else g.texPx('\\amber{t=' + fm(t, 2) + '}\\ ' + (t > 0 ? '\\uparrow' : '\\downarrow'), g.X(0) + 6, t > 0 ? 8 : g.h - 8, { align: 'left', valign: t > 0 ? 'top' : 'bottom', size: 14 });
       g.texPx('\\amber{Y=t(X+1)}', g.w - 8, g.h - 8, { align: 'right', valign: 'bottom', size: 14 });
+    };
+    update();
+  }
+
+  /* ==========================================================
+     5.7(3) ウォリス積分 I_n = ∫_0^{π/2} sinⁿx dx
+     ========================================================== */
+  function initWallis() {
+    const root = $id('w-wallis');
+    const st = { n: 4 };
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.12, xmax: PI / 2 + 0.12, ymin: -0.12, ymax: 1.15, ratio: [0.7, 0.42] });
+    const sn = slider(root.querySelector('.controls'), { tex: 'n', min: 0, max: 20, step: 1, value: st.n, color: 'primary', aria: '指数 n' });
+    sn.on((v) => { st.n = v; update(); });
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    function update() {
+      const n = st.n, even = n % 2 === 0;
+      let num = 1, den = 1; const fr = [];
+      for (let k = n; k >= 2; k -= 2) { num *= k - 1; den *= k; fr.push('\\dfrac{' + (k - 1) + '}{' + k + '}'); }
+      const g0 = gcd(num, den); num /= g0; den /= g0;
+      let res, val;
+      if (even) {
+        const d2 = den * 2, g1 = gcd(num, d2);
+        res = '\\dfrac{' + (num / g1 === 1 ? '' : num / g1) + '\\pi}{' + d2 / g1 + '}';
+        val = num / den * PI / 2;
+        fr.push('\\dfrac{\\pi}{2}');
+      } else {
+        res = den === 1 ? String(num) : '\\dfrac{' + num + '}{' + den + '}';
+        val = num / den;
+        fr.push('1');
+      }
+      const chain = fr.length > 5 ? fr.slice(0, 2).join('\\cdot') + '\\cdots' + fr.slice(-2).join('\\cdot') : fr.join('\\cdot');
+      tex(root, 'form', 'I_{' + n + '}=' + (n < 2 ? '' : chain + '=') + res);
+      tex(root, 'val', 'I_{' + n + '}=' + res + '\\approx' + fm(val, 4) + '\\quad(\\text{数値積分 }' + fm(I.integrate((x) => Math.sin(x) ** n, 0, PI / 2), 4) + ')');
+      setHTML(R(root, 'how'), n >= 8
+        ? '$n$ が大きいと、$1$ より小さい値は何回もかけるうちに $0$ に近づくので、山は右端 $x=\\frac\\pi2$ の近くだけに寄って細くなります。それでも面積はゆっくりとしか $0$ に近づきません。'
+        : '灰色は $n-2$ のときのグラフ。$n$ を2つ上げると面積は $\\dfrac{n-1}{n}$ 倍になります。');
+      plot.invalidate();
+    }
+    plot.draw = function (g) {
+      const c = g.c, n = st.n, f = (x) => Math.sin(x) ** n;
+      g.grid({ step: 10, stepY: 0.5, labels: false });
+      [[PI / 4, '\\dfrac{\\pi}{4}'], [PI / 2, '\\dfrac{\\pi}{2}']].forEach((t) => {
+        g.line(t[0], -0.03, t[0], 0.03, { color: c.muted, width: 1.2 });
+        g.tex(t[1], t[0], 0, { align: 'center', valign: 'top', dy: 6, size: 13, color: c.muted });
+      });
+      g.tex('1', 0, 1, { align: 'right', dx: -6, size: 13, color: c.muted });
+      if (n >= 2) D.curve(g, (x) => Math.sin(x) ** (n - 2), { x0: 0, x1: PI / 2, color: c.muted, width: 1.5, dash: [5, 4] });
+      I.fill(g, f, 0, PI / 2, { alpha: 0.25 });
+      D.curve(g, f, { x0: 0, x1: PI / 2, color: c.primary, width: 3 });
+      g.texPx('\\blue{y=\\sin^{' + n + '}x}', g.X(0.15), g.Y(1.05), { align: 'left', valign: 'top', size: 15 });
+      g.texPx('I_{' + n + '}=\\displaystyle\\int_0^{\\pi/2}\\sin^{' + n + '}x\\,dx=' + fm(I.integrate(f, 0, PI / 2), 4), g.X(0.15), g.Y(0.86), { align: 'left', valign: 'top', size: 14, color: c.primary });
     };
     update();
   }
@@ -227,8 +279,8 @@
       tex(root, 'y', 'y(' + p + '^\\circ)=\\dfrac12\\log\\dfrac{1+\\sin\\varphi}{1-\\sin\\varphi}=' + fm(yOf(p), 3) + '\\quad(\\text{地球儀では }\\varphi=' + fm(r, 3) + ')');
       tex(root, 'k', '\\dfrac{1}{\\cos' + p + '^\\circ}=' + fm(1 / Math.cos(r), 2) + '\\ \\text{倍（縦にも横にも）}');
       setHTML(R(root, 'how'), p >= 60
-        ? '緯度 $' + p + '^\\circ$ では、地図は $' + fm(1 / Math.cos(r), 1) + '$ 倍に拡大されています。$\\varphi\\to90^\\circ$ で面積も $y$ も限りなく大きくなるので、極は地図にかけません。'
-        : '面積（= 地図の高さ $y$）は、低緯度ではほぼ $\\varphi$（ラジアン）と同じ。高緯度になるほど $\\frac{1}{\\cos\\varphi}$ が大きくなり、緯線の間隔が広がります。');
+        ? '緯度 $' + p + '^\\circ$ では、地図は $' + fm(1 / Math.cos(r), 1) + '$ 倍に拡大されています。$\\varphi\\to90^\\circ$ で積分 $y(\\varphi)$ は限りなく大きくなるので、極は地図にかけません。'
+        : '積分 $\\displaystyle y(\\varphi)=\\int_0^{\\varphi}\\frac{d\\theta}{\\cos\\theta}$（地図の高さ）は、低緯度ではほぼ $\\varphi$（ラジアン）と同じ。高緯度になるほど $\\frac{1}{\\cos\\varphi}$ が大きくなり、緯線の間隔が広がります。');
       pA.invalidate(); pM.invalidate(); pG.invalidate();
     }
     // 地球儀：少し上から見た球。緯度 φ の緯線（半径 cos φ の円）を青で
@@ -276,7 +328,7 @@
       D.curve(g, f, { x0: 0, x1: 88, color: c.primary, width: 3 });
       g.line(st.p, 0, st.p, f(st.p), { color: c.primary, width: 1.5, dash: [4, 4] });
       g.texPx('\\blue{y=\\dfrac{1}{\\cos\\varphi}}', g.X(8), g.Y(4.6), { align: 'left', size: 15 });
-      if (st.p >= 25) g.texPx('\\text{面積}=y(\\varphi)', g.X(st.p / 2), g.Y(0.5), { align: 'center', size: 13, color: c.primary });
+      if (st.p >= 30) g.texPx('\\displaystyle\\int_0^{\\varphi}\\frac{d\\theta}{\\cos\\theta}=y(\\varphi)', g.X(st.p / 2), g.Y(0.55), { align: 'center', size: 13, color: c.primary });
     };
     pM.draw = function (g) {
       const c = g.c, ctx = g.ctx, top = yOf(85);
@@ -458,7 +510,7 @@
         I.fill(g, f, 0, PI, { alpha: 0.25 });
         g.line(0, 0.5, PI, 0.5, { color: c.muted, width: 1.4, dash: [6, 5] });
         D.curve(g, f, { x0: 0, x1: PI, color: c.primary, width: 3 });
-        g.texPx('\\text{面積}=\\dfrac{\\pi}{2}', g.X(PI / 2), g.Y(0.25), { align: 'center', size: 14, color: c.primary });
+        g.texPx('\\displaystyle\\int_0^{\\pi}\\sin^2x\\,dx=\\frac{\\pi}{2}', g.X(PI / 2), g.Y(0.25), { align: 'center', size: 14, color: c.primary });
       };
       plot.invalidate();
     });
@@ -467,6 +519,7 @@
   D.boot([
     [initHalf, 'w-half'],
     [initWeier, 'w-weier'],
+    [initWallis, 'w-wallis'],
     [initAC, 'w-ac'],
     [initMerc, 'w-merc'],
     [initGamePat, 'w-game-pat'],

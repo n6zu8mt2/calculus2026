@@ -16,3 +16,10 @@
   #w-cover .readout .row > .tex, #w-sum .readout .row > .tex, #w-tele .readout .row > .tex { flex-basis: 100%; }
   .pf-q { font-size: 15px; }
 }
+/* (1) ゴールになる4つの積分：枠付きのカード（スマホでは縦に並ぶ） */
+.goal-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.goal-card { position: relative; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); padding: 22px 10px 6px; overflow-x: auto; overflow-y: hidden; }
+.goal-card .gc-no { position: absolute; top: 6px; left: 10px; font-weight: 800; color: var(--primary); font-size: 15px; }
+.goal-card .gc-note { position: absolute; top: 6px; right: 10px; font-size: 13px; color: var(--muted); }
+.goal-card mjx-container[display="true"] { margin: .2em 0 !important; }
+@media (max-width: 640px) { .goal-cards { grid-template-columns: minmax(0, 1fr); } }

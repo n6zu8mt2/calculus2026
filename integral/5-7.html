@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-7.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-7.css?v=202612020205">
 </head>
 <body class="chapter ch7 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html" class="active" aria-current="page"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -48,7 +49,7 @@
       <li>ワイエルシュトラス置換 $t=\tan\dfrac x2$ の式を単位円の図から導き、どんな $\sin,\ \cos$ の分数の式も有理関数の積分に直せる。</li>
       <li>$\sin^2$ の平均が $\dfrac12$ であることを使って、交流の実効値などの応用を説明できる。</li>
     </ol>
-    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+    <div class="goal-meta">図 5つ ・ チャレンジ 5ステージ ・ 確認問題 6問</div>
   </div>
 
   <p class="prereq">この節で使うこと：<a href="../trig/3-5.html">3.5節</a>の 加法定理・倍角の公式、<a href="5-4.html">5.4節</a>の 置換積分、<a href="5-6.html">5.6節</a>の 部分分数分解、<a href="../diff/4-3.html">4.3節</a>の 双曲線関数</p>
@@ -129,6 +130,60 @@
         <li>例：$\displaystyle\int\sin^3x\,dx=-\cos x+\frac{\cos^3x}{3}+C$（$C$ は積分定数）</li>
       </ul>
     </div>
+
+    <h3 class="h-mini" id="sin-n">$\sin^nx$・$\cos^nx$ の積分：部分積分の漸化式とウォリス積分</h3>
+    <p>
+      $\sin^nx$ だけの積分は、$n$ が大きいと半角の公式や置換をくり返すのが大変です。そこで<a href="5-5.html">5.5節</a>の<b>部分積分</b>を使って、次数を2つずつ下げる式（漸化式）を作ります。
+      $\sin^nx=\sin^{n-1}x\cdot\sin x$ と分けて、$\sin^{n-1}x$ を微分する側、$\sin x$ を積分する側（$\int\sin x\,dx=-\cos x$）にします（$n\geqq2$）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\sin^nx\,dx&=\int\sin^{n-1}x\cdot\sin x\,dx\\&=\sin^{n-1}x\cdot(-\cos x)-\int(n-1)\sin^{n-2}x\cos x\cdot(-\cos x)\,dx\\&=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx\\&=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,(1-\sin^2x)\,dx\\&=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,dx-(n-1)\int\sin^nx\,dx\end{aligned}$$</div>
+    <p>
+      右辺にも $\displaystyle\int\sin^nx\,dx$ が出てきました（5.5節の $\int e^x\sin x\,dx$ と同じ「同じ形に戻る」型）。左辺に移すと $n\displaystyle\int\sin^nx\,dx=\cdots$ となり、$n$ でわって
+    </p>
+    <div class="eq-box eq-hero">$$\begin{aligned}\int\sin^nx\,dx&=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}\int\sin^{n-2}x\,dx\\[4pt]\int\cos^nx\,dx&=\frac{\cos^{n-1}x\sin x}{n}+\frac{n-1}{n}\int\cos^{n-2}x\,dx\end{aligned}\qquad(n\geqq2)$$</div>
+    <p>
+      （$\cos^nx$ も、$\cos^{n-1}x\cdot\cos x$ と分けて同じように計算できます。）たとえば $n=3$ では</p>
+    <div class="eq-box">$$\int\sin^3x\,dx=-\frac{\sin^2x\cos x}{3}-\frac23\cos x+C$$</div>
+    <p>となり、パターン③の答え $-\cos x+\dfrac{\cos^3x}{3}+C$ と同じ関数です（$\sin^2x=1-\cos^2x$ を代入すると一致します）。
+    </p>
+
+    <h3 class="h-mini">ウォリス積分：$0$ から $\dfrac\pi2$ までなら答えがきれいな式になる</h3>
+    <p>
+      積分範囲を $0\leqq x\leqq\dfrac\pi2$ にすると、漸化式の最初の項 $-\dfrac{\sin^{n-1}x\cos x}{n}$ は、$x=0$ でも（$\sin0=0$）$x=\dfrac\pi2$ でも（$\cos\frac\pi2=0$）$0$ になって消えます。そこで
+    </p>
+    <div class="eq-box eq-hero">$$I_n=\int_0^{\pi/2}\sin^nx\,dx=\int_0^{\pi/2}\cos^nx\,dx,\qquad I_n=\frac{n-1}{n}\,I_{n-2}\quad(n\geqq2)$$</div>
+    <p>
+      （$\sin$ と $\cos$ で同じ値になるのは、$x=\dfrac\pi2-u$ と置換すると $\sin x=\cos u$ で、範囲 $0\sim\dfrac\pi2$ が入れかわるだけだからです。グラフも左右を裏返した形です。）
+      これを<b>ウォリス積分</b>といいます。出発点は $I_0=\displaystyle\int_0^{\pi/2}dx=\frac\pi2$、$I_1=\displaystyle\int_0^{\pi/2}\sin x\,dx=\Bigl[-\cos x\Bigr]_0^{\pi/2}=1$ です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}I_2&=\frac12\,I_0=\frac12\cdot\frac\pi2=\frac\pi4, & I_3&=\frac23\,I_1=\frac23\\[4pt] I_4&=\frac34\,I_2=\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}, & I_5&=\frac45\,I_3=\frac45\cdot\frac23=\frac{8}{15}\end{aligned}$$</div>
+    <p>一般に、分数を1つずつ下げていくと次の形になります。</p>
+    <div class="eq-box">$$I_n=\begin{cases}\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac34\cdot\dfrac12\cdot\dfrac\pi2 & (n\text{ が偶数})\\[10pt]\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac45\cdot\dfrac23\cdot1 & (n\text{ が奇数})\end{cases}$$</div>
+
+    <div class="widget" id="w-wallis">
+      <div class="widget-head">ウォリス積分 $I_n=\displaystyle\int_0^{\pi/2}\blue{\sin^nx}\,dx$ <span class="hint">$n$ を変える</span></div>
+      <div class="stage"><canvas aria-label="y = sinⁿx（0 ≦ x ≦ π/2）のグラフと面積"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">公式</span><span class="tex" data-r="form"></span></div>
+          <div class="row"><span class="k">面積</span><span class="tex big" data-r="val"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">発展：ウォリスの公式（円周率の積の式）</h3>
+    <p>
+      $0\leqq\sin x\leqq1$ なので、指数が大きいほど $\sin^nx$ は小さく、$I_{2n+1}\leqq I_{2n}\leqq I_{2n-1}$ です。両端の比は $\dfrac{I_{2n-1}}{I_{2n+1}}=\dfrac{2n+1}{2n}\to1$ なので、はさまれた $\dfrac{I_{2n}}{I_{2n+1}}$ も $1$ に近づきます。
+      $I_{2n}$（$\pi$ を含む）と $I_{2n+1}$（$\pi$ を含まない）の公式を代入して整理すると、17世紀にウォリスが見つけた次の式が得られます。
+    </p>
+    <div class="eq-box eq-hero">$$\frac\pi2=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdot\frac{6\cdot6}{5\cdot7}\cdots=\frac{2\cdot2\cdot4\cdot4\cdot6\cdot6\cdots}{1\cdot3\cdot3\cdot5\cdot5\cdot7\cdots}$$</div>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>かける組の数</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$5$</th><th>$10$</th><th>$100$</th><th>$1000$</th><th>$\frac\pi2$</th></tr></thead>
+      <tbody><tr><th>積の値</th><td>$1.33333$</td><td>$1.42222$</td><td>$1.46286$</td><td>$1.50109$</td><td>$1.53385$</td><td>$1.56689$</td><td>$1.57040$</td><td>$1.57080$</td></tr></tbody>
+    </table></div>
+    <p>（$1$ 組目は $\frac{2\cdot2}{1\cdot3}=\frac43$、$2$ 組目までで $\frac43\cdot\frac{16}{15}=\frac{64}{45}$。）ゆっくりですが、たしかに $\dfrac\pi2=1.5707\cdots$ に近づいていきます。</p>
 
     <h2 class="h-sub"><span class="tag">(4)</span>パターン④：$\tan x$ と $\dfrac{1}{\cos x}$ のなかま</h2>
 
@@ -319,7 +374,7 @@
         <div class="stage"><span class="cap l">地球儀</span><canvas aria-label="地球儀。緯度 φ の緯線の円と、その半径 cos φ"></canvas></div>
         <div class="stage"><span class="cap l">メルカトル図法の地図</span><canvas aria-label="メルカトル図法の地図の枠と、10度ごとの緯線。北へ行くほど間隔が広い"></canvas></div>
       </div>
-      <div class="stage int-sub"><span class="cap l">地図の高さ ＝ $\blue{\dfrac{1}{\cos\varphi}}$ の下の面積</span><canvas aria-label="1/cos φ のグラフと、0 から φ までの面積"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">地図の高さ $y(\varphi)=\displaystyle\int_0^{\varphi}\frac{d\theta}{\cos\theta}$（塗った部分）</span><canvas aria-label="1/cos φ のグラフと、0 から φ までの面積"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
@@ -335,6 +390,7 @@
         <tr><th>①半角</th><td>$\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ で次数を下げる。$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$</td></tr>
         <tr><th>②積を和に</th><td>$\sin\alpha\cos\beta=\frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ など。$\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0\ (m\neq n)$</td></tr>
         <tr><th>③奇数乗</th><td>奇数乗から1つ取り出し、$t=\sin x$ か $t=\cos x$ で置換。両方偶数なら半角</td></tr>
+        <tr><th>$\sin^n,\ \cos^n$</th><td>部分積分の漸化式。ウォリス積分 $\displaystyle I_n=\int_0^{\pi/2}\sin^nx\,dx=\frac{n-1}{n}I_{n-2}$、$I_0=\frac\pi2,\ I_1=1$</td></tr>
         <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$、$\displaystyle\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx$</td></tr>
         <tr><th>⑤万能の置換</th><td>$t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2},\ \sin x=\dfrac{2t}{1+t^2},\ dx=\dfrac{2\,dt}{1+t^2}$（$C$ は積分定数）</td></tr>
         <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、メルカトル図法 $\int_0^\varphi\frac{d\varphi}{\cos\varphi}$</td></tr>
@@ -378,6 +434,7 @@
         (2) 定積分 $\displaystyle\int_0^{\pi/3}\tan x\,dx$ を求めよ。</li>
       <li>(1) エアコン用のコンセントの電圧は、実効値 $200$ V の交流である。電圧の最大値はおよそ何 V か。<br>
         (2) 西日本の交流（周波数 $f=60$ Hz）の周期 $T$ と角速度 $\omega$ を求めよ。</li>
+      <li>ウォリス積分の漸化式 $I_n=\dfrac{n-1}{n}I_{n-2}$ を使って、定積分 $\displaystyle\int_0^{\pi/2}\sin^6x\,dx$ と $\displaystyle\int_0^{\pi/2}\cos^7x\,dx$ を求めよ。</li>
     </ol>
     <details class="think">
       <summary>答え（クリックで表示）</summary>
@@ -405,6 +462,10 @@
         <li>(1) 実効値 $=\dfrac{V_m}{\sqrt2}$ より $V_m=200\sqrt2\approx283$ V<br>
           (2) $T=\dfrac1f=\dfrac{1}{60}\approx0.0167$ 秒<br>
           $\omega=2\pi f=120\pi\approx377$（1秒あたりのラジアン）</li>
+        <li>$I_0=\dfrac\pi2$ から2つずつ上げる：<br>
+          $\displaystyle\int_0^{\pi/2}\sin^6x\,dx=I_6=\frac56\,I_4=\frac56\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac{15}{48}\cdot\frac\pi2=\frac{5\pi}{32}\ (\approx0.4909)$<br>
+          $\cos^n$ でも同じ値なので、$I_1=1$ から<br>
+          $\displaystyle\int_0^{\pi/2}\cos^7x\,dx=I_7=\frac67\cdot\frac45\cdot\frac23\cdot1=\frac{48}{105}=\frac{16}{35}\ (\approx0.4571)$</li>
       </ol>
     </details>
   </section>
@@ -418,11 +479,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
-<script src="../assets/plot.js?v=202612020147"></script>
-<script src="../assets/game.js?v=202612020147"></script>
-<script src="../diff/js/diff-common.js?v=202612020147"></script>
-<script src="js/int-common.js?v=202612020147"></script>
-<script src="js/5-7.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
+<script src="../assets/plot.js?v=202612020205"></script>
+<script src="../assets/game.js?v=202612020205"></script>
+<script src="../diff/js/diff-common.js?v=202612020205"></script>
+<script src="js/int-common.js?v=202612020205"></script>
+<script src="js/5-7.js?v=202612020205"></script>
 </body>
 </html>

@@ -25,3 +25,6 @@ table.pi-tab td.pi-ar { min-width: 1.6em; font-size: 24px; color: var(--teal); f
 #w-game-parts .pi-work-ttl.pi-bad { color: var(--accent); }
 #w-game-parts .pi-work mjx-container[display="true"] { margin: .3em 0 !important; text-align: left !important; }
 #w-game-parts .pi-c { margin: 0; font-size: 13.5px; color: var(--muted); }
+/* 積分する側：赤の実線の下線、微分する側：青の点線の下線（色が見えなくても線の種類で区別できる） */
+.ul-int { color: var(--accent); border-bottom: 2.5px solid var(--accent); padding-bottom: 1px; }
+.ul-dif { color: var(--primary); border-bottom: 3px dotted var(--primary); padding-bottom: 1px; }

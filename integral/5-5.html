@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-5.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-5.css?v=202612020205">
 </head>
 <body class="chapter ch5 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -74,17 +75,17 @@
     <p>
       両辺を積分します。$\bigl\{F(x)g(x)\bigr\}'$ を積分すると $F(x)g(x)$ に戻るので
     </p>
-    <div class="eq-box eq-hero">$$\int\underbrace{\red{\underline{f(x)}}}_{=F'(x)}\cdot\blue{\underline{g(x)}}\,dx=F(x)\,g(x)-\int F(x)\,g'(x)\,dx$$</div>
+    <div class="eq-box eq-hero">$$\int\underbrace{\class{ul-int}{f(x)}}_{=F'(x)}\cdot\class{ul-dif}{g(x)}\,dx=F(x)\,g(x)-\int F(x)\,g'(x)\,dx$$</div>
     <p>
-      これが<b>部分積分</b>の公式です。赤い下線の $f$ を<b>積分</b>して $F$ にし、青い下線の $g$ を<b>微分</b>して $g'$ にすると、右辺の積分 $\int F\,g'\,dx$ に変わります。
+      これが<b>部分積分</b>の公式です。この節では、<b>積分する側には赤の実線の下線</b> $\class{ul-int}{f}$、<b>微分する側には青の点線の下線</b> $\class{ul-dif}{g}$ を引きます。実線の $f$ を<b>積分</b>して $F$ にし、点線の $g$ を<b>微分</b>して $g'$ にすると、右辺の積分 $\int F\,g'\,dx$ に変わります。
       この右辺の積分の方が簡単になるように、どちらを積分する側にするかを選ぶのがコツです。
     </p>
 
     <div class="key"><div class="key-ttl">覚える｜部分積分</div>
       <p class="key-lead key-big">積の一方を積分し、もう一方を微分すると、積分が簡単になることがある</p>
-      $$\int\underbrace{\red{\underline{f(x)}}}_{=F'(x)}\cdot\blue{\underline{g(x)}}\,dx=F(x)\,g(x)-\int F(x)\,g'(x)\,dx$$
+      $$\int\underbrace{\class{ul-int}{f(x)}}_{=F'(x)}\cdot\class{ul-dif}{g(x)}\,dx=F(x)\,g(x)-\int F(x)\,g'(x)\,dx$$
       <ul>
-        <li>$\red{\underline{f}}$：積分する側（$F$ にする）　$\blue{\underline{g}}$：微分する側（$g'$ にする）</li>
+        <li>赤の実線 $\class{ul-int}{f}$：積分する側（$F$ にする）　青の点線 $\class{ul-dif}{g}$：微分する側（$g'$ にする）</li>
         <li>言葉で：「（積分したもの）×（そのまま）−∫（積分したもの）×（微分したもの）」</li>
         <li>積の微分 $(Fg)'=fg+Fg'$ を積分して移項したもの</li>
       </ul>
@@ -93,99 +94,96 @@
 
     <h3 class="h-mini">どちらを積分する側にする？</h3>
     <p>
-      微分する側 $g$ には「微分すると簡単になる関数」、積分する側 $f$ には「積分しても形が変わらない（積分しやすい）関数」を選びます。
-      部分積分を使うのは、ほぼ次の場合だけです。
-    </p>
-    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab pi-choose">
-      <thead><tr><th>積分</th><th>$\red{f}$：積分する</th><th>$\blue{g}$：微分する</th><th>コメント</th></tr></thead>
-      <tbody>
-        <tr><th>$\displaystyle\int x^n\cos x\,dx$</th><td>$\cos x$</td><td>$x^n$</td><td class="pi-cm">$x^n$ は微分するといつか $0$ になる</td></tr>
-        <tr><th>$\displaystyle\int x^n\sin x\,dx$</th><td>$\sin x$</td><td>$x^n$</td><td class="pi-cm">$\cos,\ \sin$ は積分する側</td></tr>
-        <tr><th>$\displaystyle\int x^ne^x\,dx$</th><td>$e^x$</td><td>$x^n$</td><td class="pi-cm"></td></tr>
-        <tr><th>$\displaystyle\int e^x\cos x\,dx$</th><td>$\cos x$</td><td>$e^x$</td><td class="pi-cm">$\cos,\ \sin$ は積分する側</td></tr>
-        <tr><th>$\displaystyle\int e^x\sin x\,dx$</th><td>$\sin x$</td><td>$e^x$</td><td class="pi-cm"></td></tr>
-        <tr><th>$\displaystyle\int x^n\log x\,dx$</th><td>$x^n$</td><td>$\log x$</td><td class="pi-cm">逆関数は微分する側</td></tr>
-        <tr><th>$\displaystyle\int x^n\cos^{-1}x\,dx$</th><td>$x^n$</td><td>$\cos^{-1}x$</td><td class="pi-cm">$\cos^{-1}x=\frac{\pi}{2}-\sin^{-1}x$ を用いる</td></tr>
-        <tr><th>$\displaystyle\int x^n\sin^{-1}x\,dx$</th><td>$x^n$</td><td>$\sin^{-1}x$</td><td class="pi-cm"></td></tr>
-        <tr><th>$\displaystyle\int x^n\tan^{-1}x\,dx$</th><td>$x^n$</td><td>$\tan^{-1}x$</td><td class="pi-cm"></td></tr>
-      </tbody>
-    </table></div>
-    <p>
-      表を見ると、同じ $x^n$ が、相手が $\cos x$ や $e^x$ のときは<b>微分する側</b>、相手が $\log x$ や $\tan^{-1}x$ のときは<b>積分する側</b>になっています。
-      <b>微分する側・積分する側は、相手との関係で決まる（相対的な）もの</b>です。「2つのうち、微分した方が簡単になるのはどちらか」で決めましょう。
-      $\log x$、$\tan^{-1}x$ などの逆関数は、積分は難しいのに、微分すると $\dfrac1x$、$\dfrac{1}{1+x^2}$ と簡単になるので、いつも微分する側です。
+      部分積分を使うのは、ほぼ次の表の場合だけです。この表をそのまま覚えましょう。
     </p>
 
     <div class="key"><div class="key-ttl">覚える｜積分する側・微分する側の選び方</div>
-      <p class="key-lead key-big">微分すると簡単になる方を $g$（微分する側）、積分しやすい方を $f$（積分する側）にする</p>
-      $$\underbrace{\cos x,\ \sin x,\ e^x}_{f\ (\text{積分する側})}\quad\text{と}\quad\underbrace{x^n}_{g\ (\text{微分する側})},\qquad\underbrace{x^n}_{f\ (\text{積分する側})}\quad\text{と}\quad\underbrace{\log x,\ \tan^{-1}x,\ \sin^{-1}x}_{g\ (\text{微分する側})}$$
-      <ul>
-        <li>$x^n$ はどちらの側にもなる（相手で決まる）</li>
-        <li>$\log x$、$\tan^{-1}x$ だけのときは $1\cdot\log x$ と見て、$f=1$（積分する側）とする</li>
-      </ul>
-      <p class="key-note">$e^x\sin x$ のように両方とも積分しやすいときは、2回で同じ形に戻る（例7）。</p>
+      <p class="key-lead key-big">部分積分を使うのは、ほぼ次の場合だけ</p>
+      <div class="table-wrap"><table class="ratio-table int-tab pi-choose">
+        <thead><tr><th>積分</th><th>$\class{ul-int}{f}$：積分する</th><th>$\class{ul-dif}{g}$：微分する</th><th>コメント</th></tr></thead>
+        <tbody>
+          <tr><th>$\displaystyle\int x^n\cos x\,dx$</th><td>$\class{ul-int}{\cos x}$</td><td>$\class{ul-dif}{x^n}$</td><td class="pi-cm">$x^n$ は微分するといつか $0$ になる</td></tr>
+          <tr><th>$\displaystyle\int x^n\sin x\,dx$</th><td>$\class{ul-int}{\sin x}$</td><td>$\class{ul-dif}{x^n}$</td><td class="pi-cm">$\cos,\ \sin$ は積分する側</td></tr>
+          <tr><th>$\displaystyle\int x^ne^x\,dx$</th><td>$\class{ul-int}{e^x}$</td><td>$\class{ul-dif}{x^n}$</td><td class="pi-cm"></td></tr>
+          <tr><th>$\displaystyle\int e^x\cos x\,dx$</th><td>$\class{ul-int}{\cos x}$</td><td>$\class{ul-dif}{e^x}$</td><td class="pi-cm">$\cos,\ \sin$ は積分する側</td></tr>
+          <tr><th>$\displaystyle\int e^x\sin x\,dx$</th><td>$\class{ul-int}{\sin x}$</td><td>$\class{ul-dif}{e^x}$</td><td class="pi-cm"></td></tr>
+          <tr><th>$\displaystyle\int x^n\log x\,dx$</th><td>$\class{ul-int}{x^n}$</td><td>$\class{ul-dif}{\log x}$</td><td class="pi-cm">逆関数は微分する側</td></tr>
+          <tr><th>$\displaystyle\int x^n\cos^{-1}x\,dx$</th><td>$\class{ul-int}{x^n}$</td><td>$\class{ul-dif}{\cos^{-1}x}$</td><td class="pi-cm">$\cos^{-1}x=\frac{\pi}{2}-\sin^{-1}x$ を用いる</td></tr>
+          <tr><th>$\displaystyle\int x^n\sin^{-1}x\,dx$</th><td>$\class{ul-int}{x^n}$</td><td>$\class{ul-dif}{\sin^{-1}x}$</td><td class="pi-cm"></td></tr>
+          <tr><th>$\displaystyle\int x^n\tan^{-1}x\,dx$</th><td>$\class{ul-int}{x^n}$</td><td>$\class{ul-dif}{\tan^{-1}x}$</td><td class="pi-cm"></td></tr>
+        </tbody>
+      </table></div>
+      <p class="key-note">同じ $x^n$ でも、相手が $\cos x,\ \sin x,\ e^x$ なら微分する側、相手が $\log x$ や逆三角関数なら積分する側（相手で決まる）。$\log x$、$\tan^{-1}x$ だけのときは $1\cdot\log x$ と見て $f=1$。</p>
     </div>
 
+    <p>
+      表を見ると、同じ $x^n$ が、相手が $\cos x$ や $e^x$ のときは<b>微分する側</b>、相手が $\log x$ や $\tan^{-1}x$ のときは<b>積分する側</b>になっています。
+      <b>微分する側・積分する側は、相手との関係で決まる（相対的な）もの</b>です。
+      $x^n$ は微分すると次数が下がっていつか $0$ になり、$\cos x,\ \sin x,\ e^x$ は積分しても形が変わりません。
+      一方、$\log x$、$\tan^{-1}x$ などの逆関数は、積分は難しいのに、微分すると $\dfrac1x$、$\dfrac{1}{1+x^2}$ と簡単になるので、いつも微分する側です。
+      $e^x\sin x$ のように両方とも積分しやすいときは、2回で同じ形に戻ります（例7）。
+    </p>
+
     <h2 class="h-sub"><span class="tag">(2)</span>部分積分の例</h2>
-    <p>以下、積分する側に赤の下線、微分する側に青の下線を引きます。</p>
+    <p>以下、積分する側に赤の実線 $\class{ul-int}{\qquad}$、微分する側に青の点線 $\class{ul-dif}{\qquad}$ の下線を引きます。</p>
 
     <h3 class="h-mini">例1　$\displaystyle\int xe^x\,dx$</h3>
     <p>
-      積分する側 $\red{\underline{f=e^x}}$（$F=e^x$）、微分する側 $\blue{\underline{g=x}}$（$g'=1$）とします。
+      積分する側 $\class{ul-int}{f=e^x}$（$F=e^x$）、微分する側 $\class{ul-dif}{g=x}$（$g'=1$）とします。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\blue{\underline{x}}\,\red{\underline{e^x}}\,dx&=e^x\cdot x-\int e^x\cdot1\,dx\\&=xe^x-e^x+C\\&=(x-1)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-dif}{x}\,\class{ul-int}{e^x}\,dx&=e^x\cdot x-\int e^x\cdot1\,dx\\&=xe^x-e^x+C\\&=(x-1)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
     <p>
       確かめ：$\bigl\{(x-1)e^x\bigr\}'$ $=1\cdot e^x+(x-1)e^x$ $=xe^x$。もとに戻りました。
     </p>
 
     <h3 class="h-mini">例2　$\displaystyle\int x\cos x\,dx$</h3>
     <p>
-      $\red{\underline{f=\cos x}}$（$F=\sin x$）、$\blue{\underline{g=x}}$（$g'=1$）。
+      $\class{ul-int}{f=\cos x}$（$F=\sin x$）、$\class{ul-dif}{g=x}$（$g'=1$）。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\blue{\underline{x}}\,\red{\underline{\cos x}}\,dx&=\sin x\cdot x-\int\sin x\cdot1\,dx\\&=x\sin x-(-\cos x)+C\\&=x\sin x+\cos x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-dif}{x}\,\class{ul-int}{\cos x}\,dx&=\sin x\cdot x-\int\sin x\cdot1\,dx\\&=x\sin x-(-\cos x)+C\\&=x\sin x+\cos x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
 
     <h3 class="h-mini">例3　$\displaystyle\int\log x\,dx$：$1\cdot\log x$ と見る</h3>
     <p>
-      $\log x$ は積分の公式にありませんが、微分は $\frac1x$ と簡単です。$\log x=1\cdot\log x$ と見て、$\red{\underline{f=1}}$（$F=x$）、$\blue{\underline{g=\log x}}$（$g'=\dfrac1x$）とします。
+      $\log x$ は積分の公式にありませんが、微分は $\frac1x$ と簡単です。$\log x=1\cdot\log x$ と見て、$\class{ul-int}{f=1}$（$F=x$）、$\class{ul-dif}{g=\log x}$（$g'=\dfrac1x$）とします。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\red{\underline{1}}\cdot\blue{\underline{\log x}}\,dx&=x\log x-\int x\cdot\frac1x\,dx\\&=x\log x-\int1\,dx\\&=x\log x-x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-int}{1}\cdot\class{ul-dif}{\log x}\,dx&=x\log x-\int x\cdot\frac1x\,dx\\&=x\log x-\int1\,dx\\&=x\log x-x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
     <p>
       確かめ：$(x\log x-x)'$ $=1\cdot\log x+x\cdot\dfrac1x-1$ $=\log x$。
     </p>
 
     <h3 class="h-mini">例4　$\displaystyle\int x\log x\,dx$</h3>
     <p>
-      表の $x^n\log x$ の行です。今度は $x$ が<b>積分する側</b>：$\red{\underline{f=x}}$（$F=\dfrac{x^2}{2}$）、$\blue{\underline{g=\log x}}$（$g'=\dfrac1x$）。
+      表の $x^n\log x$ の行です。今度は $x$ が<b>積分する側</b>：$\class{ul-int}{f=x}$（$F=\dfrac{x^2}{2}$）、$\class{ul-dif}{g=\log x}$（$g'=\dfrac1x$）。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\red{\underline{x}}\,\blue{\underline{\log x}}\,dx&=\frac{x^2}{2}\log x-\int\frac{x^2}{2}\cdot\frac1x\,dx\\&=\frac{x^2}{2}\log x-\int\frac{x}{2}\,dx\\&=\frac{x^2}{2}\log x-\frac{x^2}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-int}{x}\,\class{ul-dif}{\log x}\,dx&=\frac{x^2}{2}\log x-\int\frac{x^2}{2}\cdot\frac1x\,dx\\&=\frac{x^2}{2}\log x-\int\frac{x}{2}\,dx\\&=\frac{x^2}{2}\log x-\frac{x^2}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
 
     <h3 class="h-mini">例5　$\displaystyle\int x^2e^x\,dx$：2回使う</h3>
     <p>
-      $\red{\underline{f=e^x}}$（$F=e^x$）、$\blue{\underline{g=x^2}}$（$g'=2x$）。残った $\int2xe^x\,dx$ にもう一度部分積分（例1）を使います。
+      $\class{ul-int}{f=e^x}$（$F=e^x$）、$\class{ul-dif}{g=x^2}$（$g'=2x$）。残った $\int2xe^x\,dx$ にもう一度部分積分（例1）を使います。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\blue{\underline{x^2}}\,\red{\underline{e^x}}\,dx&=e^x\cdot x^2-\int e^x\cdot2x\,dx\\&=x^2e^x-2\int xe^x\,dx\\&=x^2e^x-2(x-1)e^x+C\\&=(x^2-2x+2)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-dif}{x^2}\,\class{ul-int}{e^x}\,dx&=e^x\cdot x^2-\int e^x\cdot2x\,dx\\&=x^2e^x-2\int xe^x\,dx\\&=x^2e^x-2(x-1)e^x+C\\&=(x^2-2x+2)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
     <p>
       1回目で $x^2$ が $2x$ に、2回目で $2x$ が $2$ になって、多項式が消えました。
     </p>
 
     <h3 class="h-mini">例6　$\displaystyle\int\tan^{-1}x\,dx$</h3>
     <p>
-      例3と同じく $1\cdot\tan^{-1}x$ と見て、$\red{\underline{f=1}}$（$F=x$）、$\blue{\underline{g=\tan^{-1}x}}$（<a href="../diff/4-6.html">4.6節</a>より $g'=\dfrac{1}{1+x^2}$）。
+      例3と同じく $1\cdot\tan^{-1}x$ と見て、$\class{ul-int}{f=1}$（$F=x$）、$\class{ul-dif}{g=\tan^{-1}x}$（<a href="../diff/4-6.html">4.6節</a>より $g'=\dfrac{1}{1+x^2}$）。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\red{\underline{1}}\cdot\blue{\underline{\tan^{-1}x}}\,dx&=x\tan^{-1}x-\int\frac{x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\int\frac{2x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\log(1+x^2)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-int}{1}\cdot\class{ul-dif}{\tan^{-1}x}\,dx&=x\tan^{-1}x-\int\frac{x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\int\frac{2x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\log(1+x^2)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
     <p>
       2行目は、分子を分母の微分 $2x$ にそろえて、5.4節の $\displaystyle\int\frac{f'}{f}\,dx=\log|f|+C$ を使いました（$1+x^2\gt0$）。
     </p>
 
     <h3 class="h-mini">例7　$\displaystyle\int e^x\sin x\,dx$：同じ形に戻る</h3>
     <p>
-      $e^x$ も $\sin x$ も、微分・積分しても形が変わりません。求める積分を $I$ とおき、表のとおり $\red{\underline{f=\sin x}}$（$F=-\cos x$）、$\blue{\underline{g=e^x}}$（$g'=e^x$）とします。
+      $e^x$ も $\sin x$ も、微分・積分しても形が変わりません。求める積分を $I$ とおき、表のとおり $\class{ul-int}{f=\sin x}$（$F=-\cos x$）、$\class{ul-dif}{g=e^x}$（$g'=e^x$）とします。
     </p>
-    <div class="eq-box">$$\begin{aligned}I=\int\blue{\underline{e^x}}\,\red{\underline{\sin x}}\,dx&=-\cos x\cdot e^x-\int(-\cos x)\,e^x\,dx\\&=-e^x\cos x+\int e^x\cos x\,dx\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}I=\int\class{ul-dif}{e^x}\,\class{ul-int}{\sin x}\,dx&=-\cos x\cdot e^x-\int(-\cos x)\,e^x\,dx\\&=-e^x\cos x+\int e^x\cos x\,dx\end{aligned}$$</div>
     <p>
-      右の $\int e^x\cos x\,dx$ にも、<b>同じ選び方</b>（三角関数を積分する側）で部分積分を使います。$\red{\underline{f=\cos x}}$（$F=\sin x$）、$\blue{\underline{g=e^x}}$。
+      右の $\int e^x\cos x\,dx$ にも、<b>同じ選び方</b>（三角関数を積分する側）で部分積分を使います。$\class{ul-int}{f=\cos x}$（$F=\sin x$）、$\class{ul-dif}{g=e^x}$。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\blue{\underline{e^x}}\,\red{\underline{\cos x}}\,dx&=\sin x\cdot e^x-\int\sin x\cdot e^x\,dx\\&=e^x\sin x-I\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-dif}{e^x}\,\class{ul-int}{\cos x}\,dx&=\sin x\cdot e^x-\int\sin x\cdot e^x\,dx\\&=e^x\sin x-I\end{aligned}$$</div>
     <p>
       最初の式に入れると、右辺にも $I$ が出てきます。$I$ についての方程式として解きます。
     </p>
@@ -206,9 +204,9 @@
 
     <h3 class="h-mini">例8　$\displaystyle\int xe^{2x}\,dx$</h3>
     <p>
-      $\red{\underline{f=e^{2x}}}$（$F=\dfrac12e^{2x}$：5.4節の1次式の積分）、$\blue{\underline{g=x}}$（$g'=1$）。
+      $\class{ul-int}{f=e^{2x}}$（$F=\dfrac12e^{2x}$：5.4節の1次式の積分）、$\class{ul-dif}{g=x}$（$g'=1$）。
     </p>
-    <div class="eq-box">$$\begin{aligned}\int\blue{\underline{x}}\,\red{\underline{e^{2x}}}\,dx&=\frac12e^{2x}\cdot x-\int\frac12e^{2x}\cdot1\,dx\\&=\frac12xe^{2x}-\frac14e^{2x}+C\\&=\frac14(2x-1)e^{2x}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int\class{ul-dif}{x}\,\class{ul-int}{e^{2x}}\,dx&=\frac12e^{2x}\cdot x-\int\frac12e^{2x}\cdot1\,dx\\&=\frac12xe^{2x}-\frac14e^{2x}+C\\&=\frac14(2x-1)e^{2x}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
 
     <h2 class="h-sub"><span class="tag">(3)</span>瞬間部分積分（表を使う方法）</h2>
 
@@ -218,8 +216,8 @@
     </p>
     <h3 class="h-mini">表の作り方</h3>
     <ol class="sv-steps">
-      <li><b>左の列（微分する側 $\blue{g}$）</b>：多項式を書き、$0$ になるまで次々に<b>微分</b>して下へ並べる。</li>
-      <li><b>右の列（積分する側 $\red{f}$）</b>：もう一方の関数を書き、次々に<b>積分</b>して下へ並べる（積分定数はつけない）。</li>
+      <li><b>左の列（微分する側 $\class{ul-dif}{g}$）</b>：多項式を書き、$0$ になるまで次々に<b>微分</b>して下へ並べる。</li>
+      <li><b>右の列（積分する側 $\class{ul-int}{f}$）</b>：もう一方の関数を書き、次々に<b>積分</b>して下へ並べる（積分定数はつけない）。</li>
       <li>左の列の各段と、右の列の<b>1つ下の段</b>を<b>斜めの線</b>で結んでかける。</li>
       <li>斜めの積に、上から順に符号 $+,\ -,\ +,\ -,\ \cdots$ を交互につけて足す。左の列が $0$ になったら終わり（最後に $+C$）。</li>
     </ol>
@@ -230,7 +228,7 @@
     </p>
     <div class="pi-big">
       <table class="ratio-table int-tab pi-tab">
-        <thead><tr><th>符号</th><th>$\blue{g}$：微分していく</th><th></th><th>$\red{f}$：積分していく</th></tr></thead>
+        <thead><tr><th>符号</th><th>$\class{ul-dif}{g}$：微分していく</th><th></th><th>$\class{ul-int}{f}$：積分していく</th></tr></thead>
         <tbody>
           <tr><td>$+$</td><td>$x^2$</td><td class="pi-ar">↘</td><td>$\cos x$</td></tr>
           <tr><td>$-$</td><td>$2x$</td><td class="pi-ar">↘</td><td>$\sin x$</td></tr>
@@ -287,7 +285,7 @@
       <div class="panel" style="padding-bottom:0">
         <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
       </div>
-      <div class="stage"><canvas aria-label="点 (F(x), g(x)) の描く曲線と、曲線の下の面積（青）、左の面積（茶）、2つの長方形"></canvas></div>
+      <div class="stage"><canvas aria-label="点 (F(x), g(x)) の描く曲線と、曲線の下の面積（青）、左の面積（緑）、2つの長方形"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
@@ -360,7 +358,7 @@
     <h2 class="h-sub"><span class="tag">(6)</span>チャレンジ：どちらを微分する？</h2>
 
     <p>
-      積の積分で、<b>どちらを積分する側 $\red{f}$、どちらを微分する側 $\blue{g}$ にするか</b>を選びましょう。選ぶと、その選び方で部分積分した1行目が表示されます。
+      積の積分で、<b>どちらを積分する側 $\class{ul-int}{f}$、どちらを微分する側 $\class{ul-dif}{g}$ にするか</b>を選びましょう。選ぶと、その選び方で部分積分した1行目が表示されます。
       正しい選び方なら、計算が答えまで進みます。<b>まちがい 0 なら★3</b>、1回なら★2、それ以上なら★1 です（記録はこのブラウザに保存されます）。
     </p>
     <div class="widget" id="w-game-parts">
@@ -448,11 +446,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
-<script src="../assets/plot.js?v=202612020147"></script>
-<script src="../assets/game.js?v=202612020147"></script>
-<script src="../diff/js/diff-common.js?v=202612020147"></script>
-<script src="js/int-common.js?v=202612020147"></script>
-<script src="js/5-5.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
+<script src="../assets/plot.js?v=202612020205"></script>
+<script src="../assets/game.js?v=202612020205"></script>
+<script src="../diff/js/diff-common.js?v=202612020205"></script>
+<script src="js/int-common.js?v=202612020205"></script>
+<script src="js/5-5.js?v=202612020205"></script>
 </body>
 </html>

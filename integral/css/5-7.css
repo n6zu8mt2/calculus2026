@@ -23,3 +23,7 @@
   .merc-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .merc-duo > .stage + .stage { border-top: 0; border-left: 1px solid var(--border); }
 }
+#w-wallis .panel.two { grid-template-columns: minmax(0, 1fr); }
+#w-wallis .readout .k { min-width: 5.2em; }
+#w-wallis .readout .tex { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 560px) { #w-wallis .readout .row { flex-wrap: wrap; row-gap: 2px; } #w-wallis .readout .row > .tex { flex-basis: 100%; } }

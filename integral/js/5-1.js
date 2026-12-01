@@ -22,27 +22,42 @@
     return btns;
   }
 
+  // 1本の長方形を強調し、幅（下）と高さ（右）を矢印と TeX で示す
+  function markRect(g, x0, x1, h, wTex, hTex) {
+    const c = g.c, ctx = g.ctx, px0 = g.X(x0), px1 = g.X(x1), py0 = g.Y(0), py1 = g.Y(h);
+    ctx.save(); ctx.strokeStyle = c.accent; ctx.lineWidth = 3;
+    ctx.strokeRect(Math.min(px0, px1), Math.min(py0, py1), Math.abs(px1 - px0), Math.abs(py1 - py0)); ctx.restore();
+    const yb = py0 + 22;
+    ctx.save(); ctx.strokeStyle = c.accent; ctx.fillStyle = c.accent; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px0, py0 + 4); ctx.lineTo(px0, yb + 5); ctx.moveTo(px1, py0 + 4); ctx.lineTo(px1, yb + 5);
+    ctx.moveTo(px0, yb); ctx.lineTo(px1, yb); ctx.stroke();
+    [[px0, 1], [px1, -1]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(q[0], yb); ctx.lineTo(q[0] + 6 * q[1], yb - 4); ctx.lineTo(q[0] + 6 * q[1], yb + 4); ctx.closePath(); ctx.fill(); });
+    ctx.restore();
+    g.texPx(wTex, (px0 + px1) / 2, yb + 4, { align: 'center', valign: 'top', size: 14, color: c.accent });
+    if (Math.abs(py1 - py0) > 14) g.texPx(hTex, px1 + 6, (py0 + py1) / 2, { align: 'left', size: 14, color: c.accent });
+  }
+
   /* ==========================================================
      5.1(1) 速度のグラフを長方形で埋める
      ========================================================== */
   function initRiemann() {
     const root = $id('w-riemann');
     const FNS = [
-      { tex: '\\text{落下 }v=10t', f: (t) => 10 * t, a: 0, b: 3, exact: 45, view: { xmin: -0.35, xmax: 3.4, ymin: -4, ymax: 34 }, sy: 5, lab: 'v=10t',
+      { tex: '\\text{落下 }v=10t', f: (t) => 10 * t, a: 0, b: 3, exact: 45, view: { xmin: -0.35, xmax: 3.4, ymin: -9, ymax: 34 }, sy: 5, lab: 'v=10t',
         note: '落下：三角形の面積 $\\frac12\\times3\\times30=45$。4.1節の $x(3)=5\\times3^2=45$ m と同じ。' },
-      { tex: '\\text{一定 }v=8', f: () => 8, a: 0, b: 3, exact: 24, view: { xmin: -0.35, xmax: 3.4, ymin: -1.2, ymax: 10.5 }, sy: 2, lab: 'v=8',
+      { tex: '\\text{一定 }v=8', f: () => 8, a: 0, b: 3, exact: 24, view: { xmin: -0.35, xmax: 3.4, ymin: -3, ymax: 10.5 }, sy: 2, lab: 'v=8',
         note: '速さが一定なら、長方形1本でもぴったり $8\\times3=24$ m。' },
-      { tex: '\\text{電車 }', f: (t) => (t < 2 ? 6 * t : t < 6 ? 12 : t < 9 ? 12 - 4 * (t - 6) : 0), a: 0, b: 9, exact: 12 + 48 + 18, view: { xmin: -0.8, xmax: 9.8, ymin: -1.5, ymax: 15 }, sy: 2, lab: '',
+      { tex: '\\text{電車 }', f: (t) => (t < 2 ? 6 * t : t < 6 ? 12 : t < 9 ? 12 - 4 * (t - 6) : 0), a: 0, b: 9, exact: 12 + 48 + 18, view: { xmin: -0.8, xmax: 9.8, ymin: -4.2, ymax: 15 }, sy: 2, lab: '',
         note: '電車：加速（三角形 $12$）＋一定（長方形 $48$）＋減速（三角形 $18$）＝ $78$ m。' },
       { tex: '\\text{投げ上げ }v=10-10t', f: (t) => 10 - 10 * t, a: 0, b: 2, exact: 0, view: { xmin: -0.3, xmax: 2.3, ymin: -12, ymax: 12 }, sy: 5, lab: 'v=10-10t',
         note: '投げ上げ：上った $5$ m（青）と下りた $-5$ m（赤）で、合計 $0$。2 秒後に投げた位置へ戻る。' },
-      { tex: '\\text{波 }v=2+\\sin t', f: (t) => 2 + Math.sin(t), a: 0, b: 6, exact: 12 + 1 - Math.cos(6), view: { xmin: -0.5, xmax: 6.6, ymin: -0.6, ymax: 3.6 }, sy: 1, lab: 'v=2+\\sin t',
+      { tex: '\\text{波 }v=2+\\sin t', f: (t) => 2 + Math.sin(t), a: 0, b: 6, exact: 12 + 1 - Math.cos(6), view: { xmin: -0.5, xmax: 6.6, ymin: -1.3, ymax: 3.6 }, sy: 1, lab: 'v=2+\\sin t',
         note: '速さが波のように変わる動き。面積は図形の公式では出せないが、長方形の和の行き先として決まる（式は 5.2節以降で）。' },
     ];
     const MODES = [{ tex: '\\text{左端}', m: 'left' }, { tex: '\\text{右端}', m: 'right' }, { tex: '\\text{中点}', m: 'mid' }];
     const st = { k: 0, n: 6, mode: 'left', play: false };
     const F = () => FNS[st.k];
-    const plot = new Plot(root.querySelector('canvas'), Object.assign({ ratio: [0.8, 0.46] }, F().view));
+    const plot = new Plot(root.querySelector('canvas'), Object.assign({ ratio: [0.8, 0.5] }, F().view));
     const ctl = root.querySelector('.controls');
     const sn = slider(ctl, { tex: '\\red{n}', min: 1, max: 200, step: 1, value: st.n, color: 'accent', aria: '長方形の本数 n' });
     sn.on((v) => { stop(); st.n = v; update(); });
@@ -75,6 +90,12 @@
       I.fill(g, f.f, f.a, f.b, { alpha: 0.18 });
       I.rects(g, f.f, f.a, f.b, st.n, st.mode, { dots: true });
       D.curve(g, f.f, { x0: f.a, x1: f.b, color: c.primary, width: 3 });
+      if (st.n <= 40) {
+        const n = st.n, dt = (f.b - f.a) / n, k = Math.min(n - 1, Math.floor(n * 0.6));
+        const x0 = f.a + k * dt, x1 = x0 + dt, xs = st.mode === 'right' ? x1 : st.mode === 'mid' ? x0 + dt / 2 : x0, h = f.f(xs);
+        const L = f.b - f.a;
+        markRect(g, x0, x1, h, '\\Delta t=\\dfrac{' + num(L, 2) + '}{' + n + '}', 'v=' + fm(h, 2));
+      }
       if (f.lab) g.tex(f.lab, f.b, f.f(f.b), { color: c.primary, size: 15, align: 'right', dx: -8, dy: f.f(f.b) > 0 ? -16 : 16 });
     };
     update();
@@ -126,12 +147,15 @@
   function initPara() {
     const root = $id('w-para');
     const f = (x) => x * x;
-    const st = { n: 5 };
-    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.12, xmax: 1.12, ymin: -0.1, ymax: 1.1, ratio: [0.8, 0.5] });
+    const st = { n: 5, k: 3 };
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.12, xmax: 1.25, ymin: -0.33, ymax: 1.1, ratio: [0.85, 0.55] });
     const sn = slider(root.querySelector('.controls'), { tex: '\\red{n}', min: 1, max: 100, step: 1, value: st.n, color: 'accent', aria: '長方形の本数 n' });
-    sn.on((v) => { st.n = v; update(); });
+    const sk = slider(root.querySelector('.controls'), { tex: '\\red{k}', min: 1, max: st.n, step: 1, value: st.k, color: 'accent', aria: '何番目の長方形か k' });
+    sn.on((v) => { st.n = v; sk.input.max = v; st.k = Math.min(st.k, v); sk.set(st.k); update(); });
+    sk.on((v) => { st.k = v; update(); });
     function update() {
-      const n = st.n, s = (n + 1) * (2 * n + 1) / (6 * n * n);
+      const n = st.n, s = (n + 1) * (2 * n + 1) / (6 * n * n), k = st.k;
+      tex(root, 'kth', '\\text{幅 }\\dfrac1{' + n + '}\\times\\text{高さ }\\left(\\dfrac{' + k + '}{' + n + '}\\right)^2=' + fm(Math.pow(k / n, 2) / n, 5));
       tex(root, 'sum', 'S_{' + n + '}=\\dfrac16\\left(1+\\dfrac1{' + n + '}\\right)\\left(2+\\dfrac1{' + n + '}\\right)=\\red{' + fm(s, 5) + '}');
       tex(root, 'exact', '\\dfrac13=0.33333\\cdots');
       plot.invalidate();
@@ -144,6 +168,10 @@
       I.fill(g, f, 0, 1, { alpha: 0.18 });
       I.rects(g, f, 0, 1, st.n, 'right', { dots: true });
       D.curve(g, f, { x0: -0.1, x1: 1.05, color: c.primary, width: 3 });
+      if (st.n <= 40) {
+        const n = st.n, k = st.k;
+        markRect(g, (k - 1) / n, k / n, (k / n) * (k / n), '\\dfrac1{' + n + '}', '\\left(\\dfrac{' + k + '}{' + n + '}\\right)^2');
+      }
       g.tex('y=x^2', 1, 1, { color: c.primary, size: 15, align: 'right', dx: -10, dy: -14 });
     };
     update();

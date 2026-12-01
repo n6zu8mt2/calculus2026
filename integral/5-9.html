@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-9.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-9.css?v=202612020205">
 </head>
 <body class="chapter ch9 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html" class="active" aria-current="page"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -162,7 +163,7 @@
       <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn" type="button" data-r="play">▶ 大きくしていく</button></div></div>
       <div class="stage"><span class="cap">$y=\dfrac1{x^2}$</span><canvas aria-label="y = 1/x² の 1 から b までの面積"></canvas></div>
       <div class="stage int-sub"><span class="cap">$y=\dfrac1x$</span><canvas aria-label="y = 1/x の 1 から b までの面積"></canvas></div>
-      <div class="stage int-sub"><span class="cap">面積を $b$ の関数として見る（横軸は $b$、目盛りは10倍ずつ）</span><canvas aria-label="面積 S(b) のグラフ。1/x² は 1 に近づき、1/x はいくらでも大きくなる"></canvas></div>
+      <div class="stage int-sub"><span class="cap">面積 $S(b)=\int_1^b\cdots$ を $b$ の関数として見る（横軸は $b$、10倍ずつ）</span><canvas aria-label="面積 S(b) のグラフ。1/x² は 1 に近づき、1/x はいくらでも大きくなる"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
@@ -329,18 +330,18 @@
 
   <nav class="pager" aria-label="前後の節">
     <a class="prev" href="5-8.html"><span class="dir">← 前の節</span><span class="nm">5.8 定積分の応用</span></a>
-    <a class="next" href="game.html"><span class="dir">ミニゲーム →</span><span class="nm">積分のダム</span></a>
+    <a class="next" href="5-10.html"><span class="dir">次の節 →</span><span class="nm">5.10 数値積分</span></a>
   </nav>
 </main>
 </div>
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
-<script src="../assets/plot.js?v=202612020147"></script>
-<script src="../assets/game.js?v=202612020147"></script>
-<script src="../diff/js/diff-common.js?v=202612020147"></script>
-<script src="js/int-common.js?v=202612020147"></script>
-<script src="js/5-9.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
+<script src="../assets/plot.js?v=202612020205"></script>
+<script src="../assets/game.js?v=202612020205"></script>
+<script src="../diff/js/diff-common.js?v=202612020205"></script>
+<script src="js/int-common.js?v=202612020205"></script>
+<script src="js/5-9.js?v=202612020205"></script>
 </body>
 </html>

@@ -490,6 +490,143 @@
     update();
   }
 
+  /* ==========================================================
+     5.10(5) チャレンジ：近似値を当てろ（'5-10:game'）
+     ========================================================== */
+  function parseNum(str) {
+    let s = String(str || '').trim().replace(/[０-９．]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+      .replace(/[−ー－]/g, '-').replace(/[／]/g, '/').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\s+/g, '');
+    if (!s) return NaN;
+    s = s.replace(/π|pi/gi, 'P').replace(/(\d|\))P/g, '$1*P').replace(/P(\d|\()/g, 'P*$1').replace(/P/g, '(' + Math.PI + ')');
+    if (!/^[0-9.+\-*/()e]*$/.test(s)) return NaN;
+    let v;
+    try { v = Function('"use strict";return (' + s + ');')(); } catch (e) { return NaN; }
+    return typeof v === 'number' && isFinite(v) ? v : NaN;
+  }
+  const near = (v, a, t) => Math.abs(v - a) <= t;
+  const GSTAGES = [
+    { name: '台形', f: (x) => x * x, a: 0, b: 2, n: 2, mode: 'trap', lab: 'y=x^2', view: { xmin: -0.25, xmax: 2.3, ymin: -0.4, ymax: 4.6 }, st: 0.5, sy: 1,
+      ans: 3, tol: 0.005, ph: '例：2.5',
+      text: '$\\displaystyle\\int_0^2x^2\\,dx$ を、$n=2$ の<b>台形公式</b>で近似すると、いくつ？',
+      hint: '$h=1$、$f_0=0,\\ f_1=1,\\ f_2=4$。台形公式は $\\dfrac h2\\{f_0+2f_1+f_2\\}$。',
+      answer: '<b>$3$</b><br>$h=\\dfrac{2-0}{2}=1$、$f_0=0,\\ f_1=1,\\ f_2=4$。<br>$\\dfrac12(0+2\\times1+4)=\\dfrac62=3$<br>本当の値は $\\dfrac83\\approx2.667$。$y=x^2$ は下にふくらむ（下に凸）ので、台形ははみ出して大きすぎる。',
+      judge(v) {
+        if (near(v, 3, this.tol)) return [true, '📐 台形の和、ぴったり！'];
+        if (near(v, 8 / 3, 0.005)) return [false, 'それは本当の値 $\\frac83$。台形公式で近似した値を求めよう。'];
+        if (near(v, 6, 0.005)) return [false, '$\\dfrac h2$ の $\\dfrac12$ を忘れていない？'];
+        if (near(v, 1, 0.005) || near(v, 5, 0.005)) return [false, 'それは左端（または右端）の長方形の和。台形は両端の平均の高さです。'];
+        return [false, v > 3 ? '大きすぎる。' : '小さすぎる。'];
+      } },
+    { name: 'シンプソン', f: Math.sin, a: 0, b: Math.PI, n: 2, mode: 'simp', lab: 'y=\\sin x', view: { xmin: -0.3, xmax: 3.6, ymin: -0.15, ymax: 1.3 }, st: 0.5, sy: 0.5,
+      ans: 2 * Math.PI / 3, tol: 0.003, ph: '例：pi/2',
+      text: '$\\displaystyle\\int_0^\\pi\\sin x\\,dx$（本当は $2$）を、$n=2$ の<b>シンプソンの公式</b>で近似すると、いくつ？（$\\pi$ を使って入れてもよい）',
+      hint: '$h=\\dfrac\\pi2$。$f_0=\\sin0=0$、$f_1=\\sin\\frac\\pi2=1$、$f_2=\\sin\\pi=0$。シンプソンは $\\dfrac h3\\{f_0+4f_1+f_2\\}$。',
+      answer: '<b>$\\dfrac{2\\pi}{3}\\approx2.094$</b><br>$h=\\dfrac\\pi2$、$f_0=0$、$f_1=1$、$f_2=0$。<br>$\\dfrac{\\pi}{6}(0+4\\times1+0)$<br>$=\\dfrac{4\\pi}{6}=\\dfrac{2\\pi}{3}$<br>本当の値 $2$ との差は約 $0.094$（たった3点で！）。',
+      judge(v) {
+        if (near(v, 2 * Math.PI / 3, this.tol)) return [true, '🌈 放物線がぴったり重なった！'];
+        if (near(v, 2, 0.003)) return [false, 'それは本当の値 $\\bigl[-\\cos x\\bigr]_0^\\pi=2$。シンプソンの公式で近似した値を求めよう。'];
+        if (near(v, 2 * Math.PI, 0.005)) return [false, '$\\dfrac h3$ の $\\dfrac13$ を忘れていない？'];
+        if (near(v, Math.PI / 2, 0.003)) return [false, 'それは台形公式 $\\dfrac h2(0+2+0)$ の値。シンプソンは係数 $1,4,1$ と $\\dfrac h3$。'];
+        if (near(v, Math.PI / 6, 0.003)) return [false, '真ん中の $f_1$ の係数は $4$ です。'];
+        return [false, v > 2 * Math.PI / 3 ? '大きすぎる。' : '小さすぎる。'];
+      } },
+    { name: '中点', f: (x) => 1 / x, a: 1, b: 3, n: 2, mode: 'mid', lab: 'y=\\dfrac1x', view: { xmin: 0.6, xmax: 3.3, ymin: -0.12, ymax: 1.2 }, st: 0.5, sy: 0.25,
+      ans: 16 / 15, tol: 0.003, ph: '例：5/4',
+      text: '$\\displaystyle\\int_1^3\\frac{dx}{x}=\\log3\\approx1.0986$ を、$n=2$ の<b>中点の長方形</b>で近似すると、いくつ？（分数でも小数でもよい）',
+      hint: '$h=1$。区間 $1\\leqq x\\leqq2$ と $2\\leqq x\\leqq3$ の真ん中は $x=1.5$ と $x=2.5$。',
+      answer: '<b>$\\dfrac{16}{15}\\approx1.067$</b><br>$h=1$、真ん中の値は $f(1.5)=\\dfrac23,\\ f(2.5)=\\dfrac25$。<br>$1\\times\\left(\\dfrac23+\\dfrac25\\right)$<br>$=\\dfrac{10+6}{15}=\\dfrac{16}{15}$<br>本当の値 $\\log3\\approx1.0986$ より少し小さい（$y=\\frac1x$ は下に凸なので、中点は足りない）。',
+      judge(v) {
+        if (near(v, 16 / 15, this.tol)) return [true, '📏 中点の長方形、ぴったり！'];
+        if (near(v, Math.log(3), 0.003)) return [false, 'それは本当の値 $\\log3$。中点の長方形で近似した値を求めよう。'];
+        if (near(v, 7 / 6, 0.003)) return [false, 'それは台形公式 $\\dfrac12\\left(1+2\\cdot\\frac12+\\frac13\\right)$。高さは区間の<b>真ん中</b> $x=1.5,\\ 2.5$ での値です。'];
+        if (near(v, 1.5, 0.003)) return [false, 'それは左端の長方形 $1+\\frac12$。高さは区間の真ん中での値です。'];
+        if (near(v, 5 / 6, 0.003)) return [false, 'それは右端の長方形 $\\frac12+\\frac13$。高さは区間の真ん中での値です。'];
+        return [false, v > 16 / 15 ? '大きすぎる。' : '小さすぎる。'];
+      } },
+    { name: '誤差の見積もり', f: fG, a: 0, b: 1, n: 8, mode: 'trap', lab: 'y=e^{-x^2}', view: { xmin: -0.12, xmax: 1.12, ymin: -0.1, ymax: 1.15 }, st: 0.25, sy: 0.25,
+      ans: 0.00024, tol: 0.00002, ph: '例：0.0005',
+      text: '$\\displaystyle\\int_0^1e^{-x^2}\\,dx$ を台形公式で計算したら、$n=8$ のときの誤差は $0.00096$ だった。$n=16$ にすると、誤差はおよそいくつになる？',
+      hint: '台形公式の誤差は $\\dfrac1{n^2}$ に比例。$n$ を2倍にすると、誤差は何分の1？',
+      answer: '<b>約 $0.00024$</b><br>台形の誤差は $\\dfrac{1}{n^2}$ に比例するので、$n$ を2倍にすると $\\dfrac1{2^2}=\\dfrac14$ 倍。<br>$0.00096\\times\\dfrac14=0.00024$（実際に計算すると $0.0002395$）',
+      judge(v) {
+        if (near(v, 0.00024, this.tol)) return [true, '🎯 見積もりどおり！'];
+        if (near(v, 0.00048, 0.00002)) return [false, '誤差は $\\dfrac1n$ ではなく $\\dfrac1{n^2}$ に比例します。$n$ を2倍にすると $\\dfrac14$ 倍。'];
+        if (near(v, 0.00006, 0.00001)) return [false, '$\\dfrac1{16}$ 倍になるのはシンプソンの公式。台形は $\\dfrac1{n^2}$ に比例します。'];
+        return [false, v > 0.00024 ? '大きすぎる（もっと減る）。' : '小さすぎる（そこまでは減らない）。'];
+      } },
+    { name: '何本必要？', f: fG, a: 0, b: 1, n: 4, mode: 'trap', lab: 'y=e^{-x^2}', view: { xmin: -0.12, xmax: 1.12, ymin: -0.1, ymax: 1.15 }, st: 0.25, sy: 0.25,
+      ans: 25, tol: 0, ph: '例：30', int: true,
+      text: '同じ $\\displaystyle\\int_0^1e^{-x^2}\\,dx$ を台形公式で計算する。$n=4$ のときの誤差は $0.00384$ だった。誤差を $0.0001$ 以下にするには、$n$ を<b>最小でいくつ</b>にすればよい？（誤差は $\\dfrac{1}{n^2}$ に比例するとして見積もる）',
+      hint: '$n$ のときの誤差は $0.00384\\times\\dfrac{16}{n^2}$ くらい。これが $0.0001$ 以下になるのは、$n^2\\geqq614.4$ のとき。',
+      answer: '<b>$n=25$</b><br>誤差 $\\approx0.00384\\times\\dfrac{4^2}{n^2}$<br>$=\\dfrac{0.06144}{n^2}\\leqq0.0001$<br>より $n^2\\geqq614.4$。<br>$24^2=576$、$25^2=625$ なので、最小の $n$ は $25$。<br>（実際に計算すると、$n=24$ で誤差 $0.000106$、$n=25$ で $0.0000981$。見積もりどおり）',
+      judge(v) {
+        if (v === 25) return [true, '🧮 ちょうど足りる本数！'];
+        if (v === 24) return [false, '$n=24$ だと $24^2=576\\lt614.4$ で、誤差は $0.0001$ より少し大きい。'];
+        if (near(v, 154, 1)) return [false, '$\\dfrac1n$ に比例すると考えていない？ 台形の誤差は $\\dfrac1{n^2}$ に比例します。'];
+        if (v > 25) return [false, 'それでも誤差は小さくなるけれど、聞いているのは<b>最小</b>の $n$。'];
+        return [false, '足りない。誤差が $0.0001$ 以下になるには、もっと $n$ が必要。'];
+      } },
+  ];
+  function initGameNInt() {
+    const root = $id('w-game-nint'), ctl = root.querySelector('.controls');
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.2, xmax: 2.3, ymin: -0.4, ymax: 4.6, ratio: [0.75, 0.46] });
+    const box = el('div', 'ang-row');
+    const lab = el('label', 'ang-lab', '答え');
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.className = 'ang-in'; inp.id = 'nint-ans'; lab.htmlFor = inp.id;
+    inp.setAttribute('autocomplete', 'off');
+    box.append(lab, inp);
+    ctl.append(box);
+    const B = L.game.gameButtons(ctl, '✔ 決定');
+    const conf = L.game.Confetti(root, plot);
+    const S = () => GSTAGES[game.k];
+    const game = L.game.GameShell(root, { key: '5-10:game', stages: GSTAGES, idle: '紙と電卓で計算して、答えを入れよう',
+      formula: function () { const v = parseNum(inp.value); return isFinite(v) ? '\\text{答え}=' + num(v, 6) : '\\text{答え}=\\ ?'; },
+      onStage(k, s) {
+        inp.value = ''; inp.disabled = false; inp.placeholder = s.ph;
+        B.bMain.disabled = false; B.bNext.hidden = true;
+        typeset(R(root, 'mission'));
+        plot.setView(s.view);
+      } });
+    inp.addEventListener('input', () => game.formula());
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    function go() {
+      const s = S();
+      if (game.done || game.used >= game.max) return;
+      const v = parseNum(inp.value);
+      if (!isFinite(v)) { game.result('数を入れてください（例：1.25、4/3、2pi/3）。', 'miss'); return; }
+      game.used++; game.renderThrows();
+      const r = s.judge(v);
+      if (r[0]) {
+        const n = 4 - game.used; game.award(n); game.done = true; B.bMain.disabled = true; inp.disabled = true;
+        B.bNext.hidden = game.k >= GSTAGES.length - 1;
+        game.result(r[1] + ' ' + L.game.starStr(n) + '（' + game.used + ' 回目）', 'hit');
+        plot.invalidate();
+        conf.fire(plot.w / 2, plot.h / 3);
+      } else {
+        let m = r[1];
+        if (game.used >= game.max) { m += '　― 3回使い切りました。「答えと解説」を見てから「やり直す」！'; B.bMain.disabled = true; inp.disabled = true; }
+        else inp.focus({ preventScroll: true });
+        game.result(m, 'miss');
+      }
+    }
+    B.bMain.addEventListener('click', go);
+    B.bRetry.addEventListener('click', () => game.setStage(game.k));
+    B.bNext.addEventListener('click', () => game.setStage(Math.min(game.k + 1, GSTAGES.length - 1)));
+    plot.draw = function (g) {
+      const s = S(), c = g.c;
+      // ステージ5はクリアすると n = 25 の台形を見せる
+      const n = game.k === 4 && game.done ? 25 : game.k === 3 && game.done ? 16 : s.n;
+      g.grid({ step: s.st, stepY: s.sy, xlabel: 'x', ylabel: 'y' });
+      drawApprox(g, s.f, s.a, s.b, n, s.mode);
+      if (s.b === Math.PI) g.tex('\\pi', Math.PI, 0, { color: c.muted, size: 13, align: 'center', valign: 'top', dy: 6 });
+      g.texPx('\\blue{' + s.lab + '}', g.w - 8, 6, { align: 'right', valign: 'top', size: 14 });
+      g.texPx('n=' + n, 8, 6, { align: 'left', valign: 'top', size: 14, color: c.accent });
+      conf.draw(g);
+    };
+    game.setStage(0);
+  }
+
   D.boot([
     [initFormulaFigs, 'main'],
     [initExamples, 'main'],
@@ -498,5 +635,6 @@
     [initPi, 'w-pi'],
     [initEuler, 'w-euler'],
     [initDrift, 'w-drift'],
+    [initGameNInt, 'w-game-nint'],
   ]);
 })();

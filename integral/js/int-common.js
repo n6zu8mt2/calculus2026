@@ -2,7 +2,7 @@
  * 依存: assets/common.js (Lab), assets/plot.js, diff/js/diff-common.js (Diff: R, tex, boot, curve, tangent, fmt)
  *
  * 色の約束: 積分する関数 f = 青(primary)、面積の塗り = 青のうす塗り（負の部分は赤のうす塗り）、
- *           細い長方形・Δx = 赤(accent)、原始関数・面積関数 F, S = オレンジ(violet)、接線 = 緑(teal)、置換した変数 t = 茶(amber)
+ *           細い長方形・Δx = 赤(accent)、原始関数・面積関数 F, S = オレンジ(violet)、接線 = 緑(teal)、置換した変数 t = 緑(amber)
  *
  *   Int.integrate(f, a, b, n)          … シンプソン則による数値積分（n は偶数の分割数、既定 2000）
  *   Int.sum(f, a, b, n, mode)          … 長方形の和（mode: 'left' | 'right' | 'mid' | 'trap'）

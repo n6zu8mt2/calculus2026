@@ -8,10 +8,10 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
 </head>
 <body class="chapter calm index-page">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -29,6 +29,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -38,7 +39,7 @@
     <p class="lead">
       積分は「少しずつ足し合わせる」道具です。速度のグラフの面積が走った距離になることから始め、面積を微分すると元の関数に戻る「微分積分学の基本定理」で、積分を微分の逆として計算できるようにします。
       そのあと、置換積分・部分積分・部分分数分解などの計算方法を身につけ、面積・体積・平均を求めたり、無限の先まで足したりします。
-      9つの節で学びます。各節で特に大事なことは <span class="key-mark">覚える</span> の枠にまとめてあります。
+      10の節で学びます。各節で特に大事なことは <span class="key-mark">覚える</span> の枠にまとめてあります。
     </p>
   </div>
 
@@ -117,6 +118,14 @@
           <p>$\int_1^\infty\dfrac{dx}{x^2}$・発散・ガブリエルのラッパ・ガウス積分</p>
         </div>
       </a>
+      <a class="card chap-card ch1" href="5-10.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.10節</span>
+          <h3>数値積分</h3>
+          <p>長方形・台形・シンプソンの公式・誤差の減り方・円周率の計算</p>
+        </div>
+      </a>
     </div>
     <a class="card island-card" href="game.html">
       <span class="isl-ic" aria-hidden="true">∫</span>
@@ -133,7 +142,7 @@
     <h2 class="h-sub"><span class="tag">まとめ</span>第5章のまとめ</h2>
     <a class="card keys-card" href="keys.html">
       <span class="keys-card-ttl">覚えることのまとめ <span aria-hidden="true">→</span></span>
-      <span class="keys-card-sub">9つの節の「覚える｜この節のまとめ」を1ページに集めました（印刷もできます）</span>
+      <span class="keys-card-sub">10の節の「覚える｜この節のまとめ」を1ページに集めました（印刷もできます）</span>
     </a>
     <div class="key summary"><div class="key-ttl">覚える｜第5章 積分の全体像</div>
       <p class="key-lead">積分は「少しずつ足し合わせる」こと。面積として見え、微分の逆として計算できる</p>
@@ -147,6 +156,7 @@
         <tr><th>三角関数</th><td>半角・積和・奇数乗の置換・$t=\tan\dfrac x2$<span class="use">（<a href="5-7.html">5.7</a>）</span></td></tr>
         <tr><th>応用</th><td>面積 $\displaystyle\int_a^b(f-g)\,dx$、回転体 $\pi\displaystyle\int_a^bf(x)^2\,dx$、平均値 $\dfrac{1}{b-a}\displaystyle\int_a^bf\,dx$<span class="use">（<a href="5-8.html">5.8</a>）</span></td></tr>
         <tr><th>広義積分</th><td>$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$、$\displaystyle\int_1^\infty\frac{dx}{x}=\infty$<span class="use">無限の先まで足す（<a href="5-9.html">5.9</a>）</span></td></tr>
+        <tr><th>数値積分</th><td>台形公式・シンプソンの公式<span class="use">公式で積分できない関数はコンピュータで足す（<a href="5-10.html">5.10</a>）</span></td></tr>
       </tbody></table></div>
     </div>
   </section>
@@ -160,7 +170,7 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
 <script>
   // ミニゲームのカードに、各節のチャレンジで集めた★の合計を表示
   (function () {
@@ -168,11 +178,11 @@
     if (!box || !window.Lab) return;
     function show() {
       var all = Lab.progress.all(), n = 0;
-      ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-7', '5-8', '5-9'].forEach(function (k) {
+      ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-7', '5-8', '5-9', '5-10'].forEach(function (k) {
         var v = all[k + ':game'] || {};
         Object.keys(v).forEach(function (i) { n += +v[i] || 0; });
       });
-      box.textContent = (all['5-badge'] && all['5-badge'].master ? '🏅 ' : '') + '★ ' + n + ' / 135';
+      box.textContent = (all['5-badge'] && all['5-badge'].master ? '🏅 ' : '') + '★ ' + n + ' / 150';
     }
     show();
     document.addEventListener('progress', show);

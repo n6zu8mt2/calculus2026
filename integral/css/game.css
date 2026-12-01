@@ -10,3 +10,4 @@
 .dm-scale { fill: none; stroke: var(--surface); stroke-width: 2; opacity: .8; }
 .dm-dam { fill: color-mix(in srgb, var(--muted) 55%, var(--plot-bg)); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
 .dm-out { fill: none; stroke: color-mix(in srgb, var(--primary) 45%, var(--plot-bg)); stroke-width: 7; stroke-linecap: round; }
+.dm-trib { stroke-width: 7; }

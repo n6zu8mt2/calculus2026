@@ -70,18 +70,18 @@
       const xs = W * 0.08, xl = W * 0.34, xr = W * 0.78, cw = Math.min(150, W * 0.25), ch = 40;
       const Y = (r) => 52 + r * 54 + ch / 2;
       g.texPx('\\text{符号}', xs, 22, { align: 'center', size: 14, color: c.muted });
-      g.texPx('\\blue{g}\\text{：微分していく}', xl, 22, { align: 'center', size: 15, color: c.text });
-      g.texPx('\\red{f}\\text{：積分していく}', xr, 22, { align: 'center', size: 15, color: c.text });
-      const box = (cx, cy, col, on, cur) => {
+      g.texPx('\\class{ul-dif}{g}\\text{：微分していく}', xl, 22, { align: 'center', size: 15, color: c.text });
+      g.texPx('\\class{ul-int}{f}\\text{：積分していく}', xr, 22, { align: 'center', size: 15, color: c.text });
+      const box = (cx, cy, col, on, cur, dash) => {
         ctx.save();
         ctx.beginPath(); ctx.roundRect(cx - cw / 2, cy - ch / 2, cw, ch, 8);
         ctx.fillStyle = col; ctx.globalAlpha = cur ? 0.22 : on ? 0.1 : 0.03; ctx.fill();
-        ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.lineWidth = cur ? 2.5 : 1.2; ctx.stroke();
+        ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.lineWidth = cur ? 3 : 2; if (dash) ctx.setLineDash([2, 4]); ctx.lineCap = 'round'; ctx.stroke();
         ctx.restore();
       };
       for (let r = 0; r < rows; r++) {
         const cy = Y(r);
-        box(xl, cy, c.primary, r < n, r === n - 1);
+        box(xl, cy, c.primary, r < n, r === n - 1, true);
         box(xr, cy, c.accent, r >= 1 && r <= n, r === n && r >= 1);
         if (r <= n || r === 0) g.texPx(e.d[r], xl, cy, { align: 'center', size: 19, color: c.text });
         if (r <= n || r === 0) g.texPx(e.i[r], xr, cy, { align: 'center', size: 19, color: c.text });
@@ -159,7 +159,7 @@
       const pa = P(a), pb = P(b);
       // 下の面積（青）：曲線と v 軸の間、v = g(a) から g(b)
       poly([[pa[0], 0]].concat(curve, [[pb[0], 0]]), c.primary, 0.28);
-      // 左の面積（茶）：曲線と u 軸の間、u = f(a) から f(b)
+      // 左の面積（緑）：曲線と u 軸の間、u = f(a) から f(b)
       poly([[0, pa[1]]].concat(curve, [[0, pb[1]]]), c.amber, 0.32);
       // 小さい長方形（灰色）
       poly([[0, 0], [pa[0], 0], pa, [0, pa[1]]], c.muted, 0.18);
@@ -175,8 +175,8 @@
       const A = areas();
       if (g.w >= 520) g.texPx('\\blue{\\text{下}}+\\amber{\\text{左}}=\\text{大きい長方形}-\\text{小さい長方形}', g.w - 8, 8, { align: 'right', valign: 'top', size: 13, color: c.text });
       const xm = (a + b) / 2;
-      if (A.Lf > 0.05) g.tex('\\amber{\\int v\\,du}', e.g(xm) * 0.45, e.f(xm), { align: 'center', size: 14 });
-      if (A.U > 0.05) g.tex('\\blue{\\int u\\,dv}', (pa[0] + pb[0]) / 2, Math.max(0.04 * (g.ymax - g.ymin), e.f((a + b) / 2) * 0.35), { align: 'center', size: 14 });
+      if (A.Lf > 0.05) g.tex('\\amber{' + e.lt + '}', e.g(xm) * 0.45, e.f(xm), { align: 'center', size: 14 });
+      if (A.U > 0.05) g.tex('\\blue{' + e.ut + '}', (pa[0] + pb[0]) / 2, Math.max(0.04 * (g.ymax - g.ymin), e.f((a + b) / 2) * 0.35), { align: 'center', size: 14 });
     };
     update();
   }
@@ -220,8 +220,8 @@
      5.5(6) チャレンジ：どちらを微分する？
      ========================================================== */
   const AL = (lines) => '$$\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}$$';
-  // 選択肢：a を積分する側（赤の下線）、b を微分する側（青の下線）
-  const OPT = (a, b) => '\\red{\\underline{' + a + '}}\\text{ を積分、}\\blue{\\underline{' + b + '}}\\text{ を微分}';
+  // 選択肢：a を積分する側（赤の実線の下線）、b を微分する側（青の点線の下線）
+  const OPT = (a, b) => '\\class{ul-int}{' + a + '}\\text{ を積分、}\\class{ul-dif}{' + b + '}\\text{ を微分}';
   const PSTAGES = [
     { name: '三角', q: '\\int x\\sin x\\,dx', f: (x) => x * sin(x), F: (x) => -x * cos(x) + sin(x), a: -6, b: 6, Ft: '-x\\cos x+\\sin x',
       opts: [
@@ -354,7 +354,7 @@
         g.line(E, 0, E, 1, { color: c.muted, width: 1.2, dash: [4, 4] });
         g.tex('e', E, 0, { align: 'center', valign: 'top', dy: 16, size: 14, color: c.muted });
         g.tex('y=\\log x', 3.2, log(3.2), { align: 'right', valign: 'bottom', dy: -8, size: 14, color: c.primary });
-        g.texPx('\\text{面積}=1', g.X(2.05), g.Y(0.28), { align: 'center', size: 14, color: c.primary });
+        g.texPx('\\int_1^e\\log x\\,dx=1', g.X(1.95), g.Y(0.3), { align: 'center', size: 14, color: c.primary });
       };
       plot.invalidate();
     });

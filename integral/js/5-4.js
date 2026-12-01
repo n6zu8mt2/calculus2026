@@ -134,7 +134,7 @@
       g.dot(x, 0, { r: 5, color: c.primary });
       g.tex('x', x, 0, { align: 'center', valign: 'top', dy: 6, size: 14, color: c.primary });
       const A = I.integrate(f.f, 0, x, 400);
-      g.texPx('\\text{面積}=\\amber{t}=' + fm(A, 3), g.w - 8, 8, { align: 'right', valign: 'top', size: 15, color: c.text });
+      if (Math.abs(x) > 0.35) g.tex('\\int_0^{' + fm(x, 2) + '}' + f.tex.replace(/\\dfrac/g, '\\frac') + '\\,dx=\\amber{t}=' + fm(A, 3), x / 2, f.f(x / 2) * 0.42, { align: 'center', size: 14, color: c.text });
       g.texPx('y=' + f.tex, 8, 8, { align: 'left', valign: 'top', size: 14, color: c.primary });
     };
     update();
@@ -147,10 +147,10 @@
     const root = $id('w-stretch');
     const EX = [
       { tex: '2x(x^2+1)^3', h: (x) => 2 * x * Math.pow(x * x + 1, 3), g: (x) => x * x + 1, dg: (x) => 2 * x, f: (t) => t * t * t,
-        a: 0, b: 1, ht: 'y=2x(x^2+1)^3', ft: 'y=\\amber{t}^3', dgt: (x) => '2\\times' + fm(x, 3),
+        a: 0, b: 1, ht: 'y=2x(x^2+1)^3', ft: 'y=\\amber{t}^3', fi: '\\amber{t}^3', dgt: (x) => '2\\times' + fm(x, 3),
         all: '\\int_0^12x(x^2+1)^3\\,dx=\\int_1^2\\amber{t}^3\\,d\\amber{t}=\\frac{15}{4}=3.75' },
       { tex: 'e^{2x}\\cdot2', h: (x) => 2 * exp(2 * x), g: (x) => 2 * x, dg: () => 2, f: (t) => exp(t),
-        a: 0, b: 1, ht: 'y=e^{2x}\\cdot2', ft: 'y=e^{\\amber{t}}', dgt: () => '2',
+        a: 0, b: 1, ht: 'y=e^{2x}\\cdot2', ft: 'y=e^{\\amber{t}}', fi: 'e^{\\amber{t}}', dgt: () => '2',
         all: '\\int_0^1e^{2x}\\cdot2\\,dx=\\int_0^2e^{\\amber{t}}\\,d\\amber{t}=e^2-1\\approx' + fm(exp(2) - 1, 3) },
     ];
     EX.forEach(function (e) {
@@ -176,8 +176,8 @@
     function update() {
       const e = E(), s = strip(), t0 = e.g(s.x0), t1 = e.g(s.x1), xm = (s.x0 + s.x1) / 2;
       const A1 = I.integrate(e.h, s.x0, s.x1, 200), A2 = I.integrate(e.f, t0, t1, 200);
-      tex(root, 'top', '\\red{dx}=' + fm(s.dx, 3) + ',\\ \\ \\text{面積}=' + fm(A1, 4));
-      tex(root, 'bot', '\\begin{aligned}&d\\amber{t}=' + fm(t1 - t0, 3) + '\\approx g\'(x)\\,\\red{dx}=' + e.dgt(xm) + '\\times' + fm(s.dx, 3) + '\\\\&\\text{面積}=' + fm(A2, 4) + '\\end{aligned}');
+      tex(root, 'top', '\\begin{aligned}&\\red{dx}=' + fm(s.dx, 3) + '\\\\&\\int_{' + fm(s.x0, 2) + '}^{' + fm(s.x1, 2) + '}' + e.tex + '\\,dx=' + fm(A1, 4) + '\\end{aligned}');
+      tex(root, 'bot', '\\begin{aligned}&d\\amber{t}=' + fm(t1 - t0, 3) + '\\approx g\'(x)\\,\\red{dx}=' + e.dgt(xm) + '\\times' + fm(s.dx, 3) + '\\\\&\\int_{' + fm(t0, 3) + '}^{' + fm(t1, 3) + '}' + e.fi + '\\,d\\amber{t}=' + fm(A2, 4) + '\\end{aligned}');
       tex(root, 'all', e.all);
       p1.invalidate(); p2.invalidate();
     }
@@ -199,6 +199,7 @@
       drawStrips(g, e.h, xs, st.j - 1, c.accent);
       D.curve(g, e.h, { x0: e.a, x1: e.b, color: c.primary, width: 3 });
       g.texPx('\\blue{' + e.ht + '}', g.X(e.a) + 10, 30, { align: 'left', valign: 'top', size: 16 });
+      g.texPx('\\text{全体の塗り}=\\int_{' + e.a + '}^{' + e.b + '}' + e.tex + '\\,dx', g.w - 8, 4, { align: 'right', valign: 'top', size: 13, color: c.muted });
       const s = strip();
       g.tex('\\red{dx}', (s.x0 + s.x1) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 16 });
     };
@@ -211,6 +212,7 @@
       drawStrips(g, e.f, ts, st.j - 1, c.amber);
       D.curve(g, e.f, { x0: e.ta, x1: e.tb, color: c.primary, width: 3 });
       g.texPx('\\blue{' + e.ft + '}', g.X(e.ta) + 10, 30, { align: 'left', valign: 'top', size: 16 });
+      g.texPx('\\text{全体の塗り}=\\int_{' + e.ta + '}^{' + e.tb + '}' + e.fi + '\\,d\\amber{t}', g.w - 8, 4, { align: 'right', valign: 'top', size: 13, color: c.muted });
       const s = strip();
       g.tex('\\amber{dt}', (e.g(s.x0) + e.g(s.x1)) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 16 });
     };
@@ -258,6 +260,7 @@
       I.fill(g, w, 0, st.a, { alpha: 0.28 });
       D.curve(g, w, { x0: 0, x1: 2.65, color: c.primary, width: 3 });
       g.line(st.a, 0, st.a, w(st.a), { color: c.amber, width: 2 });
+      if (st.a > 0.45) g.tex('\\int_0^{\\amber{a}}2\\pi r\\,e^{-r^2}dr', st.a / 2, Math.min(w(st.a / 2), w(st.a)) * 0.45, { align: 'center', size: 13, color: c.text });
       g.tex('\\amber{a}', st.a, 0, { align: 'center', valign: 'top', dy: 18, size: 14 });
       g.texPx('\\blue{y=2\\pi r\\,e^{-r^2}}\\ \\text{（輪の重み）}', g.w - 8, 8, { align: 'right', valign: 'top', size: 14 });
     };

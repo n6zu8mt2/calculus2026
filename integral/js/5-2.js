@@ -52,6 +52,34 @@
     } else g.grid({ step: o.sx || 1, stepY: o.sy || 1, xlabel: o.xl, ylabel: o.yl });
   }
 
+
+  // 塗った部分の中に「何の面積か」を書く。塗りが狭いときは上の空いた所に書き、引き出し線を引く
+  function areaLabel(g, f, a, b, str, o) {
+    o = o || {};
+    if (b - a < 1e-9) return;
+    const c = g.c, n = 80;
+    let m = 0, mx = 0, my = 0, hmax = 0;
+    for (let i = 0; i <= n; i++) {
+      const t = a + (b - a) * i / n, y = f(t), w = Math.abs(y);
+      m += w; mx += w * t; my += w * y / 2; hmax = Math.max(hmax, Math.abs(g.Y(y) - g.Y(0)));
+    }
+    if (m < 1e-9) return;
+    const cx = g.X(mx / m), cy = g.Y(my / m), wpx = g.X(b) - g.X(a);
+    if (wpx > (o.minW || 150) && hmax > 44) {
+      g.texPx(str, cx, cy, { align: 'center', size: 14, color: c.text });
+    } else {
+      // 右端 x の縦線とかさならないよう、縦線の左右の広い方に書く
+      const xb = g.X(b), right = xb < g.w / 2, ly = o.ly != null ? o.ly : 52;
+      const est = o.est || 240;
+      let lx = right ? xb + 10 : xb - 10, al = right ? 'left' : 'right';
+      if (right && g.w - lx < est) { lx = g.w - 6; al = 'right'; }
+      if (!right && lx < est) { lx = 6; al = 'left'; }
+      g.line(g.ix(cx), g.iy(cy), g.ix(right ? xb + 34 : xb - 34), g.iy(ly + 4), { color: c.muted, width: 1.2 });
+      g.dot(g.ix(cx), g.iy(cy), { r: 3, color: c.muted, stroke: false });
+      g.texPx(str, lx, ly, { align: al, valign: 'bottom', size: 13, color: c.text });
+    }
+  }
+
   /* ==========================================================
      5.2(1) 面積関数 S(x) と、その接線の傾き
      ========================================================== */
@@ -110,6 +138,7 @@
       g.line(x, g.ymin, x, g.ymax, { color: c.muted, width: 1, dash: [4, 4] });
       g.texPx('x', g.X(x) + 5, g.h - 4, { color: c.text, size: 14, align: 'left', valign: 'bottom' });
       g.tex('a=0', 0, 0, { color: c.muted, size: 12, align: 'right', valign: 'bottom', dx: -4, dy: -4 });
+      areaLabel(g, f.f, 0, x, '\\violet{S(x)}=\\int_0^{x}\\blue{f(t)}\\,dt=' + fm(f.S(x), 2), { minW: 190 });
     };
     ps.draw = function (g) {
       const c = g.c, f = F(), x = st.x;
@@ -123,7 +152,8 @@
       g.line(x, sx, x + run, sx, { color: c.teal, width: 1.5, dash: [4, 4] });
       g.line(x + run, sx, x + run, sx + m * run, { color: c.teal, width: 1.5, dash: [4, 4] });
       g.tex('\\text{傾き}=\\blue{f(x)}', x + run, sx + m * run / 2, { color: c.teal, size: 13, align: 'left', dx: 6 });
-      g.tex('S(x)', f.b, f.S(f.b), { color: c.violet, size: 14, align: 'right', valign: 'bottom', dx: -4, dy: -8, avoid: true });
+      const hi = f.S(f.b) > (g.ymin + g.ymax) / 2;
+      g.tex('S(x)=\\int_0^x f(t)\\,dt', f.b, f.S(f.b), { color: c.violet, size: 13, align: 'right', valign: hi ? 'top' : 'bottom', dx: -6, dy: hi ? 10 : -10, avoid: true });
     };
     setView(); update();
   }
@@ -177,10 +207,11 @@
       I.fill(g, f, 0, x, { alpha: 0.2 });
       strip(g, true);
       D.curve(g, f, { x0: 0, x1: 3.2, color: c.primary, width: 3 });
-      g.tex('\\violet{S(x)}', x / 2, f(x / 2) / 2, { size: 15, align: 'center' });
+      g.tex('\\violet{S(x)}=\\int_0^x\\blue{f(t)}\\,dt', x / 2, 0.4, { size: 13, align: 'center' });
+      g.tex('\\red{\\int_x^{x+h}f(t)\\,dt}', x + h / 2, f(x + h) + 0.15, { size: 13, align: 'center', valign: 'bottom' });
       g.tex('x', x, 0, { size: 13, align: 'center', valign: 'top', dy: 5 });
       g.tex('x+\\red h', x + h, 0, { size: 13, align: 'left', valign: 'top', dy: 5, dx: h < 0.5 ? 6 : -10 });
-      g.tex('\\blue{f(x)}', x, f(x) / 2, { size: 13, align: 'right', dx: -4, avoid: true });
+      g.tex('\\blue{f(x)}', x, f(x) * 0.8, { size: 13, align: 'right', dx: -4, avoid: true });
     };
     pz.draw = function (g) {
       const c = g.c, x = st.x, h = st.h;
@@ -225,7 +256,7 @@
     chipRow(R(root, 'fns'), MOVES, 0, (it, i) => { st.k = i; setView(); update(); });
     function update() {
       const m = M(), t = st.t;
-      tex(root, 'v', '\\blue{v(' + fm(t, 2) + ')}=' + m.v0 + '+\\int_0^{' + fm(t, 2) + '}(' + m.a + ')\\,du=' + m.v0 + (m.a < 0 ? '' : '+') + m.a + '\\times' + fm(t, 2) + '=\\blue{' + fm(v(t), 3) + '}');
+      tex(root, 'v', '\\blue{v(' + fm(t, 2) + ')}=' + m.v0 + '+\\int_0^{' + fm(t, 2) + '}(' + m.a + ')\\,du=\\blue{' + fm(v(t), 3) + '}');
       tex(root, 'x', '\\violet{x(' + fm(t, 2) + ')}=\\int_0^{' + fm(t, 2) + '}\\blue{v(u)}\\,du=\\violet{' + fm(x(t), 3) + '}');
       setHTML(R(root, 'how'), m.note);
       pa.invalidate(); pv.invalidate(); px.invalidate();
@@ -237,7 +268,7 @@
       I.fill(g, a, 0, t, { alpha: 0.22 });
       D.curve(g, a, { x0: 0, x1: T(), color: c.text, width: 2.5 });
       g.line(t, g.ymin, t, g.ymax, { color: c.muted, width: 1, dash: [4, 4] });
-      g.texPx('\\text{面積}=' + fm(m.a * t, 2) + '\\ (=\\text{速度の変化})', g.w - 8, m.a > 0 ? g.Y(m.a) + 6 : g.Y(m.a) - 6, { align: 'right', valign: m.a > 0 ? 'top' : 'bottom', size: 13, color: c.text });
+      g.texPx('\\int_0^{' + fm(t, 2) + '}a\\,du=' + fm(m.a * t, 2) + '\\ (\\text{速度の変化})', g.w - 8, m.a > 0 ? g.Y(m.a) + 6 : g.Y(m.a) - 6, { align: 'right', valign: m.a > 0 ? 'top' : 'bottom', size: 13, color: c.text });
     };
     pv.draw = function (g) {
       const c = g.c, m = M(), t = st.t;
@@ -247,7 +278,7 @@
       g.line(t, g.ymin, t, g.ymax, { color: c.muted, width: 1, dash: [4, 4] });
       g.dot(t, v(t), { r: 5, color: c.primary });
       const low = m.a > 0;
-      g.texPx('\\text{面積}=' + fm(x(t), 2) + '\\ (=\\text{位置の変化})', g.w - 8, low ? g.Y(0) - 22 : 6, { align: 'right', valign: low ? 'bottom' : 'top', size: 13, color: c.primary });
+      g.texPx('\\int_0^{' + fm(t, 2) + '}v\\,du=' + fm(x(t), 2) + '\\ (\\text{位置の変化})', g.w - 8, low ? g.Y(0) - 22 : 26, { align: 'right', valign: low ? 'bottom' : 'top', size: 13, color: c.primary });
     };
     px.draw = function (g) {
       const c = g.c, m = M(), t = st.t;
@@ -344,7 +375,7 @@
       formula: function () {
         const s = S(), a = s.S(st.x);
         return '\\begin{aligned}&\\blue{f(x)=' + s.ftex + '}\\qquad\\text{選択：}' + (st.sel < 0 ? '\\text{まだ}' : '\\text{（' + KANA[st.sel] + '）}') +
-          '\\\\&\\text{0 から }' + xTeX(s, st.x) + '\\text{ までの面積}\\ ' + (Math.abs(a - Math.round(a * 100) / 100) < 1e-9 ? '=' : '\\approx') + fm(a, 2) + '\\end{aligned}';
+          '\\\\&\\int_0^{' + xTeX(s, st.x) + '}f(t)\\,dt\\ ' + (Math.abs(a - Math.round(a * 100) / 100) < 1e-9 ? '=' : '\\approx') + fm(a, 2) + '\\end{aligned}';
       },
       onStage(k, s) {
         st.sel = -1; st.mark = null; st.x = s.x0;
@@ -420,6 +451,7 @@
       const c = g.c, s = S(), x = st.x;
       axes(g, { pi: s.pi, sx: 1, sy: s.sy, xl: 'x', yl: 'y' });
       I.fill(g, s.f, 0, x, { alpha: 0.25 });
+      areaLabel(g, s.f, 0, x, '\\int_0^{' + xTeX(s, x) + '}f(t)\\,dt=' + fm(s.S(x), 2), { minW: 170, ly: 34, est: 150 });
       D.curve(g, s.f, { x0: 0, x1: s.b, color: c.primary, width: 3.5 });
       g.texPx('\\text{青い点をドラッグ}', g.w - 10, 8, { align: 'right', valign: 'top', size: 13, color: c.primary });
       conf.draw(g);
@@ -439,11 +471,13 @@
         const c = g.c, f = (x) => x - 1, S = (x) => x * x / 2 - x;
         g.grid({ step: 1, stepY: 0.5, xlabel: 'x', ylabel: 'y' });
         I.fill(g, f, 0, 2, { alpha: 0.22 });
+        g.tex('-\\tfrac12', 0.6, -0.2, { color: c.accent, size: 13, align: 'center' });
+        g.tex('+\\tfrac12', 1.7, 0.27, { color: c.primary, size: 13, align: 'center' });
         D.curve(g, f, { x0: 0, x1: 3.2, color: c.primary, width: 3 });
         D.curve(g, S, { x0: 0, x1: 3.2, color: c.violet, width: 3 });
         g.dot(1, -0.5, { r: 5, color: c.violet });
         g.tex('y=f(x)', 3.1, f(3.1), { color: c.primary, size: 14, align: 'right', dx: -8, dy: -12 });
-        g.tex('y=S(x)', 2.6, S(2.6), { color: c.violet, size: 14, align: 'left', dx: 8, dy: 8 });
+        g.tex('y=S(x)=\\int_0^x f(t)\\,dt', 2.0, S(2.0), { color: c.violet, size: 13, align: 'left', dx: 8, dy: 14 });
         g.tex('\\left(1,\\,-\\tfrac12\\right)', 1, -0.5, { color: c.violet, size: 13, align: 'center', valign: 'top', dy: 8 });
       };
       plot.invalidate();

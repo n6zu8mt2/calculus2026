@@ -169,8 +169,8 @@
       g.tex('-a', -a, 0, { color: c.primary, size: 14, align: 'center', valign: f.f(-a) < 0 ? 'bottom' : 'top', dy: f.f(-a) < 0 ? -6 : 8 });
       if (f.kind !== 'mix') {
         const l = f.F(0) - f.F(-a), r = f.F(a) - f.F(0), yl = f.f(-a / 2) / 2, yr = f.f(a / 2) / 2;
-        g.tex((l >= 0 ? '+' : '') + fm(l, 2), -a / 2, yl, { color: l >= 0 ? c.primary : c.accent, size: 14, align: 'center', dy: l >= 0 ? -10 : 10 });
-        g.tex((r >= 0 ? '+' : '') + fm(r, 2), a / 2, yr, { color: r >= 0 ? c.primary : c.accent, size: 14, align: 'center', dy: r >= 0 ? -10 : 10 });
+        g.tex('\\int_{-a}^0=' + fm(l, 2), -a / 2, yl, { color: l >= 0 ? c.primary : c.accent, size: 14, align: 'center', dy: l >= 0 ? -10 : 10 });
+        g.tex('\\int_0^a=' + fm(r, 2), a / 2, yr, { color: r >= 0 ? c.primary : c.accent, size: 14, align: 'center', dy: r >= 0 ? -10 : 10 });
       }
       g.texPx('y=' + f.tex, g.w - 10, 8, { color: c.primary, size: 15, align: 'right', valign: 'top' });
     };
@@ -221,6 +221,12 @@
       D.curve(g, e.f, { color: c.primary, width: 3 });
       [e.a, e.b].forEach((t) => { I.vline(g, t, e.f(t)); g.dot(t, e.f(t), { r: 4.5, color: c.text }); });
       g.tex('\\red{dx}', x, e.g(x), { size: 13, align: 'center', valign: 'top', dy: 6 });
+      // 塗った部分が何の面積か（引き出し線）
+      const mx = st.k === 2 ? 2.2 : (e.a + e.b) / 2 + (st.k === 0 ? 0.35 : -0.2), my = (e.f(mx) + e.g(mx)) / 2, left = st.k >= 1;
+      const tx = left ? 8 : g.w - 8, ty = st.k === 2 ? g.h * 0.8 : 10;
+      g.line(mx, my, g.ix(tx + (left ? 120 : -120)), g.iy(ty + 18), { color: c.muted, width: 1.2 });
+      g.dot(mx, my, { r: 3.5, color: c.text, stroke: false });
+      g.texPx('\\text{面積}=\\int_{' + e.at + '}^{' + e.bt + '}\\{' + e.diff() + '\\}dx=' + fm(e.S, 3), tx, ty, { align: left ? 'left' : 'right', valign: 'top', size: 14, color: c.text });
       const lab = st.k === 2 ? { fx: 2.6, gx: 3.6 } : st.k === 1 ? { fx: 2.5, gx: -1.75 } : { fx: 0.7, gx: 4.4 };
       g.tex(e.ft, lab.fx, e.f(lab.fx), { color: c.primary, size: 15, align: 'center', dy: -16, avoid: true });
       g.tex(e.gt, lab.gx, e.g(lab.gx), { color: c.teal, size: 15, align: 'center', dy: st.k === 0 ? -18 : 16, avoid: true });
@@ -529,8 +535,10 @@
           g.grid({ step: 1, stepY: 1, xlabel: 'x', ylabel: 'y' });
           I.fill(g, f, 0, 2, { alpha: 0.25 });
           D.curve(g, f, { x0: -0.3, x1: 2.1, color: c.primary, width: 3 });
-          g.tex('\\frac23', 0.45, 0.35, { color: c.primary, size: 14, align: 'center' });
-          g.tex('\\frac43', 1.65, 0.75, { color: c.primary, size: 14, align: 'center' });
+          g.tex('\\int_0^1(1-x^2)dx=\\frac23', 0.05, 1.5, { color: c.text, size: 13, align: 'left' });
+          g.line(0.4, 0.4, 0.3, 1.35, { color: c.muted, width: 1 });
+          g.tex('\\int_1^2(x^2-1)dx=\\frac43', 1.15, 2.4, { color: c.text, size: 13, align: 'right' });
+          g.line(1.6, 0.6, 1.1, 2.25, { color: c.muted, width: 1 });
           g.tex('y=|x^2-1|', 2.05, 3.1, { color: c.primary, size: 14, align: 'right', dx: -12 });
         } else {
           g.grid({ step: 1, stepY: 1, xlabel: 'x', ylabel: 'y' });
@@ -538,8 +546,9 @@
           D.curve(g, (x) => x * x, { color: c.teal, width: 3 });
           D.curve(g, (x) => 2 * x, { color: c.primary, width: 3 });
           g.tex('y=2x', 1.2, 2.4, { color: c.primary, size: 14, align: 'right', dx: -8, dy: -6 });
-          g.tex('y=x^2', 2.15, 4.2, { color: c.teal, size: 14, align: 'left', dx: 6 });
-          g.tex('S=\\frac43', 1.05, 1.55, { color: c.primary, size: 14, align: 'center' });
+          g.tex('y=x^2', 2.2, 3.1, { color: c.teal, size: 14, align: 'left', dx: 4 });
+          g.tex('\\int_0^2(2x-x^2)dx=\\frac43', -0.5, 3.6, { color: c.text, size: 13, align: 'left' });
+          g.line(1, 1.5, 0.4, 3.35, { color: c.muted, width: 1 });
         }
       };
       plot.invalidate();

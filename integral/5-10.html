@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-10.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-10.css?v=202612020205">
 </head>
 <body class="chapter ch1 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html" class="active" aria-current="page"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -37,7 +38,7 @@
     <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
     <div>
       <div class="eyebrow">第5章 積分 ／ 5.10節</div>
-      <h1><span class="chap-no">5.10</span>数値積分：コンピュータで足す（試作）</h1>
+      <h1><span class="chap-no">5.10</span>数値積分：コンピュータで足す</h1>
     </div>
   </header>
 
@@ -46,9 +47,9 @@
     <ol>
       <li>公式では積分できない関数があり、そのときはコンピュータで「足し算」して近似値を求めることを説明できる。</li>
       <li>中点の長方形・台形公式・シンプソンの公式で、定積分の近似値を計算できる。</li>
-      <li>分ける数 $n$ を増やすと誤差がどう減るか（台形は $\frac{1}{n^2}$、シンプソンは $\frac{1}{n^4}$）を、表とグラフで説明できる。</li>
+      <li>分ける数 $n$ を増やすと誤差がどう減るか（台形は $\frac{1}{n^2}$、シンプソンは $\frac{1}{n^4}$）を、すきまの図と表で説明できる。</li>
     </ol>
-    <div class="goal-meta">図 10個 ・ 確認問題 3問 ・ この節は試作です（目次には載っていません）</div>
+    <div class="goal-meta">図 10個 ・ チャレンジ 5ステージ ・ 確認問題 3問</div>
   </div>
 
   <p class="prereq">この節で使うこと：<a href="5-1.html">5.1節</a>の 長方形の和（区分求積）、<a href="5-2.html">5.2節</a>の 微分積分学の基本定理、<a href="../diff/4-9.html">4.9節</a>の 数値微分と誤差、<a href="../diff/4-1.html">4.1節</a>の ボールの落下 $x=5t^2$</p>
@@ -336,6 +337,16 @@
       </div>
     </div>
 
+    <div class="key"><div class="key-ttl">覚える｜積分は少しずつ足していく計算</div>
+      <p class="key-lead key-big">コンピュータは「速さ×短い時間」を足して位置を求める（長方形の和）</p>
+      $$v\leftarrow v+a\,\Delta t,\qquad x\leftarrow x+v\,\Delta t\qquad(\text{オイラー法})$$
+      <ul>
+        <li>ずれは $\Delta t$ に比例する（左端・右端の長方形と同じ）。正確にしたいときは台形・シンプソンのような方法を使う</li>
+        <li>測った値のずれ $\varepsilon$ は、2回積分すると $\frac12\varepsilon t^2$ にふくらむ</li>
+      </ul>
+      <p class="key-note">例：ボールの落下を $30$ fps で計算すると、1秒で $5\times\frac{31}{30}\approx5.17$ m（本当は $5$ m）。</p>
+    </div>
+
     <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
       <div class="table-wrap"><table class="key-table"><tbody>
         <tr><th>数値積分</th><td>原始関数が式で書けない関数（$e^{-x^2}$、$\frac{\sin x}{x}$ など）は、分けた点での値を足して近似する</td></tr>
@@ -344,6 +355,27 @@
         <tr><th>例</th><td>$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$、$\displaystyle\int_0^1e^{-x^2}\,dx\approx0.7468$</td></tr>
         <tr><th>現実の話</th><td>ゲームの物理 $x\leftarrow x+v\Delta t$ は長方形の和（ずれは $\Delta t$ に比例）。加速度のずれ $\varepsilon$ は、位置では $\frac12\varepsilon t^2$ にふくらむ</td></tr>
       </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：近似値を当てろ</h2>
+
+    <p>
+      数値積分の計算係になりましょう。台形・中点・シンプソンの公式で近似値を計算したり、誤差の減り方から必要な $n$ を見積もったりします。
+      紙と電卓で計算して、答えの数を入力します（<code>2pi/3</code> のような $\pi$ を使った式や分数も入れられます）。3回まで挑戦できて、1回目で正解すれば★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-nint">
+      <div class="widget-head">近似値を当てろ <span class="game-total" data-r="total"></span><span class="hint">計算してから入力</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="近似した図形と曲線。はみ出し・足りない部分"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
     </div>
 
   </section>
@@ -380,20 +412,20 @@
     </details>
   </section>
 
-  <nav class="pager" aria-label="移動">
-    <a class="prev" href="5-9.html"><span class="dir">← 5.9</span><span class="nm">広義積分</span></a>
-    <a class="next" href="index.html"><span class="dir">目次 →</span><span class="nm">第5章 積分</span></a>
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-9.html"><span class="dir">← 前の節</span><span class="nm">5.9 広義積分</span></a>
+    <a class="next" href="game.html"><span class="dir">ミニゲーム →</span><span class="nm">積分のダム</span></a>
   </nav>
 </main>
 </div>
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
-<script src="../assets/plot.js?v=202612020147"></script>
-<script src="../assets/game.js?v=202612020147"></script>
-<script src="../diff/js/diff-common.js?v=202612020147"></script>
-<script src="js/int-common.js?v=202612020147"></script>
-<script src="js/5-10.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
+<script src="../assets/plot.js?v=202612020205"></script>
+<script src="../assets/game.js?v=202612020205"></script>
+<script src="../diff/js/diff-common.js?v=202612020205"></script>
+<script src="js/int-common.js?v=202612020205"></script>
+<script src="js/5-10.js?v=202612020205"></script>
 </body>
 </html>

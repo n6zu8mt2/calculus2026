@@ -8,3 +8,8 @@
 }
 .d510-fig { max-width: 560px; }
 .d510-ex .stage { max-width: 600px; }
+#w-game-nint .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-game-nint .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-game-nint .readout .row > :not(.k) { flex-basis: 100%; min-width: 0; }
+}

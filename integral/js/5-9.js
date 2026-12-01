@@ -22,6 +22,31 @@
     btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === cur)));
     return btns;
   }
+  /* 塗った部分に「面積 = ∫… = 値」を書く。塗りが広ければ中に、細い・小さいときは引き出し線で外に。
+     o.slot: 外に出すときの高さ（キャンバスの高さに対する割合）、o.side: 'auto' | 'left' | 'right' */
+  function areaLabel(g, f, lo, hi, str, o) {
+    o = o || {};
+    const c = g.c, a = Math.max(lo, g.xmin), b = Math.min(hi, g.xmax);
+    if (!(b > a)) return false;
+    let sw = 0, sx = 0, sy = 0;
+    for (let i = 0; i <= 160; i++) {
+      const x = a + (b - a) * i / 160, h = clamp(f(x), 0, g.ymax);
+      if (!isFinite(h)) continue;
+      sw += h; sx += x * h; sy += h * h / 2;
+    }
+    if (sw <= 0) return false;
+    const cx = sx / sw, cy = sy / sw, px = g.X(cx), py = g.Y(cy);
+    const wpx = g.X(b) - g.X(a), hpx = g.Y(0) - g.Y(2 * cy), LW = o.w || 200;
+    if (!o.out && wpx >= LW + 10 && hpx >= 46) { g.texPx(str, px, py, { align: 'center', size: 15, color: c.text }); return true; }
+    const right = o.side === 'right' || (o.side !== 'left' && px < g.w * 0.55);
+    let tx = right ? Math.max(px + 36, 0) : px - 36;
+    tx = right ? Math.min(tx, g.w - LW - 6) : Math.max(tx, LW + 6);
+    const ty = g.h * (o.slot == null ? 0.2 : o.slot);
+    g.line(cx, cy, g.ix(tx + (right ? -4 : 4)), g.iy(ty), { color: c.muted, width: 1.2 });
+    g.dot(cx, cy, { r: 3.5, color: c.text, stroke: false });
+    g.texPx(str, tx, ty, { align: right ? 'left' : 'right', size: 15, color: c.text });
+    return true;
+  }
   // b = 10^s の表示（1, 10, 100, 1000, 10^4）
   const bFmt = (b) => (b < 10 ? fm(b, 2) : b < 100 ? fm(b, 1) : String(Math.round(b)));
 
@@ -149,15 +174,15 @@
       D.curve(g, f, { x0: 0.7, x1: g.xmax, color: c.primary, width: 3 });
       I.vline(g, 1, 1);
       if (b <= g.xmax) { I.vline(g, b, f(b), { color: c.primary }); g.tex('b', b, f(b), { color: c.primary, size: 14, align: 'left', dx: 6, dy: -12 }); }
-      else g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで続く}', g.w - 8, g.Y(0.32), { align: 'right', size: 13, color: c.primary });
+      else g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで}', g.w - 8, g.Y(0.55), { align: 'right', size: 13, color: c.primary });
       const S = ft === 2 ? 1 - 1 / b : Math.log(b);
-      g.texPx('\\violet{S=' + fm(S, 3) + '}', g.X(2.2), g.Y(0.62), { align: 'left', size: 15 });
+      areaLabel(g, f, 1, b, '\\text{面積}=\\int_1^{b}\\frac{dx}{' + (ft === 2 ? 'x^2' : 'x') + '}=' + fm(S, 3), { slot: 0.35 });
     }
     p2.draw = (g) => drawArea(g, (x) => 1 / (x * x), 2);
     p1.draw = (g) => drawArea(g, (x) => 1 / x, 1);
     pS.draw = function (g) {
       const c = g.c, ctx = g.ctx;
-      g.grid({ step: 1, stepY: 2, labels: false, xlabel: 'b', ylabel: 'S' });
+      g.grid({ step: 1, stepY: 2, labels: false, xlabel: 'b', ylabel: '' });
       ['1', '10', '100', '1000', '10^4'].forEach((t, i) => g.texPx(t, g.X(i), g.Y(0) + 4, { align: 'center', valign: 'top', size: 12, color: c.muted }));
       [2, 4, 6, 8, 10].forEach((v) => g.texPx(String(v), g.X(0) - 5, g.Y(v), { align: 'right', size: 12, color: c.muted }));
       g.line(0, 1, g.xmax, 1, { color: c.muted, width: 1, dash: [5, 4] });
@@ -197,7 +222,7 @@
       lo: () => 0, hi: (p) => p, S: (p) => 1 - Math.exp(-p), lim: () => 1, view: [-0.5, 10.6, -0.12, 1.2], Sy: [-0.12, 1.3],
       I: () => '\\int_0^{b}e^{-x}\\,dx=1-e^{-b}', L: () => '\\lim_{b\\to\\infty}\\left(1-e^{-b}\\right)=1' },
     atan: { title: '$\\displaystyle\\int_{-b}^{b}\\frac{dx}{1+x^2}$ の $b$ を大きくする（両側を同時に伸ばす）', f: (x) => 1 / (1 + x * x), mode: 'log', umin: -1, umax: 3, u0: -0.3, sym: true,
-      lo: (p) => -p, hi: (p) => p, S: (p) => 2 * Math.atan(p), lim: () => PI, view: [-10.6, 10.6, -0.15, 1.25], Sy: [-0.25, 3.6],
+      lo: (p) => -p, hi: (p) => p, S: (p) => 2 * Math.atan(p), lim: () => PI, view: [-10.6, 10.6, -0.15, 1.65], Sy: [-0.25, 3.6],
       I: () => '\\int_{-b}^{b}\\frac{dx}{1+x^2}=2\\tan^{-1}b', L: () => '\\to\\frac\\pi2-\\left(-\\frac\\pi2\\right)=\\pi' },
     sqrt0: { title: '$\\displaystyle\\int_\\varepsilon^1\\frac{dx}{\\sqrt x}$ の $\\varepsilon$ を $0$ に近づける', f: (x) => 1 / Math.sqrt(x), mode: 'eps', umin: 0, umax: 4, u0: 0.5,
       lo: (p) => p, hi: () => 1, S: (p) => 2 - 2 * Math.sqrt(p), lim: () => 2, view: [-0.1, 1.45, -0.4, 7], Sy: [-0.2, 2.4],
@@ -223,7 +248,7 @@
       root.innerHTML = '<div class="widget-head"><span>' + C.title + '</span><span class="hint">スライダーか「▶」で端を動かす</span></div>' +
         '<div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn" type="button" data-r="play"></button></div></div>' +
         '<div class="stage"><canvas aria-label="関数のグラフと、端を動かしたときの面積"></canvas></div>' +
-        '<div class="stage int-sub"><span class="cap">面積 $S$ の変化（横軸は $' + V + '$' + (C.mode === 'lin' ? '' : '、目盛りは10倍ずつ') + '）</span><canvas aria-label="面積 S のグラフ"></canvas></div>' +
+        '<div class="stage int-sub"><span class="cap" data-r="cap"></span><canvas aria-label="面積 S のグラフ"></canvas></div>' +
         '<div class="panel two"><div class="controls"></div><div class="readout">' +
         '<div class="row"><span class="k">面積</span><span class="tex" data-r="s"></span></div>' +
         '<div class="row"><span class="k">極限</span><span class="tex" data-r="lim"></span></div>' +
@@ -257,6 +282,7 @@
       show();
       function update() {
         const p = P(st.u), S = C.S(p, st.a), lim = C.lim(st.a);
+        setHTML(R(root, 'cap'), '$S(' + V + ')=' + C.I(st.a).split('=')[0] + '$ の変化（横軸は $' + V + '$' + (C.mode === 'lin' ? '' : '、目盛りは10倍ずつ') + '）');
         tex(root, 's', C.I(st.a) + '=\\violet{' + fm(S, 4) + '}\\quad(' + V + '=' + pTex(p) + ')');
         tex(root, 'lim', C.L(st.a) + (isFinite(lim) ? '\\ \\ (\\text{収束})' : '\\ \\ (\\text{発散})'));
         let h;
@@ -268,7 +294,7 @@
       pm.draw = function (g) {
         const c = g.c, p = P(st.u), f = (x) => C.f(x, st.a);
         const lo = Math.max(C.lo(p), g.xmin), hi = Math.min(C.hi(p), g.xmax);
-        g.grid({ step: gridStep(g.xmax - g.xmin), stepY: gridStep(g.ymax - g.ymin), xlabel: 'x', ylabel: 'y' });
+        g.grid({ step: gridStep(g.xmax - g.xmin), stepY: gridStep(g.ymax - g.ymin), xlabel: 'x', ylabel: C.sym ? '' : 'y' });
         const fc = (x) => clamp(f(x), g.ymin - 1, g.ymax + 1);
         I.fill(g, fc, lo, hi, { alpha: 0.3, n: 600 });
         D.curve(g, f, { x0: eps ? Math.max(g.xmin, C.lo(1e-6)) : g.xmin, x1: g.xmax, color: c.primary, width: 3, n: 900 });
@@ -279,10 +305,10 @@
           g.tex(V, endX, ym, { color: c.accent, size: 15, align: 'left', dx: 5 });
           if (C.sym) { g.line(-endX, 0, -endX, f(-endX), { color: c.accent, width: 2.5 }); g.tex('-b', -endX, ym, { color: c.accent, size: 15, align: 'right', dx: -5 }); }
         } else if (!eps) {
-          g.texPx('\\red{\\to\\ b=' + bFmt(p) + '}\\ \\text{まで続く}', g.w - 8, g.Y((g.ymax + g.ymin) * 0.35), { align: 'right', size: 13 });
-          if (C.sym) g.texPx('\\text{まで続く}\\ \\red{-b\\leftarrow}', 8, g.Y((g.ymax + g.ymin) * 0.35), { align: 'left', size: 13 });
+          g.texPx('\\red{\\to\\ b=' + bFmt(p) + '}\\ \\text{まで}', g.w - 8, g.Y(g.ymax * 0.42), { align: 'right', size: 13 });
+          if (C.sym) g.texPx('\\red{-b\\leftarrow}\\ \\text{まで}', 8, g.Y(g.ymax * 0.42), { align: 'left', size: 13 });
         }
-        g.texPx('\\violet{S=' + fm(C.S(p, st.a), 3) + '}', g.w * 0.62, g.h * 0.2, { align: 'left', size: 16 });
+        areaLabel(g, fc, C.lo(p), C.hi(p), '\\text{面積}=' + C.I(st.a).split('=')[0] + '=' + fm(C.S(p, st.a), 3), C.sym ? { w: 230, out: true, side: 'left', slot: 0.09 } : { w: 230 });
       };
       pS.draw = function (g) {
         const c = g.c, lim = C.lim(st.a);
@@ -298,7 +324,7 @@
         if (isFinite(lim) && lim < g.ymax) {
           g.line(g.xmin, lim, g.xmax, lim, { color: c.violet, width: 1.2, dash: [5, 4] });
           g.tex('\\text{近づく値 }' + fm(lim, 3), g.xmin, lim, { color: c.violet, size: 12, align: 'left', valign: 'bottom', dx: 26, dy: -3 });
-        } else if (!isFinite(lim)) g.texPx('\\violet{S\\to\\infty}', g.w - 8, g.Y(C.Sy[1]), { align: 'right', valign: 'top', size: 14 });
+        } else if (!isFinite(lim)) g.texPx('\\violet{S(' + V + ')\\to\\infty}', g.w - 8, g.Y(C.Sy[1]), { align: 'right', valign: 'top', size: 14 });
         D.curve(g, (u) => C.S(P(u), st.a), { x0: C.umin, x1: C.umax, color: c.violet, width: 3 });
         const S = C.S(P(st.u), st.a);
         g.line(st.u, 0, st.u, clamp(S, g.ymin, g.ymax), { color: c.accent, width: 1.2, dash: [3, 3] });
@@ -352,9 +378,9 @@
       if (b <= g.xmax) { g.line(b, 0, b, f(b), { color: c.accent, width: 2.5 }); g.tex('b', b, 0, { color: c.accent, size: 14, align: 'center', valign: 'top', dy: 6 }); }
       else g.texPx('\\red{\\to\\ b=' + bFmt(b) + '}', g.w - 8, g.Y(0.6), { align: 'right', size: 13 });
       const l = lt(), r = rt();
-      g.texPx('\\text{左側 }' + (isFinite(l) ? '\\to' + fm(l, 2) : '\\to\\infty'), g.X(0.5), g.Y(4.1), { align: 'left', size: 14, color: c.primary });
-      g.texPx('\\text{右側 }' + (isFinite(r) ? '\\to' + fm(r, 2) : '\\to\\infty'), g.X(3.2), g.Y(1.15), { align: 'left', size: 14, color: c.primary });
-      g.texPx('y=\\frac1{x^{' + fm(a, 2) + '}}', g.w - 10, 8, { align: 'right', valign: 'top', size: 15, color: c.primary });
+      areaLabel(g, fc, e, 1, '\\int_{\\varepsilon}^{1}\\frac{dx}{x^a}=' + fm(-powS(e, a), 3) + (isFinite(l) ? '\\to' + fm(l, 2) : '\\to\\infty'), { slot: 0.1, side: 'right', w: 190 });
+      areaLabel(g, f, 1, b, '\\int_1^{b}\\frac{dx}{x^a}=' + fm(powS(b, a), 3) + (isFinite(r) ? '\\to' + fm(r, 2) : '\\to\\infty'), { slot: 0.36, side: 'right', w: 190 });
+      g.texPx('y=\\frac1{x^{' + fm(a, 2) + '}}', g.w - 10, g.h * 0.58, { align: 'right', valign: 'top', size: 15, color: c.primary });
     };
     update();
   }
@@ -375,7 +401,7 @@
     function update() {
       const b = B();
       tex(root, 'vol', 'V=\\pi\\int_1^{b}\\frac{dx}{x^2}=\\pi\\left(1-\\frac1b\\right)=' + fm(PI * (1 - 1 / b), 4) + '\\ \\to\\ \\pi=3.1416');
-      tex(root, 'surf', 'S=' + fm(surf(b), 2) + '\\ \\geqq\\ 2\\pi\\log b=' + fm(2 * PI * Math.log(b), 2) + '\\ \\to\\ \\infty');
+      tex(root, 'surf', '2\\pi\\int_1^{b}\\frac1x\\sqrt{1+\\frac1{x^4}}\\,dx=' + fm(surf(b), 2) + '\\ \\geqq\\ 2\\pi\\log b=' + fm(2 * PI * Math.log(b), 2) + '\\ \\to\\ \\infty');
       setHTML(R(root, 'how'), '$b$ を大きくしても、体積は $\\pi$ をこえない。表面積は $2\\pi\\log b$ より大きく、いくらでも大きくなる。');
       plot.invalidate();
     }
@@ -385,7 +411,8 @@
       const M = solidMap('h', [g.X(0), g.Y(0)], g.h / (g.ymax - g.ymin), 0.3, g.pxPerX);
       drawSolid(g, M, f, 1, bb, { color: c.primary, alpha: 0.3, rings: 14, cap0: 'full', cap1: b > g.xmax ? 'none' : 'half', n: 160 });
       D.curve(g, f, { x0: 1, x1: bb, color: c.primary, width: 3 });
-      if (b > g.xmax) g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで続く}', g.w - 8, g.Y(0.35), { align: 'right', size: 13, color: c.primary });
+      if (b > g.xmax) g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで}', g.w - 8, g.Y(0.35), { align: 'right', size: 13, color: c.primary });
+      g.texPx('\\text{体積}=\\pi\\int_1^{b}\\frac{dx}{x^2}=' + fm(PI * (1 - 1 / b), 3), g.w - 8, 6, { align: 'right', valign: 'top', size: 14, color: c.text });
       g.tex('y=\\frac1x', 2, 0.5, { color: c.primary, size: 15, align: 'left', dx: 8, dy: -12 });
     };
     update();
@@ -519,7 +546,10 @@
       if (Q.b === INF) g.texPx('\\to\\infty', g.w - 8, g.Y(0) - 8, { align: 'right', valign: 'bottom', size: 16, color: c.primary });
       if (Q.a === -INF) g.texPx('-\\infty\\leftarrow', 8, g.Y(0) - 8, { align: 'left', valign: 'bottom', size: 16, color: c.primary });
       if (Q.b !== INF) I.vline(g, Q.b, clamp(Q.f(Q.b), g.ymin, g.ymax));
-      if (st.answered) g.texPx(Q.ans == null ? '\\text{発散}' : '=' + Q.ans, g.w - 10, 8, { align: 'right', valign: 'top', size: 18, color: c.teal });
+      const lab = '\\text{塗った部分}=' + Q.q + '=' + (st.answered ? (Q.ans == null ? '\\text{発散}' : Q.ans) : '\\ ?');
+      const fl = (x) => { const y = Q.f(x); return isFinite(y) ? clamp(y, g.ymin - 5, g.ymax + 5) : g.ymax + 5; };
+      const ok = Q.mid == null && Q.f !== Math.sin && areaLabel(g, fl, a0, b0, lab, { w: 230, slot: 0.16 });
+      if (!ok) g.texPx(lab, g.w - 10, 8, { align: 'right', valign: 'top', size: 15, color: c.text });
     };
     game.setStage(0);
   }

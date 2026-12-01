@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020147"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020147">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
-<link rel="stylesheet" href="css/int.css?v=202612020147">
-<link rel="stylesheet" href="css/5-6.css?v=202612020147">
+<script src="../assets/mathjax.js?v=202612020205"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020205">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020205">
+<link rel="stylesheet" href="css/int.css?v=202612020205">
+<link rel="stylesheet" href="css/5-6.css?v=202612020205">
 </head>
 <body class="chapter ch6 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -30,6 +30,7 @@
     <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
     <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
     <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+    <a href="5-10.html"><span class="cn">5.10</span><span class="ct">数値積分</span></a>
   </nav>
 
 <main>
@@ -66,7 +67,12 @@
     <p>
       部分分数分解は、最後に次の4つの形にするための作業です。まず、この4つを確かめておきます（$a$ は定数、$C$ は積分定数）。
     </p>
-    <div class="eq-box">$$\begin{aligned}&\text{①}\ \int\frac{dx}{x-a}=\log|x-a|+C &&\text{②}\ \int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}+C\\[6pt]&\text{③}\ \int\frac{2x}{x^2+a^2}\,dx=\log(x^2+a^2)+C &&\text{④}\ \int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa+C\quad(a\gt0)\end{aligned}$$</div>
+    <div class="goal-cards">
+      <div class="goal-card"><span class="gc-no">①</span>$$\int\frac{dx}{x-a}=\log|x-a|+C$$</div>
+      <div class="goal-card"><span class="gc-no">②</span>$$\int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}+C$$</div>
+      <div class="goal-card"><span class="gc-no">③</span>$$\int\frac{2x}{x^2+a^2}\,dx=\log(x^2+a^2)+C$$</div>
+      <div class="goal-card"><span class="gc-no">④</span>$$\int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa+C$$<span class="gc-note">$(a\gt0)$</span></div>
+    </div>
     <ul>
       <li>①は $\displaystyle\int\frac{dx}{x}=\log|x|$ を右に $a$ ずらしたもの（<a href="5-4.html">5.4節</a>の1次式の置換）。</li>
       <li>②は $(x-a)^{-2}$ と見て、$\displaystyle\int t^{-2}\,dt=-t^{-1}$ を使います。</li>
@@ -434,11 +440,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020147"></script>
-<script src="../assets/plot.js?v=202612020147"></script>
-<script src="../assets/game.js?v=202612020147"></script>
-<script src="../diff/js/diff-common.js?v=202612020147"></script>
-<script src="js/int-common.js?v=202612020147"></script>
-<script src="js/5-6.js?v=202612020147"></script>
+<script src="../assets/common.js?v=202612020205"></script>
+<script src="../assets/plot.js?v=202612020205"></script>
+<script src="../assets/game.js?v=202612020205"></script>
+<script src="../diff/js/diff-common.js?v=202612020205"></script>
+<script src="js/int-common.js?v=202612020205"></script>
+<script src="js/5-6.js?v=202612020205"></script>
 </body>
 </html>
