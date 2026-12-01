@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.5 部分積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.5節：公式と選び方・2回使う・同じ形に戻る・面積の図">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-5.css?v=202612020044">
+</head>
+<body class="chapter ch5 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html" class="active" aria-current="page"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.5節</div>
+      <h1><span class="chap-no">5.5</span>部分積分：積の微分を逆にたどる</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>積の微分を逆にたどって部分積分の公式を導き、$xe^x$ や $\log x$ などを積分できる。</li>
+      <li>「微分する方 $f$」と「積分する方 $g'$」を正しく選び、2回使う・同じ形に戻る積分も計算できる。</li>
+      <li>部分積分の公式を、2つの長方形と曲線でできる図の面積で説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="../diff/4-4.html">4.4節</a>の 積の微分、<a href="../diff/4-6.html">4.6節</a>の $\tan^{-1}x$ の微分、<a href="5-3.html">5.3節</a>の 不定積分の公式、<a href="5-4.html">5.4節</a>の 置換積分（$\frac{f'}{f}$ の形）</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      $\displaystyle\int xe^x\,dx$ や $\displaystyle\int x\cos x\,dx$ のように、<b>種類の違う関数の積</b>は、5.4節の置換積分ではうまくいきません（中身の微分がそろっていないからです）。
+      この節では、<a href="../diff/4-4.html">4.4節</a>の<b>積の微分</b>を逆にたどる方法（<b>部分積分</b>）を学びます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>積の微分を逆にたどる</h2>
+
+    <p>
+      4.4節の積の微分は「前を微分 × 後ろ ＋ 前 × 後ろを微分」でした。
+    </p>
+    <div class="eq-box">$$\bigl\{f(x)g(x)\bigr\}'=f'(x)g(x)+f(x)g'(x)$$</div>
+    <p>
+      右辺の $f(x)g'(x)$ だけを左に残すように移項すると
+    </p>
+    <div class="eq-box">$$f(x)g'(x)=\bigl\{f(x)g(x)\bigr\}'-f'(x)g(x)$$</div>
+    <p>
+      両辺を積分します。$\bigl\{f(x)g(x)\bigr\}'$ を積分すると $f(x)g(x)$ に戻るので
+    </p>
+    <div class="eq-box eq-hero">$$\int f(x)\,g'(x)\,dx=f(x)\,g(x)-\int f'(x)\,g(x)\,dx$$</div>
+    <p>
+      これが<b>部分積分</b>の公式です。左辺の積 $f\cdot g'$ の積分が、右辺では<b>$f$ を微分し、$g'$ を積分した</b>積 $f'\cdot g$ の積分に変わります。
+      右辺の積分の方が簡単になるように、$f$ と $g'$ を選ぶのがコツです。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜部分積分</div>
+      <p class="key-lead key-big">積の一方を微分し、もう一方を積分すると、積分が簡単になることがある</p>
+      $$\int f(x)\,g'(x)\,dx=f(x)\,g(x)-\int f'(x)\,g(x)\,dx$$
+      <ul>
+        <li>積の微分 $(fg)'=f'g+fg'$ を積分して移項したもの</li>
+        <li>言葉で：「（そのまま）×（積分したもの）−∫（微分したもの）×（積分したもの）」</li>
+      </ul>
+      <p class="key-note">最後の積分を計算したら、積分定数 $C$ をつける。</p>
+    </div>
+
+    <h3 class="h-mini">どちらを $f$（微分する方）にする？</h3>
+    <p>
+      $f$ は微分すると簡単になる方、$g'$ は積分しても形がほとんど変わらない方を選びます。
+    </p>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th></th><th>関数</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><th>$f$（微分する方）</th><td>$x,\ x^2,\ \cdots$（多項式）、$\log x$、$\tan^{-1}x$</td><td>微分すると次数が下がる／分数になる</td></tr>
+        <tr><th>$g'$（積分する方）</th><td>$e^x,\ \sin x,\ \cos x$</td><td>積分しても形が変わらない</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      たとえば $\displaystyle\int xe^x\,dx$ で $f=x$ とすると、$f'=1$ になって $x$ が消えます。逆に $f=e^x,\ g'=x$ とすると、$g=\frac{x^2}{2}$ で次数が上がり、かえって難しくなります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜部分積分の選び方</div>
+      <p class="key-lead key-big">微分して簡単になる方を $f$、積分しても変わらない方を $g'$ にする</p>
+      $$\underbrace{x^n,\ \log x,\ \tan^{-1}x}_{f\ (\text{微分する方})}\qquad\underbrace{e^x,\ \sin x,\ \cos x}_{g'\ (\text{積分する方})}$$
+      <ul>
+        <li>$\log x$、$\tan^{-1}x$ だけのときは $1\cdot\log x$ と見て、$g'=1$ とする</li>
+        <li>多項式の次数の回数だけ部分積分すると、多項式が消える</li>
+      </ul>
+      <p class="key-note">$e^x\sin x$ のように両方とも「変わらない」ときは、2回で同じ形に戻る（例7）。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>部分積分の例</h2>
+
+    <h3 class="h-mini">例1　$\displaystyle\int xe^x\,dx$</h3>
+    <p>
+      $f=x$（微分する方）、$g'=e^x$（積分する方）とすると、$f'=1$、$g=e^x$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int x\,e^x\,dx&=x\,e^x-\int1\cdot e^x\,dx\\&=xe^x-e^x+C\\&=(x-1)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      確かめ：$\bigl\{(x-1)e^x\bigr\}'$ $=1\cdot e^x+(x-1)e^x$ $=xe^x$。もとに戻りました。
+    </p>
+
+    <h3 class="h-mini">例2　$\displaystyle\int x\cos x\,dx$</h3>
+    <p>
+      $f=x$、$g'=\cos x$ とすると、$f'=1$、$g=\sin x$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int x\cos x\,dx&=x\sin x-\int1\cdot\sin x\,dx\\&=x\sin x-(-\cos x)+C\\&=x\sin x+\cos x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <h3 class="h-mini">例3　$\displaystyle\int\log x\,dx$：$1\cdot\log x$ と見る</h3>
+    <p>
+      $\log x$ は積分の公式にありませんが、微分は $\frac1x$ と簡単です。$\log x=1\cdot\log x$ と見て、$f=\log x$、$g'=1$ とします。$f'=\dfrac1x$、$g=x$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\log x\,dx&=\int1\cdot\log x\,dx\\&=x\log x-\int x\cdot\frac1x\,dx\\&=x\log x-\int1\,dx\\&=x\log x-x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      確かめ：$(x\log x-x)'$ $=1\cdot\log x+x\cdot\dfrac1x-1$ $=\log x$。
+    </p>
+
+    <h3 class="h-mini">例4　$\displaystyle\int x\log x\,dx$</h3>
+    <p>
+      $x$ と $\log x$ では、$\log x$ の方を $f$ にします（$\log x$ は積分しにくいが、微分は簡単）。$f=\log x$、$g'=x$ とすると、$f'=\dfrac1x$、$g=\dfrac{x^2}{2}$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int x\log x\,dx&=\frac{x^2}{2}\log x-\int\frac{x^2}{2}\cdot\frac1x\,dx\\&=\frac{x^2}{2}\log x-\int\frac{x}{2}\,dx\\&=\frac{x^2}{2}\log x-\frac{x^2}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <h3 class="h-mini">例5　$\displaystyle\int x^2e^x\,dx$：2回使う</h3>
+    <p>
+      $f=x^2$、$g'=e^x$ とすると、$f'=2x$、$g=e^x$。残った $\int2xe^x\,dx$ にもう一度部分積分（例1）を使います。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int x^2e^x\,dx&=x^2e^x-\int2x\,e^x\,dx\\&=x^2e^x-2\int xe^x\,dx\\&=x^2e^x-2(x-1)e^x+C\\&=(x^2-2x+2)e^x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      1回目で $x^2$ が $2x$ に、2回目で $2x$ が $2$ になって、多項式が消えました。
+    </p>
+
+    <h3 class="h-mini">例6　$\displaystyle\int\tan^{-1}x\,dx$</h3>
+    <p>
+      例3と同じく $1\cdot\tan^{-1}x$ と見て、$f=\tan^{-1}x$、$g'=1$。<a href="../diff/4-6.html">4.6節</a>より $f'=\dfrac{1}{1+x^2}$、$g=x$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\tan^{-1}x\,dx&=x\tan^{-1}x-\int\frac{x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\int\frac{2x}{1+x^2}\,dx\\&=x\tan^{-1}x-\frac12\log(1+x^2)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      2行目は、分子を分母の微分 $2x$ にそろえて、5.4節の $\displaystyle\int\frac{f'}{f}\,dx=\log|f|+C$ を使いました（$1+x^2\gt0$）。
+    </p>
+
+    <h3 class="h-mini">例7　$\displaystyle\int e^x\sin x\,dx$：同じ形に戻る</h3>
+    <p>
+      $e^x$ も $\sin x$ も、微分・積分しても形が変わりません。求める積分を $I$ とおいて、$f=\sin x$、$g'=e^x$ で部分積分します。
+    </p>
+    <div class="eq-box">$$I=\int e^x\sin x\,dx=e^x\sin x-\int e^x\cos x\,dx$$</div>
+    <p>
+      右の $\int e^x\cos x\,dx$ にも、$f=\cos x$、$g'=e^x$ で部分積分を使います（$f'=-\sin x$）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int e^x\cos x\,dx&=e^x\cos x-\int e^x(-\sin x)\,dx\\&=e^x\cos x+I\end{aligned}$$</div>
+    <p>
+      最初の式に入れると、右辺にも $I$ が出てきます。$I$ についての方程式として解きます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}I&=e^x\sin x-\bigl(e^x\cos x+I\bigr)\\2I&=e^x(\sin x-\cos x)\\I&=\frac12e^x(\sin x-\cos x)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      2回目の部分積分でも $e^x$ の方を $g'$（積分する方）にすることが大切です。2回目で逆にすると、1回目の計算をもとに戻すだけになってしまいます。
+    </p>
+
+    <h3 class="h-mini">例8　$\displaystyle\int xe^{2x}\,dx$</h3>
+    <p>
+      $f=x$、$g'=e^{2x}$ とすると、$f'=1$、$g=\dfrac12e^{2x}$（5.4節の1次式の積分）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int xe^{2x}\,dx&=x\cdot\frac12e^{2x}-\int1\cdot\frac12e^{2x}\,dx\\&=\frac12xe^{2x}-\frac14e^{2x}+C\\&=\frac14(2x-1)e^{2x}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <p>
+      下の図で、答えを微分するともとに戻ることを確かめましょう。答え $\violet{F(x)}$ の接線の傾き（緑）が、もとの関数 $\blue{f(x)}$ の高さとつねに等しくなっています。
+    </p>
+
+    <div class="widget" id="w-check">
+      <div class="widget-head">答えを微分すると元に戻る <span class="hint">例を選ぶ／スライダーで $x$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="部分積分で求めた F のグラフ（紫）と接線"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">積分</span><span class="tex" data-r="q"></span></div>
+          <div class="row"><span class="k">答え</span><span class="tex" data-r="F"></span></div>
+          <div class="row"><span class="k">比べる</span><span class="tex big" data-r="cmp"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>表を使う方法</h2>
+
+    <p>
+      $\displaystyle\int x^3\sin x\,dx$ のように、多項式の次数が高いと部分積分を何回も使います。そのときは、次のような<b>表</b>を作ると速く計算できます（「瞬間部分積分」とよばれることもあります）。
+    </p>
+    <ol class="sv-steps">
+      <li>左の列に、多項式 $f$ を $0$ になるまで次々に微分して書く。</li>
+      <li>右の列に、$g'$ を次々に積分して書く（右の列は1段ずらして、積分した結果から始める）。</li>
+      <li>左の列の各段と、右の列の1つ下の段を<b>ななめに</b>かけ、符号を $+,\,-,\,+,\,-,\,\cdots$ の順につけて足す。</li>
+    </ol>
+    <p>
+      $\displaystyle\int x^2e^x\,dx$ なら、左は $x^2\to2x\to2\to0$、右は $e^x\to e^x\to e^x\to e^x$ で
+    </p>
+    <div class="eq-box">$$\int x^2e^x\,dx=+x^2\cdot e^x-2x\cdot e^x+2\cdot e^x+C=(x^2-2x+2)e^x+C$$</div>
+    <p>
+      となり、例5と同じ答えです。部分積分を1回使うごとに「ななめの積が1つと、符号の変わった残りの積分」が出てくるので、それを最後までまとめて書いたものです。
+    </p>
+
+    <div class="widget" id="w-table">
+      <div class="widget-head">表で部分積分 <span class="hint">例を選ぶ／「次の段」で1段ずつ進む</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><button class="btn primary" type="button" data-r="next">次の段 →</button><button class="btn" type="button" data-r="all">全部</button><button class="btn" type="button" data-r="reset">最初から</button></div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table class="ratio-table int-tab pi-tab" data-r="tab"></table></div>
+      </div>
+      <div class="panel two">
+        <div class="readout">
+          <div class="row"><span class="k">ここまでの和</span><span class="tex big" data-r="sum"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>部分積分の意味：面積の図</h2>
+
+    <p>
+      部分積分の公式を、図で見てみましょう。$u=f(x)$、$v=g(x)$ とおき、$x$ が $a$ から $b$ まで動くときの点 $(v,\ u)=(g(x),\ f(x))$ の描く曲線を考えます（横軸が $v$、縦軸が $u$）。
+      $dv=g'(x)\,dx$、$du=f'(x)\,dx$ なので
+    </p>
+    <ul>
+      <li>$\displaystyle\int_a^bf(x)\,g'(x)\,dx=\int u\,dv$ は、曲線の<b>下</b>の面積（高さ $u$ × 幅 $dv$ の細い帯の和）</li>
+      <li>$\displaystyle\int_a^bf'(x)\,g(x)\,dx=\int v\,du$ は、曲線の<b>左</b>の面積（横の長さ $v$ × 高さ $du$ の細い帯の和）</li>
+    </ul>
+    <p>
+      この2つを合わせると、大きい長方形（横 $g(b)$、縦 $f(b)$）から、小さい長方形（横 $g(a)$、縦 $f(a)$）を除いた形になります。つまり
+    </p>
+    <div class="eq-box">$$\underbrace{\int_a^bf(x)g'(x)\,dx}_{\text{下の面積}}+\underbrace{\int_a^bf'(x)g(x)\,dx}_{\text{左の面積}}=\underbrace{f(b)g(b)-f(a)g(a)}_{\text{長方形の差}}=\Bigl[f(x)g(x)\Bigr]_a^b$$</div>
+    <p>
+      左の面積を右に移項したものが、部分積分の公式（の定積分版）です。4.4節で積の微分を「長方形の面積の増え方」で説明したのと、ちょうど逆の見方です。
+    </p>
+
+    <div class="widget" id="w-pieces">
+      <div class="widget-head">下の面積＋左の面積＝長方形の差 <span class="hint">例を選ぶ／$a,\ b$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="点 (g(x), f(x)) の描く曲線と、曲線の下の面積（青）、左の面積（金）、2つの長方形"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">下の面積</span><span class="tex" data-r="under"></span></div>
+          <div class="row"><span class="k">左の面積</span><span class="tex" data-r="left"></span></div>
+          <div class="row"><span class="k">和</span><span class="tex big" data-r="sum"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>定積分とこの先の話</h2>
+
+    <p>
+      定積分では、部分積分の公式は次のようになります（$fg$ の部分にも $\bigl[\ \bigr]_a^b$ がつきます）。
+    </p>
+    <div class="eq-box">$$\int_a^bf(x)\,g'(x)\,dx=\Bigl[f(x)\,g(x)\Bigr]_a^b-\int_a^bf'(x)\,g(x)\,dx$$</div>
+    <p>
+      例：$f=x$、$g'=\sin x$（$g=-\cos x$）とすると
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_0^{\frac{\pi}{2}}x\sin x\,dx&=\Bigl[-x\cos x\Bigr]_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}(-\cos x)\,dx\\&=\left(-\frac{\pi}{2}\cos\frac{\pi}{2}+0\right)+\Bigl[\sin x\Bigr]_0^{\frac{\pi}{2}}\\&=0+(1-0)=1\end{aligned}$$</div>
+
+    <h3 class="h-mini">確率の期待値（予告）</h3>
+    <p>
+      お店のレジの待ち時間や、電球が切れるまでの時間のように「いつ起こるかわからない時間」は、$e^{-x}$ を使って表されることがあります。その<b>平均（期待値）</b>は $\displaystyle\int_0^\infty xe^{-x}\,dx$ という積分で計算します。
+      $f=x$、$g'=e^{-x}$（$g=-e^{-x}$）で部分積分すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_0^bxe^{-x}\,dx&=\Bigl[-xe^{-x}\Bigr]_0^b+\int_0^be^{-x}\,dx\\&=-be^{-b}+\Bigl[-e^{-x}\Bigr]_0^b\\&=1-(b+1)e^{-b}\end{aligned}$$</div>
+    <p>
+      $b$ を大きくすると $(b+1)e^{-b}\to0$ なので、平均は $1$ です。$\infty$ までの積分（広義積分）は 5.9節で学びます。
+    </p>
+
+    <h3 class="h-mini">フーリエ級数（予告）</h3>
+    <p>
+      音や電気の信号を「いろいろな高さの波（$\sin nx$）の足し算」に分解する方法を<b>フーリエ級数</b>といいます。どの波がどれだけ入っているか（係数 $b_n$）は、$\displaystyle b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$ で計算します。
+      $f(x)=x$ なら、部分積分（$f=x$、$g'=\sin nx$、$g=-\frac1n\cos nx$）で
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_{-\pi}^{\pi}x\sin nx\,dx&=\Bigl[-\frac{x}{n}\cos nx\Bigr]_{-\pi}^{\pi}+\frac1n\int_{-\pi}^{\pi}\cos nx\,dx\\&=-\frac{2\pi}{n}\cos n\pi+0\\&=\frac{2\pi}{n}(-1)^{n+1}\end{aligned}$$</div>
+    <p>
+      （$\cos n\pi=(-1)^n$、$\int_{-\pi}^{\pi}\cos nx\,dx=0$ を使いました）。よって $b_n=\dfrac{2}{n}(-1)^{n+1}$ で
+    </p>
+    <div class="eq-box">$$x=2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\right)\qquad(-\pi\lt x\lt\pi)$$</div>
+    <p>
+      まっすぐな $y=x$ が、波の足し算で作れるのです。下の図で、足す波の数 $N$ を増やしてみましょう。
+    </p>
+
+    <div class="widget" id="w-fourier">
+      <div class="widget-head">波を足して $y=x$ を作る <span class="hint">足す波の数 $N$ を変える</span></div>
+      <div class="stage"><canvas aria-label="y = x と、sin の波を N 個足したグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">足した波</span><span class="tex" data-r="sum"></span></div>
+          <div class="row"><span class="k">$x=\frac{\pi}{2}$ で</span><span class="tex" data-r="val"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>部分積分</th><td>$\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$（積の微分の逆）</td></tr>
+        <tr><th>選び方</th><td>$f$（微分する方）：多項式・$\log x$・$\tan^{-1}x$　$g'$（積分する方）：$e^x,\ \sin x,\ \cos x$</td></tr>
+        <tr><th>よく使う結果</th><td>$\displaystyle\int xe^x\,dx=(x-1)e^x+C$、$\displaystyle\int\log x\,dx=x\log x-x+C$</td></tr>
+        <tr><th>特別な形</th><td>多項式の次数だけくり返す（表を使うと速い）。$e^x\sin x$ は2回で同じ形に戻り、方程式を解く</td></tr>
+        <tr><th>定積分</th><td>$\displaystyle\int_a^bfg'\,dx=\Bigl[fg\Bigr]_a^b-\int_a^bf'g\,dx$。図では「下の面積＋左の面積＝長方形の差」</td></tr>
+      </tbody></table></div>
+      <p class="key-note">$C$ は積分定数。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(6)</span>チャレンジ：どちらを微分する？</h2>
+
+    <p>
+      積の積分で、<b>どちらを $f$（微分する方）、どちらを $g'$（積分する方）にするか</b>を選びましょう。選ぶと、その選び方で部分積分した1行目が表示されます。
+      正しい選び方なら、計算が答えまで進みます。<b>まちがい 0 なら★3</b>、1回なら★2、それ以上なら★1 です（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-parts">
+      <div class="widget-head">どちらを微分する？ <span class="game-total" data-r="total"></span><span class="hint">$f$ と $g'$ の選び方を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="d44-q" data-r="q"></div>
+      <div class="panel pi-pick">
+        <div class="lbl-sm">どう選ぶ？</div>
+        <div class="chips ta-ans" data-r="opts"></div>
+        <div class="pi-work" data-r="work" hidden></div>
+      </div>
+      <div class="stage"><canvas aria-label="積分する関数（青）と、求めた答え（紫）のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">まちがい</span><span data-r="miss"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int xe^{-x}\,dx$　(2) $\displaystyle\int x\sin2x\,dx$</li>
+      <li>$\displaystyle\int x^3\log x\,dx$ を求めよ。</li>
+      <li>$\displaystyle\int x^2e^{-x}\,dx$ を求めよ（部分積分を2回使うか、表を使う）。</li>
+      <li>$I=\displaystyle\int e^x\cos x\,dx$ とおく。部分積分を2回使って $I$ についての方程式を作り、$I$ を求めよ。</li>
+      <li>次の定積分を求めよ。<br>
+        (1) $\displaystyle\int_1^e\log x\,dx$　(2) $\displaystyle\int_0^1xe^x\,dx$</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>（$C$ は積分定数）<br>
+          (1) $f=x$、$g'=e^{-x}$ とすると、$f'=1$、$g=-e^{-x}$。<br>
+          $\displaystyle\int xe^{-x}\,dx=x\cdot(-e^{-x})-\int1\cdot(-e^{-x})\,dx$<br>
+          $\displaystyle=-xe^{-x}+\int e^{-x}\,dx$<br>
+          $=-xe^{-x}-e^{-x}+C=-(x+1)e^{-x}+C$<br>
+          (2) $f=x$、$g'=\sin2x$ とすると、$f'=1$、$g=-\dfrac12\cos2x$。<br>
+          $\displaystyle\int x\sin2x\,dx=-\frac{x}{2}\cos2x+\frac12\int\cos2x\,dx$<br>
+          $=-\dfrac{x}{2}\cos2x+\dfrac14\sin2x+C$</li>
+        <li>$f=\log x$、$g'=x^3$ とすると、$f'=\dfrac1x$、$g=\dfrac{x^4}{4}$。<br>
+          $\displaystyle\int x^3\log x\,dx=\frac{x^4}{4}\log x-\int\frac{x^4}{4}\cdot\frac1x\,dx$<br>
+          $\displaystyle=\frac{x^4}{4}\log x-\frac14\int x^3\,dx$<br>
+          $=\dfrac{x^4}{4}\log x-\dfrac{x^4}{16}+C$（$C$ は積分定数）</li>
+        <li>$f=x^2$、$g'=e^{-x}$ とすると、$f'=2x$、$g=-e^{-x}$。<br>
+          $\displaystyle\int x^2e^{-x}\,dx=-x^2e^{-x}+\int2xe^{-x}\,dx$<br>
+          $\displaystyle=-x^2e^{-x}+2\int xe^{-x}\,dx$<br>
+          ここで 1(1) より $\displaystyle\int xe^{-x}\,dx=-(x+1)e^{-x}+C$ なので<br>
+          $=-x^2e^{-x}-2(x+1)e^{-x}+C$<br>
+          $=-(x^2+2x+2)e^{-x}+C$（$C$ は積分定数）<br>
+          （表なら、左 $x^2\to2x\to2\to0$、右 $e^{-x}\to-e^{-x}\to e^{-x}\to-e^{-x}$ で<br>
+          $+x^2(-e^{-x})-2x(e^{-x})+2(-e^{-x})$ となり同じ答え）</li>
+        <li>$f=\cos x$、$g'=e^x$ とすると、$f'=-\sin x$、$g=e^x$。<br>
+          $\displaystyle I=e^x\cos x+\int e^x\sin x\,dx$<br>
+          $f=\sin x$、$g'=e^x$ でもう一度部分積分すると<br>
+          $\displaystyle\int e^x\sin x\,dx=e^x\sin x-\int e^x\cos x\,dx=e^x\sin x-I$<br>
+          よって $I=e^x\cos x+e^x\sin x-I$<br>
+          $2I=e^x(\sin x+\cos x)$<br>
+          $I=\dfrac12e^x(\sin x+\cos x)+C$（$C$ は積分定数）</li>
+        <li>(1) 例3より $\displaystyle\int\log x\,dx=x\log x-x+C$ なので<br>
+          $\displaystyle\int_1^e\log x\,dx=\Bigl[x\log x-x\Bigr]_1^e$<br>
+          $=(e\log e-e)-(1\cdot\log1-1)$<br>
+          $=(e-e)-(0-1)=1$<br>
+          (2) 例1より<br>
+          $\displaystyle\int_0^1xe^x\,dx=\Bigl[(x-1)e^x\Bigr]_0^1$<br>
+          $=0\cdot e-(-1)\cdot1=1$
+          <div class="stage quiz-fig"><canvas data-q="5" aria-label="y = log x の 1 から e までの面積"></canvas></div></li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-4.html"><span class="dir">← 前の節</span><span class="nm">5.4 置換積分</span></a>
+    <a class="next" href="5-6.html"><span class="dir">次の節 →</span><span class="nm">5.6 有理関数の積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-5.js?v=202612020044"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* 5.7節だけのスタイル */
+#w-half .panel.two, #w-weier .panel.two, #w-merc .panel.two, #w-game-pat .panel.two { grid-template-columns: minmax(0, 1fr); }
+#w-half .readout .k, #w-weier .readout .k, #w-merc .readout .k { min-width: 5.2em; }
+#w-half .readout .tex, #w-weier .readout .tex, #w-merc .readout .tex { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+#w-half .ctrl { grid-template-columns: 64px minmax(0, 1fr) 54px; }
+/* チャレンジ：問題の積分・選択肢・解き方 */
+.pat-q { padding: 12px 14px 4px; text-align: center; font-size: 20px; min-height: 2.6em; }
+.pat-q mjx-container { font-size: 125% !important; }
+#w-game-pat .ta-ans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#w-game-pat .ta-ans .ta-chip { min-width: 0; min-height: 50px; padding: 4px 6px; font-size: 14px; }
+#w-game-pat .ta-ans .ta-chip mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.pat-sol { margin: 4px 14px 8px; padding: 2px 12px; border-left: 3px solid var(--violet); overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 700px) { #w-game-pat .ta-ans { grid-template-columns: repeat(2, minmax(0, 1fr)); } #w-game-pat .ta-ans .ta-chip:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) {
+  #w-half .readout .row, #w-weier .readout .row, #w-merc .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-half .readout .row > .tex, #w-weier .readout .row > .tex, #w-merc .readout .row > .tex { flex-basis: 100%; }
+  .pat-q { font-size: 16px; }
+}

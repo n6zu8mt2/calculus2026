@@ -1,0 +1,12 @@
+/* 第5章 ミニゲーム「積分のダム」だけのスタイル（地図の部品。ピン・カード・バッジは chapter.css の isl-*） */
+.dm-sky { fill: color-mix(in srgb, var(--primary) 9%, var(--plot-bg)); }
+.dm-far { fill: color-mix(in srgb, var(--primary) 18%, var(--plot-bg)); }
+.dm-land { fill: color-mix(in srgb, var(--teal) 24%, var(--plot-bg)); }
+.dm-cloud ellipse { fill: color-mix(in srgb, var(--muted) 35%, var(--surface)); }
+.dm-rain path { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; opacity: .55; }
+.dm-river { fill: none; stroke: color-mix(in srgb, var(--primary) 45%, var(--plot-bg)); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.dm-lake { fill: color-mix(in srgb, var(--brown) 22%, var(--plot-bg)); stroke: color-mix(in srgb, var(--brown) 45%, var(--plot-bg)); stroke-width: 2; }
+.dm-water { fill: color-mix(in srgb, var(--primary) 55%, var(--plot-bg)); transition: y .6s, height .6s; }
+.dm-scale { fill: none; stroke: var(--surface); stroke-width: 2; opacity: .8; }
+.dm-dam { fill: color-mix(in srgb, var(--muted) 55%, var(--plot-bg)); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.dm-out { fill: none; stroke: color-mix(in srgb, var(--primary) 45%, var(--plot-bg)); stroke-width: 7; stroke-linecap: round; }

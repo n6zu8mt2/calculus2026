@@ -1,0 +1,388 @@
+/* 第5章 5.9節 広義積分：無限の先まで足す — 図とチャレンジ
+ * 依存: assets/common.js (Lab), assets/plot.js, assets/game.js, diff/js/diff-common.js (Diff), integral/js/int-common.js (Int)
+ */
+(function () {
+  'use strict';
+  const L = window.Lab, D = window.Diff, I = window.Int;
+  const { el, setTex, slider, Plot, clamp } = L;
+  const R = D.R, tex = D.tex, $id = (id) => document.getElementById(id);
+  const PI = Math.PI;
+  const typeset = (node) => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(function () {}); };
+  const fm = (v, d) => D.fmt(v, d == null ? 3 : d);
+  function setHTML(node, h) { if (node._v === h) return; node._v = h; node.innerHTML = h; typeset(node); }
+  function chipRow(box, items, cur, onPick) {
+    box.innerHTML = '';
+    const btns = items.map(function (it, i) {
+      const b = el('button', 'chip', ''); b.type = 'button';
+      setTex(b, it.tex);
+      b.addEventListener('click', () => { btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); onPick(it, i); });
+      box.append(b);
+      return b;
+    });
+    btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === cur)));
+    return btns;
+  }
+  // b = 10^s の表示（1, 10, 100, 1000, 10^4）
+  const bFmt = (b) => (b < 10 ? fm(b, 2) : b < 100 ? fm(b, 1) : String(Math.round(b)));
+
+  /* ----------------------------------------------------------
+     回転体を斜めから見た絵（5.8節と同じ部品）
+     ---------------------------------------------------------- */
+  function solidMap(axis, O, s, k, sx) {
+    const v = axis === 'v', sa = sx || s;
+    return {
+      c(x) { return v ? [O[0], O[1] - x * sa] : [O[0] + x * sa, O[1]]; },
+      rx(r) { return v ? r * s : r * s * k; },
+      ry(r) { return v ? r * s * k : r * s; },
+      side(x, r, sg) { const p = this.c(x); return v ? [p[0] + sg * r * s, p[1]] : [p[0], p[1] - sg * r * s]; },
+      v, s, k,
+    };
+  }
+  // 前半分（見える側）と後ろ半分の角度
+  function halfAngles(M, front) {
+    if (M.v) return front ? [0, PI] : [PI, 2 * PI];
+    return front ? [PI / 2, 3 * PI / 2] : [-PI / 2, PI / 2];
+  }
+  function ellipseHalf(ctx, M, x, r, front) {
+    const p = M.c(x), a = halfAngles(M, front);
+    ctx.beginPath(); ctx.ellipse(p[0], p[1], Math.max(0.01, M.rx(r)), Math.max(0.01, M.ry(r)), 0, a[0], a[1]);
+  }
+  // 立体の塗り（断面の楕円をたくさん重ねる＝和集合）
+  function solidPath(ctx, M, f, x0, x1, n) {
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, r = Math.max(0, f(x)), p = M.c(x);
+      if (r <= 0) continue;
+      ctx.moveTo(p[0] + M.rx(r), p[1]);
+      ctx.ellipse(p[0], p[1], M.rx(r), M.ry(r), 0, 0, 2 * PI);
+    }
+  }
+  function drawSolid(g, M, f, x0, x1, o) {
+    o = o || {};
+    const ctx = g.ctx, c = g.c, col = o.color || c.primary, n = o.n || 90;
+    if (x1 - x0 <= 1e-6) return;
+    let rmax = 0;
+    for (let i = 0; i <= 40; i++) rmax = Math.max(rmax, f(x0 + (x1 - x0) * i / 40));
+    ctx.save();
+    solidPath(ctx, M, f, x0, x1, n);
+    ctx.globalAlpha = o.alpha == null ? 0.28 : o.alpha;
+    ctx.fillStyle = col; ctx.fill();
+    // つやの帯（立体らしく見せる）
+    if (o.shine !== false && rmax > 0) {
+      ctx.clip();
+      const a = M.side((x0 + x1) / 2, rmax * 1.05, -1), b = M.side((x0 + x1) / 2, rmax * 1.05, 1);
+      const gr = M.v ? ctx.createLinearGradient(a[0], 0, b[0], 0) : ctx.createLinearGradient(0, b[1], 0, a[1]);
+      gr.addColorStop(0, 'rgba(0,0,0,0.10)'); gr.addColorStop(0.32, 'rgba(255,255,255,0.32)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.16)');
+      ctx.globalAlpha = 1; ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, g.w, g.h);
+    }
+    ctx.restore();
+    const lc = o.line || col, lw = o.width || 2;
+    // 輪（断面の円）
+    const rings = o.rings == null ? 8 : o.rings;
+    for (let i = 1; i < rings; i++) {
+      const x = x0 + (x1 - x0) * i / rings, r = f(x);
+      if (r <= 0.02) continue;
+      ctx.save(); ctx.strokeStyle = lc; ctx.lineWidth = 1; ctx.globalAlpha = 0.18; ctx.setLineDash([3, 4]);
+      ellipseHalf(ctx, M, x, r, false); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = lc; ctx.lineWidth = 1; ctx.globalAlpha = 0.38;
+      ellipseHalf(ctx, M, x, r, true); ctx.stroke(); ctx.restore();
+    }
+    // 輪郭
+    [-1, 1].forEach(function (sg) {
+      ctx.save(); ctx.strokeStyle = lc; ctx.lineWidth = lw; ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + (x1 - x0) * i / n, p = M.side(x, Math.max(0, f(x)), sg);
+        if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+      }
+      ctx.stroke(); ctx.restore();
+    });
+    // 端の円
+    [[x0, o.cap0 || 'half'], [x1, o.cap1 || 'full']].forEach(function (e) {
+      const r = f(e[0]);
+      if (r <= 0.02 || e[1] === 'none') return;
+      ctx.save(); ctx.strokeStyle = lc; ctx.lineWidth = lw * 0.8;
+      if (e[1] === 'full') { const p = M.c(e[0]); ctx.beginPath(); ctx.ellipse(p[0], p[1], M.rx(r), M.ry(r), 0, 0, 2 * PI); if (o.capFill) { ctx.fillStyle = o.capFill; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1; } ctx.stroke(); }
+      else { ellipseHalf(ctx, M, e[0], r, true); ctx.stroke(); ctx.globalAlpha = 0.35; ctx.setLineDash([4, 4]); ellipseHalf(ctx, M, e[0], r, false); ctx.stroke(); }
+      ctx.restore();
+    });
+  }
+
+  /* ==========================================================
+     5.9(3) 1/x² と 1/x の面積を比べる
+     ========================================================== */
+  function initCompare() {
+    const root = $id('w-compare');
+    const cvs = root.querySelectorAll('canvas');
+    const VIEW = { xmin: -0.4, xmax: 12.6, ymin: -0.14, ymax: 1.3 };
+    const p2 = new Plot(cvs[0], Object.assign({ ratio: [0.5, 0.28] }, VIEW));
+    const p1 = new Plot(cvs[1], Object.assign({ ratio: [0.5, 0.28] }, VIEW));
+    const pS = new Plot(cvs[2], { xmin: -0.25, xmax: 4.3, ymin: -0.9, ymax: 10.2, ratio: [0.6, 0.34] });
+    const st = { s: Math.log10(3), play: false };
+    const B = () => Math.pow(10, st.s);
+    const ss = slider(root.querySelector('.controls'), { tex: 'b', min: 0, max: 4, step: 0.01, value: st.s, color: 'primary', aria: '右端 b', fmt: (v) => bFmt(Math.pow(10, v)) });
+    ss.row.style.gridTemplateColumns = '34px minmax(0,1fr) 64px';
+    ss.on((v) => { st.play = false; show(); st.s = v; update(); });
+    const bP = R(root, 'play');
+    const show = () => { bP.textContent = st.play ? '⏸ 止める' : '▶ 大きくしていく'; };
+    const anim = L.animate(root, function (dt) {
+      if (!st.play) return false;
+      st.s = Math.min(4, st.s + dt * 0.8); ss.set(st.s); update();
+      if (st.s >= 4) { st.play = false; show(); }
+      return st.play;
+    });
+    bP.addEventListener('click', () => { st.play = !st.play; if (st.play && st.s >= 4) st.s = 0; show(); if (st.play) anim.kick(); });
+    show();
+    function update() {
+      const b = B();
+      tex(root, 's2', '\\int_1^{b}\\frac{dx}{x^2}=1-\\frac1b=\\violet{' + fm(1 - 1 / b, 4) + '}');
+      tex(root, 's1', '\\int_1^{b}\\frac{dx}{x}=\\log b=\\violet{' + fm(Math.log(b), 3) + '}');
+      setHTML(R(root, 'how'), b < 50
+        ? '$b$ を大きくしてみよう。どちらのグラフも $0$ に近づくが、面積の増え方がまったく違う。'
+        : '$\\frac1{x^2}$ の面積は $1$ に近づく（<b>収束</b>）。$\\frac1x$ の面積は $\\log b$ で、ゆっくりだが<b>いくらでも大きくなる（発散）</b>。');
+      p1.invalidate(); p2.invalidate(); pS.invalidate();
+    }
+    function drawArea(g, f, ft) {
+      const c = g.c, b = B(), bb = Math.min(b, g.xmax);
+      g.grid({ step: 1, stepY: 0.5, xlabel: 'x', ylabel: 'y' });
+      I.fill(g, f, 1, bb, { alpha: 0.25 });
+      D.curve(g, f, { x0: 0.7, x1: g.xmax, color: c.primary, width: 3 });
+      I.vline(g, 1, 1);
+      if (b <= g.xmax) { I.vline(g, b, f(b), { color: c.primary }); g.tex('b', b, f(b), { color: c.primary, size: 14, align: 'left', dx: 6, dy: -12 }); }
+      else g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで続く}', g.w - 8, g.Y(0.32), { align: 'right', size: 13, color: c.primary });
+      const S = ft === 2 ? 1 - 1 / b : Math.log(b);
+      g.texPx('\\violet{S=' + fm(S, 3) + '}', g.X(2.2), g.Y(0.62), { align: 'left', size: 15 });
+    }
+    p2.draw = (g) => drawArea(g, (x) => 1 / (x * x), 2);
+    p1.draw = (g) => drawArea(g, (x) => 1 / x, 1);
+    pS.draw = function (g) {
+      const c = g.c, ctx = g.ctx;
+      g.grid({ step: 1, stepY: 2, labels: false, xlabel: 'b', ylabel: 'S' });
+      ['1', '10', '100', '1000', '10^4'].forEach((t, i) => g.texPx(t, g.X(i), g.Y(0) + 4, { align: 'center', valign: 'top', size: 12, color: c.muted }));
+      [2, 4, 6, 8, 10].forEach((v) => g.texPx(String(v), g.X(0) - 5, g.Y(v), { align: 'right', size: 12, color: c.muted }));
+      g.line(0, 1, g.xmax, 1, { color: c.muted, width: 1, dash: [5, 4] });
+      const S2 = (u) => 1 - Math.pow(10, -u), S1 = (u) => u * Math.LN10;
+      D.curve(g, S2, { x0: 0, x1: 4, color: c.violet, width: 3 });
+      D.curve(g, S1, { x0: 0, x1: 4, color: c.violet, width: 2.5, dash: [7, 5] });
+      g.tex('\\int_1^b\\frac{dx}{x^2}\\to1', 4, 1, { color: c.violet, size: 13, align: 'right', valign: 'bottom', dy: -6 });
+      g.tex('\\int_1^b\\frac{dx}{x}=\\log b\\to\\infty', 2.4, S1(2.4), { color: c.violet, size: 13, align: 'right', dx: -10, dy: -10 });
+      const u = st.s;
+      g.line(u, 0, u, Math.max(S1(u), 1), { color: c.primary, width: 1.2, dash: [3, 3] });
+      g.dot(u, S2(u), { r: 5, color: c.violet });
+      g.dot(u, S1(u), { r: 5, color: c.violet });
+      void ctx;
+    };
+    update();
+  }
+
+  /* ==========================================================
+     5.9(3) y = 1/x^a の a を変える
+     ========================================================== */
+  function initPower() {
+    const root = $id('w-power');
+    const PRE = [{ tex: 'a=\\tfrac12', a: 0.5 }, { tex: 'a=1', a: 1 }, { tex: 'a=2', a: 2 }];
+    const st = { a: 0.5 };
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.35, xmax: 8.2, ymin: -0.3, ymax: 4.6, ratio: [0.72, 0.42] });
+    const sa = slider(root.querySelector('.controls'), { tex: 'a', min: 0.2, max: 3, step: 0.05, value: st.a, color: 'primary', aria: '指数 a' });
+    const chips = chipRow(R(root, 'pre'), PRE, 0, (it) => { st.a = it.a; sa.set(it.a); update(); });
+    sa.on((v) => { st.a = v; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(Math.abs(PRE[j].a - v) < 1e-9))); update(); });
+    const lt = () => (st.a < 1 - 1e-9 ? { ok: true, v: 1 / (1 - st.a), t: '\\frac1{1-a}=' + fm(1 / (1 - st.a), 3) } : { ok: false });
+    const rt = () => (st.a > 1 + 1e-9 ? { ok: true, v: 1 / (st.a - 1), t: '\\frac1{a-1}=' + fm(1 / (st.a - 1), 3) } : { ok: false });
+    function update() {
+      const l = lt(), r = rt(), A = fm(st.a, 2);
+      tex(root, 'left', '\\int_0^1\\frac{dx}{x^{' + A + '}}' + (l.ok ? '=' + l.t + '\\ \\ (\\text{収束})' : '=\\infty\\ \\ (\\text{発散})'));
+      tex(root, 'right', '\\int_1^\\infty\\frac{dx}{x^{' + A + '}}' + (r.ok ? '=' + r.t + '\\ \\ (\\text{収束})' : '=\\infty\\ \\ (\\text{発散})'));
+      let h;
+      if (Math.abs(st.a - 1) < 1e-9) h = '$a=1$（$y=\\frac1x$）は、$0$ の側も $\\infty$ の側も発散。ちょうど境目。';
+      else if (st.a < 1) h = '$a\\lt1$：$0$ の近くはゆるやかに伸びるので有限。でも右へはなかなか $0$ に近づかず、$\\infty$ の側は発散。';
+      else h = '$a\\gt1$：右へは速く $0$ に近づくので $\\infty$ の側は有限。でも $0$ の近くで急に伸びすぎて、$0$ の側は発散。';
+      setHTML(R(root, 'how'), h);
+      plot.invalidate();
+    }
+    plot.draw = function (g) {
+      const c = g.c, a = st.a, f = (x) => Math.pow(x, -a), l = lt(), r = rt();
+      g.grid({ step: 1, xlabel: 'x', ylabel: 'y' });
+      I.fill(g, f, 0.0004, 1, { alpha: l.ok ? 0.3 : 0.14, n: 600 });
+      I.fill(g, f, 1, g.xmax, { alpha: r.ok ? 0.3 : 0.14 });
+      D.curve(g, f, { x0: 0.002, x1: g.xmax, color: c.primary, width: 3, n: 800 });
+      I.vline(g, 1, 1);
+      g.texPx(l.ok ? '\\text{面積 }' + fm(l.v, 2) : '\\text{面積 }\\infty', g.X(0.5), g.Y(3.9), { align: 'left', size: 14, color: c.primary });
+      g.texPx(r.ok ? '\\text{面積 }' + fm(r.v, 2) : '\\text{面積 }\\infty', g.X(3.2), g.Y(0.85), { align: 'left', size: 14, color: c.primary });
+      g.texPx('y=\\frac1{x^{' + fm(a, 2) + '}}', g.w - 10, 8, { align: 'right', valign: 'top', size: 15, color: c.primary });
+    };
+    update();
+  }
+
+  /* ==========================================================
+     5.9(4) ガブリエルのラッパ
+     ========================================================== */
+  function initHorn() {
+    const root = $id('w-horn');
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.4, xmax: 12.6, ymin: -1.6, ymax: 1.6, ratio: [0.55, 0.36] });
+    const st = { s: 1 };
+    const B = () => Math.pow(10, st.s);
+    const sb = slider(root.querySelector('.controls'), { tex: 'b', min: 0.1, max: 3, step: 0.01, value: st.s, color: 'primary', aria: 'ラッパの長さ b', fmt: (v) => bFmt(Math.pow(10, v)) });
+    sb.row.style.gridTemplateColumns = '34px minmax(0,1fr) 64px';
+    sb.on((v) => { st.s = v; update(); });
+    // 表面積 2π∫_1^b (1/x)√(1+1/x^4) dx を x = e^u で計算
+    const surf = (b) => 2 * PI * I.integrate((u) => Math.sqrt(1 + Math.exp(-4 * u)), 0, Math.log(b), 400);
+    function update() {
+      const b = B();
+      tex(root, 'vol', 'V=\\pi\\int_1^{b}\\frac{dx}{x^2}=\\pi\\left(1-\\frac1b\\right)=' + fm(PI * (1 - 1 / b), 4) + '\\ \\to\\ \\pi=3.1416');
+      tex(root, 'surf', 'S=' + fm(surf(b), 2) + '\\ \\geqq\\ 2\\pi\\log b=' + fm(2 * PI * Math.log(b), 2) + '\\ \\to\\ \\infty');
+      setHTML(R(root, 'how'), '$b$ を大きくしても、体積は $\\pi$ をこえない。表面積は $2\\pi\\log b$ より大きく、いくらでも大きくなる。');
+      plot.invalidate();
+    }
+    plot.draw = function (g) {
+      const c = g.c, b = B(), bb = Math.min(b, g.xmax), f = (x) => 1 / x;
+      g.grid({ step: 1, stepY: 0.5, xlabel: 'x', ylabel: 'y' });
+      const M = solidMap('h', [g.X(0), g.Y(0)], g.h / (g.ymax - g.ymin), 0.3, g.pxPerX);
+      drawSolid(g, M, f, 1, bb, { color: c.primary, alpha: 0.3, rings: 14, cap0: 'full', cap1: b > g.xmax ? 'none' : 'half', n: 160 });
+      D.curve(g, f, { x0: 1, x1: bb, color: c.primary, width: 3 });
+      if (b > g.xmax) g.texPx('\\to\\ b=' + bFmt(b) + '\\ \\text{まで続く}', g.w - 8, g.Y(0.35), { align: 'right', size: 13, color: c.primary });
+      g.tex('y=\\frac1x', 2, 0.5, { color: c.primary, size: 15, align: 'left', dx: 8, dy: -12 });
+    };
+    update();
+  }
+
+  /* ==========================================================
+     5.9(5) チャレンジ：有限か無限か
+     ========================================================== */
+  const INF = Infinity;
+  const G = [
+    { name: '端が無限大', hint: '有限の $b$ まで積分してから $b\\to\\infty$。$\\frac1b\\to0$、$e^{-b}\\to0$、$\\log b\\to\\infty$。',
+      Q: [
+        { q: '\\int_1^\\infty\\frac{dx}{x^2}', ans: '1', opts: ['1', '2', '\\frac12', '\\pi'], f: (x) => 1 / (x * x), a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$\\Bigl[-\\frac1x\\Bigr]_1^b=1-\\frac1b\\to1$' },
+        { q: '\\int_1^\\infty\\frac{dx}{x}', ans: null, opts: ['1', '2', '\\frac12', '\\log2'], f: (x) => 1 / x, a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$\\Bigl[\\log x\\Bigr]_1^b=\\log b\\to\\infty$（発散）' },
+        { q: '\\int_1^\\infty\\frac{dx}{x^3}', ans: '\\frac12', opts: ['\\frac12', '\\frac13', '1', '2'], f: (x) => 1 / (x * x * x), a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$\\Bigl[-\\frac1{2x^2}\\Bigr]_1^b=\\frac12-\\frac1{2b^2}\\to\\frac12$' },
+        { q: '\\int_0^\\infty e^{-x}\\,dx', ans: '1', opts: ['1', 'e', '\\frac1e', '0'], f: (x) => Math.exp(-x), a: 0, b: INF, v: [-0.4, 8, -0.15, 1.4], exp: '$\\Bigl[-e^{-x}\\Bigr]_0^b=1-e^{-b}\\to1$' },
+      ] },
+    { name: '関数が無限大', hint: '$\\varepsilon$ から積分して $\\varepsilon\\to+0$。$\\sqrt\\varepsilon\\to0$、$\\frac1\\varepsilon\\to\\infty$、$\\log\\varepsilon\\to-\\infty$。',
+      Q: [
+        { q: '\\int_0^1\\frac{dx}{\\sqrt x}', ans: '2', opts: ['2', '1', '\\frac12', '4'], f: (x) => 1 / Math.sqrt(x), a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$\\Bigl[2\\sqrt x\\Bigr]_\\varepsilon^1=2-2\\sqrt\\varepsilon\\to2$' },
+        { q: '\\int_0^1\\frac{dx}{x}', ans: null, opts: ['1', '0', '2', '\\frac12'], f: (x) => 1 / x, a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$\\Bigl[\\log x\\Bigr]_\\varepsilon^1=-\\log\\varepsilon\\to\\infty$（発散）' },
+        { q: '\\int_0^1\\frac{dx}{x^2}', ans: null, opts: ['1', '-1', '2', '\\frac12'], f: (x) => 1 / (x * x), a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$\\Bigl[-\\frac1x\\Bigr]_\\varepsilon^1=-1+\\frac1\\varepsilon\\to\\infty$（発散）' },
+        { q: '\\int_0^1\\frac{dx}{\\sqrt[3]{x}}', ans: '\\frac32', opts: ['\\frac32', '3', '\\frac23', '2'], f: (x) => 1 / Math.cbrt(x), a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$\\Bigl[\\frac32x^{\\frac23}\\Bigr]_\\varepsilon^1=\\frac32-\\frac32\\varepsilon^{\\frac23}\\to\\frac32$' },
+      ] },
+    { name: 'べき乗の判定', hint: '$\\int_1^\\infty\\frac{dx}{x^a}$ は $a\\gt1$ で $\\frac1{a-1}$。$\\int_0^1\\frac{dx}{x^a}$ は $a\\lt1$ で $\\frac1{1-a}$。',
+      Q: [
+        { q: '\\int_1^\\infty\\frac{dx}{x\\sqrt x}', ans: '2', opts: ['2', '\\frac23', '\\frac12', '1'], f: (x) => Math.pow(x, -1.5), a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$x\\sqrt x=x^{\\frac32}$、$a=\\frac32\\gt1$ なので $\\frac1{a-1}=\\frac1{\\frac12}=2$' },
+        { q: '\\int_1^\\infty\\frac{dx}{\\sqrt x}', ans: null, opts: ['2', '1', '\\frac12', '4'], f: (x) => 1 / Math.sqrt(x), a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$a=\\frac12\\leqq1$。$\\Bigl[2\\sqrt x\\Bigr]_1^b=2\\sqrt b-2\\to\\infty$（発散）' },
+        { q: '\\int_1^\\infty\\frac{dx}{x^4}', ans: '\\frac13', opts: ['\\frac13', '\\frac14', '\\frac15', '1'], f: (x) => Math.pow(x, -4), a: 1, b: INF, v: [-0.3, 8, -0.15, 1.4], exp: '$a=4$ なので $\\frac1{4-1}=\\frac13$' },
+        { q: '\\int_0^1\\frac{dx}{x\\sqrt x}', ans: null, opts: ['2', '\\frac23', '-2', '1'], f: (x) => Math.pow(x, -1.5), a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$a=\\frac32\\geqq1$。$\\Bigl[-\\frac2{\\sqrt x}\\Bigr]_\\varepsilon^1=-2+\\frac2{\\sqrt\\varepsilon}\\to\\infty$（発散）' },
+        { q: '\\int_0^1\\frac{dx}{\\sqrt[3]{x^2}}', ans: '3', opts: ['3', '\\frac35', '\\frac32', '1'], f: (x) => Math.pow(x, -2 / 3), a: 0, b: 1, v: [-0.2, 1.8, -0.4, 6], exp: '$a=\\frac23\\lt1$ なので $\\frac1{1-\\frac23}=3$' },
+      ] },
+    { name: '指数と逆三角関数', hint: '$\\int e^{-kx}dx=-\\frac1ke^{-kx}$。$\\int\\frac{dx}{1+x^2}=\\tan^{-1}x$ で、$\\tan^{-1}x\\to\\pm\\frac\\pi2$。',
+      Q: [
+        { q: '\\int_0^\\infty e^{-2x}\\,dx', ans: '\\frac12', opts: ['\\frac12', '2', '1', '\\frac1e'], f: (x) => Math.exp(-2 * x), a: 0, b: INF, v: [-0.4, 6, -0.15, 1.4], exp: '$\\Bigl[-\\frac12e^{-2x}\\Bigr]_0^b=\\frac12-\\frac12e^{-2b}\\to\\frac12$' },
+        { q: '\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}', ans: '\\pi', opts: ['\\pi', '\\frac\\pi2', '2\\pi', '1'], f: (x) => 1 / (1 + x * x), a: -INF, b: INF, v: [-6, 6, -0.15, 1.4], exp: '$\\Bigl[\\tan^{-1}x\\Bigr]_{-c}^b\\to\\frac\\pi2-\\left(-\\frac\\pi2\\right)=\\pi$' },
+        { q: '\\int_0^\\infty\\frac{dx}{1+x^2}', ans: '\\frac\\pi2', opts: ['\\frac\\pi2', '\\pi', '\\frac\\pi4', '1'], f: (x) => 1 / (1 + x * x), a: 0, b: INF, v: [-0.6, 8, -0.15, 1.4], exp: '$\\Bigl[\\tan^{-1}x\\Bigr]_0^b=\\tan^{-1}b\\to\\frac\\pi2$' },
+        { q: '\\int_0^\\infty\\frac{dx}{1+x}', ans: null, opts: ['1', '\\log2', '\\frac\\pi2', '2'], f: (x) => 1 / (1 + x), a: 0, b: INF, v: [-0.4, 8, -0.15, 1.4], exp: '$\\Bigl[\\log(1+x)\\Bigr]_0^b=\\log(1+b)\\to\\infty$（発散）' },
+        { q: '\\int_1^2\\frac{dx}{\\sqrt{x-1}}', ans: '2', opts: ['2', '1', '\\frac12', '4'], f: (x) => 1 / Math.sqrt(x - 1), a: 1, b: 2, v: [-0.2, 2.6, -0.4, 6], exp: '$\\Bigl[2\\sqrt{x-1}\\Bigr]_{1+\\varepsilon}^2=2-2\\sqrt\\varepsilon\\to2$' },
+      ] },
+    { name: '総合（わなに注意）', hint: '途中で無限大になる関数は、その点で分ける。置換積分・部分分数分解・部分積分も使う。極限が「決まらない」ときも発散。',
+      Q: [
+        { q: '\\int_{-1}^1\\frac{dx}{x^2}', ans: null, opts: ['-2', '2', '0', '1'], f: (x) => 1 / (x * x), a: -1, b: 1, mid: 0, v: [-1.8, 1.8, -0.4, 6], exp: '$x=0$ で無限大。$\\int_\\varepsilon^1\\frac{dx}{x^2}=-1+\\frac1\\varepsilon\\to\\infty$ なので発散。$\\Bigl[-\\frac1x\\Bigr]_{-1}^1=-2$ はまちがい' },
+        { q: '\\int_0^\\infty xe^{-x^2}\\,dx', ans: '\\frac12', opts: ['\\frac12', '1', '\\frac{\\sqrt\\pi}2', '2'], f: (x) => x * Math.exp(-x * x), a: 0, b: INF, v: [-0.3, 4, -0.08, 0.6], exp: '$t=x^2$ とおくと $\\frac12\\int_0^\\infty e^{-t}dt$。$\\Bigl[-\\frac12e^{-x^2}\\Bigr]_0^b\\to\\frac12$' },
+        { q: '\\int_2^\\infty\\frac{dx}{x(x-1)}', ans: '\\log2', opts: ['\\log2', '\\frac12', '1', '\\log3'], f: (x) => 1 / (x * (x - 1)), a: 2, b: INF, v: [-0.3, 8, -0.06, 0.6], exp: '$\\frac1{x(x-1)}=\\frac1{x-1}-\\frac1x$。$\\Bigl[\\log\\frac{x-1}x\\Bigr]_2^b\\to0-\\log\\frac12=\\log2$' },
+        { q: '\\int_0^1\\log x\\,dx', ans: '-1', opts: ['-1', '1', '0', '-\\frac12'], f: Math.log, a: 0, b: 1, v: [-0.2, 1.8, -4.5, 1.2], exp: '$\\Bigl[x\\log x-x\\Bigr]_\\varepsilon^1=-1-(\\varepsilon\\log\\varepsilon-\\varepsilon)\\to-1$（$\\varepsilon\\log\\varepsilon\\to0$）' },
+        { q: '\\int_0^\\infty\\sin x\\,dx', ans: null, opts: ['0', '1', '2', '\\pi'], f: Math.sin, a: 0, b: INF, v: [-0.5, 13, -1.4, 1.4], exp: '$\\Bigl[-\\cos x\\Bigr]_0^b=1-\\cos b$ は $0$ と $2$ の間をゆれ続け、決まらない（発散）' },
+      ] },
+  ];
+  G.forEach(function (S) {
+    S.text = 'この ' + S.Q.length + ' 問の広義積分は、収束する？ 発散する？（' + S.name + '）';
+    S.answer = function () {
+      return S.Q.map((Q, i) => (i + 1) + '. $\\displaystyle' + Q.q + '=' + (Q.ans == null ? '\\infty\\ (\\text{発散})' : Q.ans) + '$　' + Q.exp).join('<br>');
+    };
+  });
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function initGameImp() {
+    const root = $id('w-game-imp');
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.3, xmax: 8, ymin: -0.15, ymax: 1.4, ratio: [0.6, 0.34] });
+    const ctl = root.querySelector('.controls');
+    const row = el('div', 'btn-row');
+    const bNextQ = el('button', 'btn primary', '次の問題 →'), bRetry = el('button', 'btn', 'やり直す'), bNextS = el('button', 'btn', '次のステージへ →');
+    [bNextQ, bRetry, bNextS].forEach((b) => { b.type = 'button'; row.append(b); });
+    ctl.append(row);
+    const note = el('p', 'note-txt', '青い部分がその積分の面積です（$x$ 軸より下は赤）。矢印 $\\to$ の先へ、または $y$ 軸方向の上へ、どこまでも続いています。');
+    note.style.margin = '10px 0 0';
+    ctl.append(note); typeset(note);
+    const box = R(root, 'ans'), qBox = R(root, 'q');
+    const btns = [0, 1, 2, 3, 4].map(function () {
+      const b = el('button', 'chip ta-chip'); b.type = 'button';
+      const s = el('span'); b.append(s); b._s = s;
+      b.addEventListener('click', () => answer(b));
+      box.append(b); return b;
+    });
+    const st = { i: 0, miss: 0, cur: null, answered: false, done: false };
+    let game = null;
+    game = L.game.GameShell(root, { key: '5-9:game', stages: G, idle: '下の5つから選ぼう',
+      onStage() { reset(); typeset(R(root, 'mission')); } });
+    const fr = R(root, 'formula'); if (fr) fr.closest('.row').remove();
+    const S = () => G[game ? game.k : 0];
+    function showProg() { R(root, 'prog').textContent = (st.done ? S().Q.length : st.i + (st.answered ? 1 : 0)) + ' / ' + S().Q.length + ' 問（まちがい ' + st.miss + '）'; }
+    function reset() {
+      st.i = 0; st.miss = 0; st.done = false;
+      bNextS.hidden = true;
+      ask();
+    }
+    function ask() {
+      const Q = S().Q[st.i];
+      st.cur = Q; st.answered = false;
+      setTex(qBox, '\\displaystyle' + Q.q + '=\\ ?');
+      const opts = shuffle(Q.opts.map((t) => ({ t, ok: t === Q.ans }))).concat([{ t: '\\text{発散}', ok: Q.ans == null, div: true }]);
+      btns.forEach((b, i) => { b.disabled = false; b.classList.remove('ok', 'ng'); b._ok = opts[i].ok; setTex(b._s, opts[i].t); });
+      bNextQ.hidden = true;
+      setHTML(R(root, 'exp'), '—');
+      plot.setView({ xmin: Q.v[0], xmax: Q.v[1], ymin: Q.v[2], ymax: Q.v[3] });
+      showProg(); plot.invalidate();
+    }
+    function answer(b) {
+      if (st.answered || st.done) return;
+      st.answered = true;
+      btns.forEach((x) => { x.disabled = true; if (x._ok) x.classList.add('ok'); });
+      if (b._ok) game.result('○ 正解！', 'hit');
+      else { st.miss++; b.classList.add('ng'); game.result('× 緑のボタンが正解', 'miss'); }
+      setHTML(R(root, 'exp'), st.cur.exp);
+      const last = st.i >= S().Q.length - 1;
+      if (last) finish(); else { bNextQ.hidden = false; }
+      showProg(); plot.invalidate();
+    }
+    function finish() {
+      st.done = true;
+      const n = Math.max(0, 3 - st.miss);
+      if (n > 0) {
+        game.award(n);
+        game.result('🎉 ステージクリア ' + L.game.starStr(n) + '（まちがい ' + st.miss + ' 回）', 'hit');
+        bNextS.hidden = game.k >= G.length - 1;
+      } else game.result('まちがいが ' + st.miss + ' 回。「答えと解説」を見てから「やり直す」！', 'miss');
+    }
+    bNextQ.addEventListener('click', () => { if (!st.answered || st.done) return; st.i++; ask(); });
+    bRetry.addEventListener('click', () => game.setStage(game.k));
+    bNextS.addEventListener('click', () => game.setStage(Math.min(game.k + 1, G.length - 1)));
+    plot.draw = function (g) {
+      const c = g.c, Q = st.cur;
+      if (!Q) return;
+      const sx = g.xmax - g.xmin > 6 ? 1 : 0.5, sy = g.ymax - g.ymin > 3 ? 1 : g.ymax - g.ymin > 1 ? 0.5 : 0.1;
+      g.grid({ step: sx, stepY: sy, xlabel: 'x', ylabel: 'y' });
+      const eps = 1e-4;
+      const a = Q.a === -INF ? g.xmin : Q.a, b = Q.b === INF ? g.xmax : Q.b;
+      const a0 = isFinite(Q.f(a)) ? a : a + eps, b0 = isFinite(Q.f(b)) ? b : b - eps;
+      const parts = Q.mid != null ? [[a0, Q.mid - eps], [Q.mid + eps, b0]] : [[a0, b0]];
+      parts.forEach((p) => I.fill(g, (x) => { const y = Q.f(x); return isFinite(y) ? clamp(y, g.ymin - 5, g.ymax + 5) : g.ymax + 5; }, p[0], p[1], { alpha: 0.3, n: 700 }));
+      D.curve(g, Q.f, { color: c.primary, width: 3, n: 900 });
+      if (Q.b === INF) g.texPx('\\to\\infty', g.w - 8, g.Y(0) - 8, { align: 'right', valign: 'bottom', size: 16, color: c.primary });
+      if (Q.a === -INF) g.texPx('-\\infty\\leftarrow', 8, g.Y(0) - 8, { align: 'left', valign: 'bottom', size: 16, color: c.primary });
+      if (Q.b !== INF) I.vline(g, Q.b, clamp(Q.f(Q.b), g.ymin, g.ymax));
+      if (st.answered) g.texPx(Q.ans == null ? '\\text{発散}' : '=' + Q.ans, g.w - 10, 8, { align: 'right', valign: 'top', size: 18, color: c.teal });
+    };
+    game.setStage(0);
+  }
+
+  D.boot([
+    [initCompare, 'w-compare'],
+    [initPower, 'w-power'],
+    [initHorn, 'w-horn'],
+    [initGameImp, 'w-game-imp'],
+  ]);
+})();

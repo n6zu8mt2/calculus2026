@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.4 置換積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.4節：t=g(x) と dt・{f'}{f}・双曲線関数による置換">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-4.css?v=202612020044">
+</head>
+<body class="chapter ch4 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html" class="active" aria-current="page"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.4節</div>
+      <h1><span class="chap-no">5.4</span>置換積分：合成関数の微分を逆にたどる</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>合成関数の微分を逆にたどり、$t=g(x)$ とおいて積分する手順（置換積分）を使える。</li>
+      <li>1次式の置換、$\dfrac{f'(x)}{f(x)}$ の形、$x=\sinh t$ のような置換を使い分けられる。</li>
+      <li>置換で横軸を $x$ から $t$ に取り替えると、細い帯の幅が伸び縮みすることを図で説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="../diff/4-4.html">4.4節</a>の 合成関数の微分、<a href="../diff/4-3.html">4.3節</a>の 双曲線関数、<a href="../diff/4-6.html">4.6節</a>の $\sin^{-1}x$ の微分、<a href="5-3.html">5.3節</a>の 不定積分の公式</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      5.3節では、微分の公式を逆に読んで積分の公式を作りました。でも $\displaystyle\int2x(x^2+1)^3\,dx$ のような積分は、公式の表にそのままでは載っていません。
+      展開すれば計算できますが、$(x^2+1)^{3}$ が $(x^2+1)^{30}$ だったら大変です。
+      この節では、<a href="../diff/4-4.html">4.4節</a>の<b>合成関数の微分</b>を逆にたどって、中身をひとかたまりの文字 $\amber{t}$ に置きかえる方法（<b>置換積分</b>）を学びます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>合成関数の微分を逆に読む</h2>
+
+    <p>
+      4.4節の合成関数の微分は「外側を微分（中身はそのまま）× 中身の微分」でした。$F'=f$ として、外側を $F$、中身を $g(x)$ とすると
+    </p>
+    <div class="eq-box">$$\bigl\{\violet{F}(g(x))\bigr\}'=\blue{f}(g(x))\,g'(x)$$</div>
+    <p>
+      です。これを逆に読むと、「$\blue{f}(g(x))\,g'(x)$ を積分すると $\violet{F}(g(x))$」となります。
+    </p>
+    <div class="eq-box eq-hero">$$\int\blue{f}(g(x))\,g'(x)\,dx=\violet{F}(g(x))+C\qquad(C\text{ は積分定数})$$</div>
+    <p>
+      つまり、<b>中身 $g(x)$ と、中身の微分 $g'(x)$ がかけ算でそろっていれば</b>、中身をひとかたまりと見て積分できます。
+      実際の計算では、中身を新しい文字 $\amber{t}$ に置きかえて、次の手順で進めます。
+    </p>
+    <ol class="sv-steps">
+      <li>中身を $\amber{t}=g(x)$ とおく。</li>
+      <li>$\dfrac{d\amber{t}}{dx}=g'(x)$ から、$dx$ を $d\amber{t}$ で表す（$dx=\dfrac{d\amber{t}}{g'(x)}$）。</li>
+      <li>$x$ を消して、$\amber{t}$ だけの積分にする。</li>
+      <li>$\amber{t}$ で積分してから、$\amber{t}=g(x)$ を戻す。</li>
+    </ol>
+    <p>
+      ②の $dx=\dfrac{d\amber{t}}{g'(x)}$ は、$\dfrac{d\amber{t}}{dx}=g'(x)$ を分数のように変形したものです。
+      4.4節で見たように $\dfrac{dy}{dx}$ は分数のように扱える記号で、$d\amber{t}=g'(x)\,dx$ と書くこともあります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜置換積分</div>
+      <p class="key-lead key-big">中身を $t$ とおき、$dt=g'(x)\,dx$ で $x$ を消して、$t$ だけの積分にする</p>
+      $$\int f(g(x))\,g'(x)\,dx=\int f(t)\,dt=F(g(x))+C\qquad\bigl(t=g(x),\ dt=g'(x)\,dx\bigr)$$
+      <ul>
+        <li>手順：① $t=g(x)$ とおく　② $\dfrac{dt}{dx}=g'(x)$ から $dx$ を $dt$ で表す　③ $x$ を消す　④ 積分して $t$ を $x$ に戻す</li>
+        <li>合成関数の微分 $\bigl\{F(g(x))\bigr\}'=f(g(x))\,g'(x)$ を逆に読んだもの</li>
+      </ul>
+      <p class="key-note">答えは微分して、もとの関数に戻るか確かめよう。$C$ は積分定数。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>置換積分の例</h2>
+
+    <h3 class="h-mini">例1　$\displaystyle\int2x(x^2+1)^3\,dx$</h3>
+    <p>
+      中身 $x^2+1$ の微分 $2x$ が、外にかかっています。① $\amber{t}=x^2+1$ とおきます。
+      ② $\dfrac{d\amber{t}}{dx}=2x$ より $dx=\dfrac{d\amber{t}}{2x}$。③ これを入れると、$2x$ が約分されて $x$ が消えます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int2x(x^2+1)^3\,dx&=\int2x\cdot\amber{t}^3\cdot\frac{d\amber{t}}{2x}\\&=\int\amber{t}^3\,d\amber{t}\\&=\frac{\amber{t}^4}{4}+C\\&=\frac{(x^2+1)^4}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>確かめに、答えを微分してみます。</p>
+    <div class="eq-box">$$\left\{\frac{(x^2+1)^4}{4}\right\}'=\frac{4(x^2+1)^3\cdot2x}{4}=2x(x^2+1)^3$$</div>
+    <p>もとの関数に戻りました。</p>
+
+    <h3 class="h-mini">例2　中身が1次式のとき</h3>
+    <p>
+      $\displaystyle\int(2x+1)^5\,dx$ では、中身 $2x+1$ の微分は $2$（定数）です。外に $2$ がかかっていなくても、定数なら調整できます。
+      $\amber{t}=2x+1$ とおくと、$\dfrac{d\amber{t}}{dx}=2$ より $dx=\dfrac12\,d\amber{t}$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int(2x+1)^5\,dx&=\int\amber{t}^5\cdot\frac12\,d\amber{t}\\&=\frac12\cdot\frac{\amber{t}^6}{6}+C\\&=\frac{(2x+1)^6}{12}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      同じように、$\amber{t}=3x+1$（$dx=\frac13\,d\amber{t}$）、$\amber{t}=-2x$（$dx=-\frac12\,d\amber{t}$）とおくと
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\cos(3x+1)\,dx&=\int\cos\amber{t}\cdot\frac13\,d\amber{t}\\&=\frac13\sin\amber{t}+C\\&=\frac13\sin(3x+1)+C\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int e^{-2x}\,dx&=\int e^{\amber{t}}\cdot\left(-\frac12\right)d\amber{t}\\&=-\frac12e^{\amber{t}}+C\\&=-\frac12e^{-2x}+C\end{aligned}$$</div>
+    <p>
+      （$C$ は積分定数）。いつも「ふつうに積分して、$x$ の係数 $a$ でわる」形になっています。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜中身が1次式の積分</div>
+      <p class="key-lead key-big">中身が $ax+b$ なら、ふつうに積分して $a$ でわる</p>
+      $$\int f(ax+b)\,dx=\frac1a\,F(ax+b)+C\qquad(F'=f,\ a\neq0)$$
+      <ul>
+        <li>$t=ax+b$ とおくと $dx=\dfrac1a\,dt$ になるから</li>
+        <li>例：$\displaystyle\int(2x+1)^5dx=\frac{(2x+1)^6}{12}+C$、$\displaystyle\int\cos(3x+1)\,dx=\frac13\sin(3x+1)+C$、$\displaystyle\int e^{-2x}dx=-\frac12e^{-2x}+C$</li>
+      </ul>
+      <p class="key-note">4.4節の微分 $\bigl(F(ax+b)\bigr)'=aF'(ax+b)$ の逆。$C$ は積分定数。</p>
+    </div>
+
+    <h3 class="h-mini">例3　$\displaystyle\int xe^{-x^2}\,dx$</h3>
+    <p>
+      肩にのっている $-x^2$ を中身と見ます。その微分は $-2x$ で、外にある $x$ と定数倍しか違いません。
+      $\amber{t}=-x^2$ とおくと、$\dfrac{d\amber{t}}{dx}=-2x$ より $dx=\dfrac{d\amber{t}}{-2x}$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int xe^{-x^2}\,dx&=\int x\,e^{\amber{t}}\cdot\frac{d\amber{t}}{-2x}\\&=-\frac12\int e^{\amber{t}}\,d\amber{t}\\&=-\frac12e^{\amber{t}}+C\\&=-\frac12e^{-x^2}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      なお、外の $x$ がない $\displaystyle\int e^{-x^2}dx$ は、どんな置換をしても、知っている関数では表せないことが知られています。<b>中身の微分がそろっていること</b>が大切です。
+    </p>
+
+    <h3 class="h-mini">例4　分子が分母の微分：$\displaystyle\int\frac{f'(x)}{f(x)}\,dx$</h3>
+    <p>
+      分母 $f(x)$ を $\amber{t}$ とおくと、$d\amber{t}=f'(x)\,dx$ なので
+    </p>
+    <div class="eq-box">$$\int\frac{f'(x)}{f(x)}\,dx=\int\frac{1}{\amber{t}}\,d\amber{t}=\log|\amber{t}|+C=\log|f(x)|+C$$</div>
+    <p>
+      です（5.3節の $\int\frac1x\,dx=\log|x|+C$ を使いました）。たとえば、$(x^2+3x+1)'=2x+3$ なので
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{2x+3}{x^2+3x+1}\,dx&=\int\frac{1}{\amber{t}}\,d\amber{t}\qquad(\amber{t}=x^2+3x+1)\\&=\log|\amber{t}|+C\\&=\log|x^2+3x+1|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      $\tan x=\dfrac{\sin x}{\cos x}$ も、分母 $\cos x$ の微分が $-\sin x$ なので、この形です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\tan x\,dx&=\int\frac{\sin x}{\cos x}\,dx\\&=-\int\frac{(\cos x)'}{\cos x}\,dx\\&=-\log|\cos x|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜分子が分母の微分なら $\log$</div>
+      <p class="key-lead key-big">分子が分母の微分になっていたら、答えは「$\log|\text{分母}|$」</p>
+      $$\int\frac{f'(x)}{f(x)}\,dx=\log|f(x)|+C$$
+      <ul>
+        <li>分母を $t=f(x)$ とおくと $\displaystyle\int\frac1t\,dt$ になるから</li>
+        <li>例：$\displaystyle\int\frac{2x+3}{x^2+3x+1}\,dx$ $=\log|x^2+3x+1|+C$</li>
+        <li>例：$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$</li>
+      </ul>
+      <p class="key-note">4.4節の対数微分法 $(\log|f|)'=\dfrac{f'}{f}$ の逆。$C$ は積分定数。</p>
+    </div>
+
+    <h3 class="h-mini">例5　$\displaystyle\int x\sqrt{x+1}\,dx$：$x$ も $t$ で表す</h3>
+    <p>
+      ルートの中身を $\amber{t}=x+1$ とおきます。$\dfrac{d\amber{t}}{dx}=1$ より $dx=d\amber{t}$。外の $x$ は、$\amber{t}=x+1$ から $x=\amber{t}-1$ と $\amber{t}$ で表して消します。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int x\sqrt{x+1}\,dx&=\int(\amber{t}-1)\sqrt{\amber{t}}\,d\amber{t}\\&=\int\left(\amber{t}^{\frac32}-\amber{t}^{\frac12}\right)d\amber{t}\\&=\frac25\amber{t}^{\frac52}-\frac23\amber{t}^{\frac32}+C\\&=\frac25(x+1)^{\frac52}-\frac23(x+1)^{\frac32}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      $\dfrac{2}{15}(x+1)^{\frac32}$ でくくると、次のようにまとめることもできます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac25(x+1)^{\frac52}-\frac23(x+1)^{\frac32}&=\frac{2}{15}(x+1)^{\frac32}\bigl\{3(x+1)-5\bigr\}\\&=\frac{2}{15}(3x-2)(x+1)\sqrt{x+1}\end{aligned}$$</div>
+
+    <h3 class="h-mini">例6　$\displaystyle\int\sin^3x\cos x\,dx$</h3>
+    <p>
+      $\sin^3x=(\sin x)^3$ の中身 $\sin x$ の微分 $\cos x$ が、外にかかっています。$\amber{t}=\sin x$ とおくと、$d\amber{t}=\cos x\,dx$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\sin^3x\cos x\,dx&=\int\amber{t}^3\,d\amber{t}\\&=\frac{\amber{t}^4}{4}+C\\&=\frac{\sin^4x}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      このように「$\cos x\,dx$ をまとめて $d\amber{t}$ に置きかえる」と考えると、計算が短くなります。三角関数の積分は 5.7節でくわしく扱います。
+    </p>
+
+    <p>
+      どの例も、答えを微分するともとの関数に戻ります。下の図で確かめましょう。答え $\violet{F(x)}$ のグラフの接線の傾き（緑）が、もとの関数 $\blue{f(x)}$ の高さとつねに等しくなっています。
+    </p>
+
+    <div class="widget" id="w-check">
+      <div class="widget-head">答えを微分すると元に戻る <span class="hint">例を選ぶ／スライダーで $x$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="もとの関数 f のグラフ（青）と、置換積分で求めた F のグラフ（紫）。F の接線の傾きが f の高さ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">積分</span><span class="tex" data-r="q"></span></div>
+          <div class="row"><span class="k">答え</span><span class="tex" data-r="F"></span></div>
+          <div class="row"><span class="k">比べる</span><span class="tex big" data-r="cmp"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>双曲線関数を使う置換</h2>
+
+    <p>
+      ここまでは「中身を $\amber{t}$ とおく」置換でした。逆に、$x$ を $\amber{t}$ の式で表す置換が役立つこともあります。
+      $\displaystyle\int\frac{dx}{\sqrt{x^2+1}}$ を考えましょう。ルートの中の $x^2+1$ をきれいな2乗にしたいので、<a href="../diff/4-3.html">4.3節</a>の双曲線関数の関係式
+    </p>
+    <div class="eq-box">$$\cosh^2\amber{t}-\sinh^2\amber{t}=1\quad\text{つまり}\quad\sinh^2\amber{t}+1=\cosh^2\amber{t}$$</div>
+    <p>
+      を使います。$x=\sinh\amber{t}$ とおくと、$\dfrac{dx}{d\amber{t}}=\cosh\amber{t}$ より $dx=\cosh\amber{t}\,d\amber{t}$。また $\cosh\amber{t}\gt0$ なので $\sqrt{x^2+1}=\sqrt{\sinh^2\amber{t}+1}=\cosh\amber{t}$ です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{\sqrt{x^2+1}}&=\int\frac{1}{\cosh\amber{t}}\cdot\cosh\amber{t}\,d\amber{t}\\&=\int1\,d\amber{t}\\&=\amber{t}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      $\amber{t}$ は「$\sinh\amber{t}=x$ となる数」で、これを $\sinh^{-1}x$ と書きます（$\sinh$ の逆関数）。
+      $\sinh^{-1}x$ は $\log$ で表せます。$x=\sinh\amber{t}=\dfrac{e^{\amber{t}}-e^{-\amber{t}}}{2}$ の両辺に $2e^{\amber{t}}$ をかけると
+    </p>
+    <div class="eq-box">$$\begin{aligned}2xe^{\amber{t}}&=e^{2\amber{t}}-1\\(e^{\amber{t}})^2-2x\,e^{\amber{t}}-1&=0\\e^{\amber{t}}&=x+\sqrt{x^2+1}\qquad(e^{\amber{t}}\gt0\text{ なので }+\text{ の方})\\\amber{t}&=\log\left(x+\sqrt{x^2+1}\right)\end{aligned}$$</div>
+    <p>
+      （3行目は $e^{\amber{t}}$ についての2次方程式を解の公式で解きました。$x-\sqrt{x^2+1}\lt0$ なので、こちらは選びません。）まとめると
+    </p>
+    <div class="eq-box eq-hero">$$\int\frac{dx}{\sqrt{x^2+1}}=\sinh^{-1}x+C=\log\left(x+\sqrt{x^2+1}\right)+C$$</div>
+    <p>確かめに微分すると（合成関数の微分）</p>
+    <div class="eq-box">$$\begin{aligned}\left\{\log\left(x+\sqrt{x^2+1}\right)\right\}'&=\frac{1+\frac{x}{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}}\\&=\frac{\sqrt{x^2+1}+x}{\sqrt{x^2+1}}\cdot\frac{1}{x+\sqrt{x^2+1}}\\&=\frac{1}{\sqrt{x^2+1}}\end{aligned}$$</div>
+
+    <h3 class="h-mini">比べてみよう：$\displaystyle\int\frac{dx}{\sqrt{1-x^2}}$ は $x=\sin t$</h3>
+    <p>
+      ルートの中が $1-x^2$ のときは、三角関数の $\sin^2\amber{t}+\cos^2\amber{t}=1$ を使います。$x=\sin\amber{t}$（$-\frac{\pi}{2}\leqq\amber{t}\leqq\frac{\pi}{2}$）とおくと、$dx=\cos\amber{t}\,d\amber{t}$、$\cos\amber{t}\geqq0$ より $\sqrt{1-x^2}=\sqrt{\cos^2\amber{t}}=\cos\amber{t}$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{\sqrt{1-x^2}}&=\int\frac{1}{\cos\amber{t}}\cdot\cos\amber{t}\,d\amber{t}\\&=\amber{t}+C\\&=\sin^{-1}x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      <a href="../diff/4-6.html">4.6節</a>の $(\sin^{-1}x)'=\dfrac{1}{\sqrt{1-x^2}}$ と同じ結果です。2つを並べると、よく似ています。
+    </p>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>ルートの中</th><th>置換</th><th>使う関係式</th><th>答え</th></tr></thead>
+      <tbody>
+        <tr><th>$1-x^2$</th><td>$x=\sin\amber{t}$</td><td>$1-\sin^2\amber{t}=\cos^2\amber{t}$</td><td>$\sin^{-1}x+C$</td></tr>
+        <tr><th>$x^2+1$</th><td>$x=\sinh\amber{t}$</td><td>$\sinh^2\amber{t}+1=\cosh^2\amber{t}$</td><td>$\sinh^{-1}x+C=\log\left(x+\sqrt{x^2+1}\right)+C$</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      下の図では、$\dfrac{1}{\sqrt{x^2+1}}$ の $0$ から $x$ までの面積が、ちょうど $\amber{t}=\sinh^{-1}x$ になっていることを確かめられます。
+    </p>
+
+    <div class="widget" id="w-sinh">
+      <div class="widget-head">面積が $\amber{t}$ になる <span class="hint">関数を選ぶ／スライダーで $x$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="1/√(x²+1) または 1/√(1−x²) のグラフと、0 から x までの面積"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">面積</span><span class="tex big" data-r="area"></span></div>
+          <div class="row"><span class="k">置換の $\amber{t}$</span><span class="tex" data-r="t"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>置換の意味：細い帯の幅が伸び縮みする</h2>
+
+    <p>
+      計算ができるようになったところで、置換積分が図の上で何をしているのかを見ましょう。定積分で考えます。例1の関数で
+    </p>
+    <div class="eq-box">$$\int_0^12x(x^2+1)^3\,dx=\left[\frac{(x^2+1)^4}{4}\right]_0^1=\frac{16-1}{4}=\frac{15}{4},\qquad\int_1^2\amber{t}^3\,d\amber{t}=\left[\frac{\amber{t}^4}{4}\right]_1^2=\frac{16-1}{4}=\frac{15}{4}$$</div>
+    <p>
+      と、2つの面積は等しくなります（$x=0,\,1$ のとき $\amber{t}=x^2+1=1,\,2$）。でもグラフの形はまったく違います。なぜ同じ面積なのでしょう。
+    </p>
+    <p>
+      $x$ 軸を細かく等分して、幅 $\red{dx}$ の細い帯に分けます。$\amber{t}=g(x)$ で横軸を $\amber{t}$ に取り替えると、その帯は $\amber{t}$ 軸の上では幅 $d\amber{t}=g'(x)\,\red{dx}$ に<b>伸び縮み</b>します（$g'(x)$ は「$x$ が少し動くと $\amber{t}$ は何倍動くか」でした）。
+      $\amber{t}$ 側の帯は高さ $f(\amber{t})$、幅 $g'(x)\,\red{dx}$ なので、面積は
+    </p>
+    <div class="eq-box">$$\underbrace{f(\amber{t})}_{\text{高さ}}\times\underbrace{g'(x)\,\red{dx}}_{\text{幅 }d\amber{t}}=\underbrace{f(g(x))\,g'(x)}_{x\text{ 側の高さ}}\times\red{dx}$$</div>
+    <p>
+      となり、$x$ 側の帯（高さ $f(g(x))\,g'(x)$、幅 $\red{dx}$）と同じです。帯ごとに面積が等しいので、全体の面積も等しくなります。
+      つまり、置換積分の $g'(x)$ は、<b>横軸を取り替えたときの「幅の倍率」</b>を表しているのです。
+    </p>
+
+    <div class="widget" id="w-stretch">
+      <div class="widget-head">$x$ 軸の帯と $\amber{t}$ 軸の帯 <span class="hint">例を選ぶ／帯の本数 $\red{n}$ と、左から $\red{k}$ 番目の帯を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><span class="cap l">$x$ 軸で見る</span><canvas aria-label="x 軸の上の関数 f(g(x))g'(x) のグラフと等しい幅の帯"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">$t$ 軸で見る</span><canvas aria-label="t 軸の上の関数 f(t) のグラフと、伸び縮みした帯"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">$x$ 側の帯</span><span class="tex" data-r="top"></span></div>
+          <div class="row"><span class="k">$\amber{t}$ 側の帯</span><span class="tex" data-r="bot"></span></div>
+          <div class="row"><span class="k">全体の面積</span><span class="tex" data-r="all"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      上の図で、$x$ 軸の帯は等しい幅ですが、$\amber{t}$ 軸の帯は右へ行くほど広くなります（$g'(x)=2x$ が大きくなるから）。
+      そのかわり $\amber{t}$ 側の高さは低くなり、帯1本の面積は（ほぼ）同じです。「$e^{2x}\cdot2$」の例では $g'(x)=2$ が一定なので、どの帯もちょうど2倍の幅・半分の高さになります。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>身近なところで</h2>
+
+    <h3 class="h-mini">写真のぼかしとガウス関数 $e^{-x^2}$</h3>
+    <p>
+      スマートフォンの写真アプリで背景をぼかすとき、よく使われるのが<b>ガウスぼかし</b>です。1つの画素（ピクセル）の色を、まわりの画素の色の「重みつき平均」に置きかえます。
+      重みは、中心からの距離を $r$ として $e^{-r^2}$（ガウス関数）。近い画素ほど重く、遠い画素ほど軽くなります。
+    </p>
+    <p>
+      では、半径 $a$ の円の中に、重み全体のどれだけが入っているでしょう。半径 $r$、幅 $\red{dr}$ の細い輪は、長さ $2\pi r$ の帯と考えられるので面積は約 $2\pi r\,\red{dr}$。そこに重み $e^{-r^2}$ をかけて足すと
+    </p>
+    <div class="eq-box">$$\int_0^a2\pi r\,e^{-r^2}\,dr=\pi\int_0^a2r\,e^{-r^2}\,dr=\pi\Bigl[-e^{-r^2}\Bigr]_0^a=\pi\left(1-e^{-a^2}\right)$$</div>
+    <p>
+      となります（例3の $\int xe^{-x^2}dx=-\frac12e^{-x^2}+C$ を使いました）。$a$ を大きくすると全体は $\pi$ に近づくので、円の中に入る割合は $1-e^{-a^2}$。
+      $a=2$ でもう $1-e^{-4}\approx0.98$、つまり<b>重みの 98% が半径 $2$ の中に入る</b>ので、ぼかしの計算は近くの画素だけで十分なのです。
+    </p>
+
+    <div class="widget" id="w-blur">
+      <div class="widget-head">ガウスぼかしの重み $e^{-r^2}$ <span class="hint">スライダーで半径 $\amber{a}$ を変える</span></div>
+      <div class="stage"><canvas aria-label="ガウスぼかしの重みを画素の濃さで表した図と、半径 a の円。下に 2πr e^{-r²} のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">円の中の重み</span><span class="tex big" data-r="w"></span></div>
+          <div class="row"><span class="k">割合</span><span class="tex" data-r="p"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">$\displaystyle\int\frac{f'}{f}$：増加率を足すと $\log$ の変化</h3>
+    <p>
+      人口や預金のように、ある量 $f(t)$ が増えていくとき、$\dfrac{f'(t)}{f(t)}$ は「いまの量に対して、1年あたり何割増えているか」（<b>増加率</b>）です。
+      増加率を時間で積分すると、例4の公式から
+    </p>
+    <div class="eq-box">$$\int_0^T\frac{f'(t)}{f(t)}\,dt=\Bigl[\log f(t)\Bigr]_0^T=\log\frac{f(T)}{f(0)}$$</div>
+    <p>
+      となり、「何倍になったか」の $\log$ が出てきます。たとえば増加率が年 $5\%$（$0.05$）で一定なら、$10$ 年で $\log\frac{f(10)}{f(0)}=0.05\times10=0.5$、つまり $e^{0.5}\approx1.65$ 倍です。
+      増加率が年ごとに変わっても、<b>増加率を足し合わせれば「何倍か」がわかる</b>のです。
+    </p>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>置換積分</th><td>$\displaystyle\int f(g(x))\,g'(x)\,dx=F(g(x))+C$。$t=g(x)$、$dt=g'(x)\,dx$ で $t$ だけの積分にする</td></tr>
+        <tr><th>1次式</th><td>$\displaystyle\int f(ax+b)\,dx=\frac1aF(ax+b)+C$</td></tr>
+        <tr><th>$\dfrac{f'}{f}$ の形</th><td>$\displaystyle\int\frac{f'(x)}{f(x)}\,dx=\log|f(x)|+C$。例：$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$</td></tr>
+        <tr><th>$x$ を $t$ で表す置換</th><td>$\sqrt{1-x^2}$ には $x=\sin t$、$\sqrt{x^2+1}$ には $x=\sinh t$。$\displaystyle\int\frac{dx}{\sqrt{x^2+1}}=\log\left(x+\sqrt{x^2+1}\right)+C$</td></tr>
+        <tr><th>意味</th><td>横軸を $t=g(x)$ に取り替えると、帯の幅が $g'(x)$ 倍に伸び縮みする</td></tr>
+      </tbody></table></div>
+      <p class="key-note">$C$ は積分定数。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(6)</span>チャレンジ：置き換えを見抜け</h2>
+
+    <p>
+      積分を見て、<b>何を $\amber{t}$ とおけばよいか</b>を4つの中から選びましょう。正しく選ぶと、答えまでの計算が1行ずつ表示されます。
+      <b>まちがい 0 なら★3</b>、1回なら★2、それ以上なら★1 です（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-sub">
+      <div class="widget-head">置き換えを見抜け <span class="game-total" data-r="total"></span><span class="hint">何を $t$ とおくか選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="d44-q" data-r="q"></div>
+      <div class="panel sb-pick">
+        <div class="lbl-sm">どう置きかえる？</div>
+        <div class="chips ta-ans" data-r="opts"></div>
+        <div class="sb-work" data-r="work" hidden></div>
+      </div>
+      <div class="stage"><canvas aria-label="積分する関数（青）と、求めた答え（紫）のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">まちがい</span><span data-r="miss"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int(3x-2)^4\,dx$　(2) $\displaystyle\int\sin(2x+1)\,dx$　(3) $\displaystyle\int e^{3x+1}\,dx$</li>
+      <li>$t=x^3+1$ とおいて、$\displaystyle\int x^2(x^3+1)^4\,dx$ を求めよ。</li>
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int\frac{2x}{x^2+1}\,dx$　(2) $\displaystyle\int\frac{\cos x}{\sin x+2}\,dx$</li>
+      <li>$t=x+1$ とおいて、$\displaystyle\int\frac{x}{\sqrt{x+1}}\,dx$ を求めよ。</li>
+      <li>(1) $x=3\sinh t$ とおいて、$\displaystyle\int\frac{dx}{\sqrt{x^2+9}}$ を求めよ。答えは $\log$ で表せ。<br>
+        (2) $x=2\sin t$ $\left(-\frac{\pi}{2}\leqq t\leqq\frac{\pi}{2}\right)$ とおいて、$\displaystyle\int\frac{dx}{\sqrt{4-x^2}}$ を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>（$C$ は積分定数）<br>
+          (1) $t=3x-2$ とおくと $dx=\dfrac13\,dt$。<br>
+          $\displaystyle\int(3x-2)^4\,dx=\int t^4\cdot\frac13\,dt$<br>
+          $=\dfrac13\cdot\dfrac{t^5}{5}+C=\dfrac{(3x-2)^5}{15}+C$<br>
+          (2) $t=2x+1$ とおくと $dx=\dfrac12\,dt$。<br>
+          $\displaystyle\int\sin(2x+1)\,dx=\int\sin t\cdot\frac12\,dt$<br>
+          $=-\dfrac12\cos t+C=-\dfrac12\cos(2x+1)+C$<br>
+          (3) $\displaystyle\int f(ax+b)\,dx=\frac1aF(ax+b)+C$ より<br>
+          $\displaystyle\int e^{3x+1}\,dx=\frac13e^{3x+1}+C$</li>
+        <li>$t=x^3+1$ とおくと、$\dfrac{dt}{dx}=3x^2$ より $dx=\dfrac{dt}{3x^2}$。<br>
+          $\displaystyle\int x^2(x^3+1)^4\,dx=\int x^2\cdot t^4\cdot\frac{dt}{3x^2}$<br>
+          $\displaystyle=\frac13\int t^4\,dt$<br>
+          $=\dfrac13\cdot\dfrac{t^5}{5}+C$<br>
+          $=\dfrac{(x^3+1)^5}{15}+C$（$C$ は積分定数）<br>
+          確かめ：$\left\{\dfrac{(x^3+1)^5}{15}\right\}'=\dfrac{5(x^3+1)^4\cdot3x^2}{15}=x^2(x^3+1)^4$</li>
+        <li>（$C$ は積分定数）<br>
+          (1) $(x^2+1)'=2x$ なので $\dfrac{f'}{f}$ の形。$x^2+1\gt0$ より<br>
+          $\displaystyle\int\frac{2x}{x^2+1}\,dx=\log(x^2+1)+C$<br>
+          (2) $(\sin x+2)'=\cos x$ なので $\dfrac{f'}{f}$ の形。$\sin x+2\geqq1\gt0$ より<br>
+          $\displaystyle\int\frac{\cos x}{\sin x+2}\,dx=\log(\sin x+2)+C$</li>
+        <li>$t=x+1$ とおくと、$dx=dt$、$x=t-1$。<br>
+          $\displaystyle\int\frac{x}{\sqrt{x+1}}\,dx=\int\frac{t-1}{\sqrt t}\,dt$<br>
+          $\displaystyle=\int\left(t^{\frac12}-t^{-\frac12}\right)dt$<br>
+          $=\dfrac23t^{\frac32}-2t^{\frac12}+C$<br>
+          $=\dfrac23(x+1)\sqrt{x+1}-2\sqrt{x+1}+C$<br>
+          $=\dfrac23(x-2)\sqrt{x+1}+C$（$C$ は積分定数）<br>
+          （最後は $\frac23\sqrt{x+1}$ でくくった：$\frac23\sqrt{x+1}\{(x+1)-3\}$）</li>
+        <li>（$C$ は積分定数）<br>
+          (1) $x=3\sinh t$ とおくと、$dx=3\cosh t\,dt$。<br>
+          $\sqrt{x^2+9}=\sqrt{9\sinh^2t+9}=3\sqrt{\cosh^2t}=3\cosh t$<br>
+          $\displaystyle\int\frac{dx}{\sqrt{x^2+9}}=\int\frac{3\cosh t}{3\cosh t}\,dt=t+C$<br>
+          $\sinh t=\dfrac x3$ より、本文と同じ計算で $t=\log\left(\dfrac x3+\sqrt{\dfrac{x^2}{9}+1}\right)=\log\dfrac{x+\sqrt{x^2+9}}{3}$。<br>
+          $\log3$ は定数なので積分定数にまとめて<br>
+          $\displaystyle\int\frac{dx}{\sqrt{x^2+9}}=\log\left(x+\sqrt{x^2+9}\right)+C$<br>
+          (2) $x=2\sin t$ とおくと、$dx=2\cos t\,dt$、$\cos t\geqq0$ より<br>
+          $\sqrt{4-x^2}=\sqrt{4-4\sin^2t}=2\cos t$<br>
+          $\displaystyle\int\frac{dx}{\sqrt{4-x^2}}=\int\frac{2\cos t}{2\cos t}\,dt=t+C$<br>
+          $=\sin^{-1}\dfrac x2+C$</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-3.html"><span class="dir">← 前の節</span><span class="nm">5.3 不定積分の公式</span></a>
+    <a class="next" href="5-5.html"><span class="dir">次の節 →</span><span class="nm">5.5 部分積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-4.js?v=202612020044"></script>
+</body>
+</html>

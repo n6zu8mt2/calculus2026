@@ -1,0 +1,8 @@
+/* 5.10節だけのスタイル */
+#w-nint .panel.two, #w-err .panel.two, #w-euler .panel.two, #w-drift .panel.two { grid-template-columns: minmax(0, 1fr); }
+.d510-pitab td { font-size: 14px; }
+@media (max-width: 560px) {
+  #w-nint .readout .row, #w-err .readout .row, #w-drift .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-nint .readout .row > .tex, #w-err .readout .row > .tex, #w-drift .readout .row > .tex { flex-basis: 100%; }
+  .d510-pitab td { font-size: 12px; }
+}

@@ -1,0 +1,9 @@
+/* 第5章 積分 共通のスタイル */
+.stage.int-sub { border-top: 1px solid var(--border); }
+table.int-tab { font-variant-numeric: tabular-nums; }
+table.int-tab th, table.int-tab td { padding: 6px 10px; white-space: nowrap; }
+#w-riemann .panel.two, #w-para .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-riemann .readout .row, #w-para .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-riemann .readout .row > .tex, #w-para .readout .row > .tex { flex-basis: 100%; }
+}

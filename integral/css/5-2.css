@@ -1,0 +1,6 @@
+/* 5.2節だけのスタイル */
+#w-ftc .panel.two, #w-strip .panel.two, #w-avx .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-ftc .readout .row, #w-strip .readout .row, #w-avx .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-ftc .readout .row > .tex, #w-strip .readout .row > .tex, #w-avx .readout .row > .tex { flex-basis: 100%; }
+}

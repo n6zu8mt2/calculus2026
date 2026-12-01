@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 不定積分の公式 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.3節：+C の意味・公式の表・展開してから積分・検算">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-3.css?v=202612020044">
+</head>
+<body class="chapter ch3 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html" class="active" aria-current="page"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.3節</div>
+      <h1><span class="chap-no">5.3</span>不定積分の公式：微分を逆に読む</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>不定積分 $\displaystyle\int f(x)\,dx=F(x)+C$ と積分定数 $C$ の意味を、グラフを上下にずらす図で説明できる。</li>
+      <li>微分の公式を逆に読んで、$x^a,\ \dfrac1x,\ e^x,\ \sin x,\ \cos x$ などの不定積分の公式を使える。</li>
+      <li>式を変形（展開・分数を分ける・$x^a$ の形に書く）してから公式で不定積分を求め、答えを微分して確かめられる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-2.html">5.2節</a>の 原始関数と $\bigl[F(x)\bigr]_a^b$、<a href="../diff/4-2.html">4.2節</a>の $(x^n)'=nx^{n-1}$、<a href="../diff/4-3.html">4.3節</a>の $e^x,\ \log x,\ \sin x,\ \cos x$、双曲線関数の微分、<a href="../diff/4-6.html">4.6節</a>の $\sin^{-1}x,\ \tan^{-1}x$ の微分</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      <a href="5-2.html">5.2節</a>で、定積分は「微分すると $f$ になる関数 $F$（原始関数）」を見つければ $F(b)-F(a)$ で計算できることを学びました。
+      この節では、その<b>原始関数の見つけ方</b>をまとめます。やり方は簡単で、第4章の<b>微分の公式を逆に読む</b>だけです。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>不定積分と積分定数 $C$</h2>
+
+    <p>
+      $(x^2)'=2x$ なので、$x^2$ は $2x$ の原始関数です。でも、$(x^2+1)'=2x$、$(x^2-3)'=2x$ のように、定数を足したものも微分すると $2x$ になります。定数は微分すると $0$ だからです。
+      そこで、原始関数をまとめて次のように書き、これを $2x$ の<b>不定積分</b>といいます。
+    </p>
+    <div class="eq-box eq-hero">$$\int\blue{2x}\,dx=\violet{x^2}+C\qquad(C\text{ は積分定数})$$</div>
+    <p>
+      $C$ はどんな数でもよい定数で、<b>積分定数</b>といいます。一般に、$F'(x)=f(x)$ のとき $\displaystyle\int f(x)\,dx=F(x)+C$（$C$ は積分定数）です。
+      不定積分を求めることを「積分する」ともいいます。
+    </p>
+    <p>
+      グラフで見ると、$+C$ は<b>グラフを上下にずらす</b>ことです。上下にずらしても、同じ $x$ のところの接線の傾きは変わりません。だから、どれも微分すると同じ $f(x)$ になります。
+    </p>
+
+    <div class="widget" id="w-family">
+      <div class="widget-head">$+C$ のグラフの族 <span class="hint">関数を選ぶ／$C$ を動かす／緑の点をドラッグ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">$f(x)$</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="原始関数 F(x)+C のグラフをいくつも重ねた図。同じ x での接線はすべて平行"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">太い曲線</span><span class="tex" data-r="F"></span></div>
+          <div class="row"><span class="k">接線の傾き</span><span class="tex big" data-r="slope"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      逆に、微分して同じ $f(x)$ になる関数は、ずらしたもの以外にはありません（差を微分すると $0$ なので、差は一定の数。<a href="5-2.html">5.2節</a>(3)）。
+      なお、定積分では次のように $C$ が消えるので、定積分の計算では $C$ を書きません。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\Bigl[F(x)+C\Bigr]_a^b&=\bigl(F(b)+C\bigr)-\bigl(F(a)+C\bigr)\\&=F(b)-F(a)\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜不定積分</div>
+      <p class="key-lead key-big">微分すると $f(x)$ になる関数をまとめて $\displaystyle\int f(x)\,dx$ と書く。上下にずらした分が $+C$</p>
+      $$F'(x)=f(x)\quad\Longleftrightarrow\quad\int f(x)\,dx=F(x)+C\qquad(C\text{ は積分定数})$$
+      <ul>
+        <li>上下にずらしても、接線の傾きは同じ。だから原始関数は1つに決まらない</li>
+        <li>不定積分の答えには、必ず「$+C$（$C$ は積分定数）」をつける</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>公式の表：微分の公式を逆に読む</h2>
+
+    <p>
+      例えば $x^a$ の積分は、次のように考えます。<a href="../diff/4-2.html">4.2節</a>の公式で $(x^{a+1})'=(a+1)x^a$。両辺を $a+1$ で割ると
+    </p>
+    <div class="eq-box">$$\left(\frac{x^{a+1}}{a+1}\right)'=x^a\qquad\text{なので}\qquad\int x^a\,dx=\frac{x^{a+1}}{a+1}+C\quad(a\neq-1)$$</div>
+    <p>
+      指数を $1$ 増やして、増えた指数で割ります。$a=-1$（つまり $\dfrac1x$）のときは $0$ で割ることになるので使えません。$\dfrac1x$ だけは別の公式 $\log|x|$ になります。
+      ほかの関数も同じように、第4章の微分の公式を右から左へ読むと、積分の公式が得られます。
+    </p>
+
+    <div class="table-wrap ratio-table-wrap" style="border:0;background:transparent"><table class="ratio-table int53-tab">
+      <thead><tr><th>微分の公式（第4章）</th><th>積分の公式（$C$ は積分定数）</th></tr></thead>
+      <tbody>
+        <tr><td>$\left(\dfrac{x^{a+1}}{a+1}\right)'=x^a$</td><td>$\displaystyle\int x^a\,dx=\dfrac{x^{a+1}}{a+1}+C\quad(a\neq-1)$</td></tr>
+        <tr><td>$(\log|x|)'=\dfrac1x$</td><td>$\displaystyle\int\dfrac1x\,dx=\log|x|+C$</td></tr>
+        <tr><td>$(e^x)'=e^x$</td><td>$\displaystyle\int e^x\,dx=e^x+C$</td></tr>
+        <tr><td>$\left(\dfrac{a^x}{\log a}\right)'=a^x$</td><td>$\displaystyle\int a^x\,dx=\dfrac{a^x}{\log a}+C\quad(a\gt0,\ a\neq1)$</td></tr>
+        <tr><td>$(-\cos x)'=\sin x$</td><td>$\displaystyle\int\sin x\,dx=-\cos x+C$</td></tr>
+        <tr><td>$(\sin x)'=\cos x$</td><td>$\displaystyle\int\cos x\,dx=\sin x+C$</td></tr>
+        <tr><td>$(\tan x)'=\dfrac{1}{\cos^2x}$</td><td>$\displaystyle\int\dfrac{1}{\cos^2x}\,dx=\tan x+C$</td></tr>
+        <tr><td>$(\tan^{-1}x)'=\dfrac{1}{1+x^2}$</td><td>$\displaystyle\int\dfrac{1}{1+x^2}\,dx=\tan^{-1}x+C$</td></tr>
+        <tr><td>$(\sin^{-1}x)'=\dfrac{1}{\sqrt{1-x^2}}$</td><td>$\displaystyle\int\dfrac{1}{\sqrt{1-x^2}}\,dx=\sin^{-1}x+C$</td></tr>
+        <tr><td>$(\cosh x)'=\sinh x$</td><td>$\displaystyle\int\sinh x\,dx=\cosh x+C$</td></tr>
+        <tr><td>$(\sinh x)'=\cosh x$</td><td>$\displaystyle\int\cosh x\,dx=\sinh x+C$</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>
+      注意が2つあります。<b>$\sin x$ の積分にはマイナスがつきます</b>（微分では $\cos x$ の方にマイナスがついたので、逆に読むと $\sin x$ の方につく）。
+      また、$a^x$ の微分では $\log a$ を<b>かけた</b>ので、積分では $\log a$ で<b>割り</b>ます。
+    </p>
+
+    <h3 class="h-mini">$\log|x|$ の絶対値はなぜ？</h3>
+    <p>
+      $\log x$ は $x\gt0$ でしか使えません。でも $\dfrac1x$ は $x\lt0$ でも使えます。$x\lt0$ のとき、$\log(-x)$ を合成関数の微分（<a href="../diff/4-4.html">4.4節</a>）で微分すると
+    </p>
+    <div class="eq-box">$$\bigl(\log(-x)\bigr)'=\frac{1}{-x}\cdot(-1)=\frac1x$$</div>
+    <p>
+      となり、やはり $\dfrac1x$ に戻ります。$x\gt0$ のときの $\log x$ と、$x\lt0$ のときの $\log(-x)$ をまとめて書いたものが $\log|x|$ です。下の図で $\dfrac1x$ を選ぶと、左右どちらでも接線の傾きが $\dfrac1x$ になっていることがわかります。
+    </p>
+
+    <div class="widget" id="w-reverse">
+      <div class="widget-head">公式の逆読み：$\violet{F}$ の傾き ＝ $\blue{f}$ の高さ <span class="hint">関数を選ぶ／点をドラッグ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">$f(x)$</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><span class="cap l">上：$\blue{y=f(x)}$</span><canvas aria-label="積分する関数 f のグラフ"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">下：$\violet{y=F(x)}$（$C=0$）と接線</span><canvas aria-label="原始関数 F のグラフと接線"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">公式</span><span class="tex big" data-r="rule"></span></div>
+          <div class="row"><span class="k">$\teal{F}$ の傾き</span><span class="tex" data-r="slope"></span></div>
+          <div class="row"><span class="k">$\blue{f}$ の高さ</span><span class="tex" data-r="fx"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      最後に、<b>線形性</b>：定数倍と和は、そのまま外に出したり分けたりできます（微分でも同じでした）。
+    </p>
+    <div class="eq-box">$$\int\bigl(af(x)+bg(x)\bigr)\,dx=a\int f(x)\,dx+b\int g(x)\,dx\qquad(a,\ b\text{ は定数})$$</div>
+    <p>
+      項ごとに積分して足せばよい、ということです。それぞれの項に $C$ がつきますが、まとめて1つの $C$ と書きます。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜不定積分の公式</div>
+      <p class="key-lead key-big">微分の公式を右から左へ読むと、積分の公式になる</p>
+      $$\begin{aligned}&\int x^a\,dx=\frac{x^{a+1}}{a+1}+C\ \ (a\neq-1),\qquad\int\frac1x\,dx=\log|x|+C,\qquad\int e^x\,dx=e^x+C\\&\int\sin x\,dx=-\cos x+C,\qquad\int\cos x\,dx=\sin x+C,\qquad\int\frac{1}{\cos^2x}\,dx=\tan x+C\end{aligned}$$
+      <ul>
+        <li>$\displaystyle\int a^x\,dx=\frac{a^x}{\log a}+C$、$\displaystyle\int\frac{dx}{1+x^2}=\tan^{-1}x+C$、$\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x+C$、$\displaystyle\int\sinh x\,dx=\cosh x+C$、$\displaystyle\int\cosh x\,dx=\sinh x+C$</li>
+        <li>線形性：$\displaystyle\int\bigl(af+bg\bigr)\,dx=a\int f\,dx+b\int g\,dx$（項ごとに積分）</li>
+      </ul>
+      <p class="key-note">$C$ はすべて積分定数。$\sin x$ の積分のマイナス、$\log|x|$ の絶対値を忘れない。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>公式を使って不定積分を求める</h2>
+
+    <p>
+      公式が使える形に<b>式を変形</b>するのがコツです。根号や分数は $x^a$ の形に書き、かっこは展開し、分数は項ごとに分けます。以下、$C$ は積分定数です。
+    </p>
+
+    <h3 class="h-mini">例1：多項式（項ごとに）</h3>
+    <div class="eq-box">$$\begin{aligned}\int(3x^2-4x+5)\,dx&=3\cdot\frac{x^3}{3}-4\cdot\frac{x^2}{2}+5x+C\\&=x^3-2x^2+5x+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例2：$\sqrt x=x^{\frac12}$</h3>
+    <div class="eq-box">$$\begin{aligned}\int\sqrt x\,dx&=\int x^{\frac12}\,dx=\frac{x^{\frac32}}{\frac32}+C\\&=\frac23x^{\frac32}+C=\frac23x\sqrt x+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例3：$\dfrac{1}{x^2}=x^{-2}$</h3>
+    <div class="eq-box">$$\begin{aligned}\int\frac{1}{x^2}\,dx&=\int x^{-2}\,dx=\frac{x^{-1}}{-1}+C\\&=-\frac1x+C\end{aligned}$$</div>
+    <p>指数は $-2$ に $1$ を足して $-1$ です（$-3$ にしないこと）。</p>
+
+    <h3 class="h-mini">例4：$\dfrac{1}{\sqrt x}=x^{-\frac12}$</h3>
+    <div class="eq-box">$$\begin{aligned}\int\frac{1}{\sqrt x}\,dx&=\int x^{-\frac12}\,dx=\frac{x^{\frac12}}{\frac12}+C\\&=2\sqrt x+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例5：展開してから</h3>
+    <div class="eq-box">$$\begin{aligned}\int(x+1)^2\,dx&=\int(x^2+2x+1)\,dx\\&=\frac{x^3}{3}+x^2+x+C\end{aligned}$$</div>
+    <p>
+      $\dfrac{(x+1)^3}{3}+C$ と答えても正解です。$\dfrac{(x+1)^3}{3}=\dfrac{x^3}{3}+x^2+x+\dfrac13$ なので、ちがいは定数 $\dfrac13$ だけで、それは $C$ に含まれます。
+      ただし $\displaystyle\int(2x+1)^2\,dx$ を $\dfrac{(2x+1)^3}{3}$ とするのは<b>まちがい</b>です（微分すると $2(2x+1)^2$ になってしまう。<a href="5-4.html">5.4節</a>の置換積分で扱います）。迷ったら展開しましょう。
+    </p>
+
+    <h3 class="h-mini">例6：分数を分ける</h3>
+    <div class="eq-box">$$\begin{aligned}\int\frac{x^2+1}{x}\,dx&=\int\left(x+\frac1x\right)dx\\&=\frac{x^2}{2}+\log|x|+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例7：指数と対数</h3>
+    <div class="eq-box">$$\begin{aligned}\int\left(e^x+\frac2x\right)dx&=e^x+2\log|x|+C\\\int2^x\,dx&=\frac{2^x}{\log2}+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例8：三角関数（マイナスに注意）</h3>
+    <div class="eq-box">$$\begin{aligned}\int(2\sin x-3\cos x)\,dx&=2(-\cos x)-3\sin x+C\\&=-2\cos x-3\sin x+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例9：$\tan^2x$ は公式の形に直す</h3>
+    <p>$1+\tan^2x=\dfrac{1}{\cos^2x}$（$\sin^2x+\cos^2x=1$ の両辺を $\cos^2x$ で割った式）より $\tan^2x=\dfrac{1}{\cos^2x}-1$ なので</p>
+    <div class="eq-box">$$\begin{aligned}\int\tan^2x\,dx&=\int\left(\frac{1}{\cos^2x}-1\right)dx\\&=\tan x-x+C\end{aligned}$$</div>
+
+    <h3 class="h-mini">例10：まとめて使う</h3>
+    <div class="eq-box">$$\begin{aligned}\int\frac{(\sqrt x+1)^2}{x}\,dx&=\int\frac{x+2\sqrt x+1}{x}\,dx\\&=\int\left(1+2x^{-\frac12}+\frac1x\right)dx\\&=x+2\cdot\frac{x^{\frac12}}{\frac12}+\log|x|+C\\&=x+4\sqrt x+\log x+C\end{aligned}$$</div>
+    <p>（$\sqrt x$ があるので $x\gt0$。このとき $\log|x|=\log x$）</p>
+
+    <h3 class="h-mini">定積分でも使う</h3>
+    <div class="eq-box">$$\begin{aligned}\int_1^4\sqrt x\,dx&=\left[\frac23x\sqrt x\right]_1^4\\&=\frac23\cdot4\cdot2-\frac23\cdot1\cdot1\\&=\frac{16}{3}-\frac23=\frac{14}{3}\end{aligned}$$</div>
+
+    <h3 class="h-mini">答えは微分して確かめる</h3>
+    <p>
+      不定積分は、<b>答えを微分すると問題の関数に戻るか</b>でいつでも確かめられます。例えば例8なら
+    </p>
+    <div class="eq-box">$$(-2\cos x-3\sin x+C)'=-2(-\sin x)-3\cos x+0=2\sin x-3\cos x\quad\checkmark$$</div>
+    <p>
+      微分の計算は積分よりずっとやさしいので、この確かめは数十秒でできます。積分の答えを書いたら、必ず微分して戻してみる習慣をつけましょう。下の図では、答えの候補の接線の傾き（緑の点）が、問題の関数のグラフ（青）に乗るかどうかで確かめられます。
+    </p>
+
+    <div class="widget" id="w-check">
+      <div class="widget-head">微分して確かめる <span class="hint">問題を選ぶ／答えの候補を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">問題</span><div class="chips" data-r="probs"></div></div>
+        <div class="btn-row"><span class="lbl-sm">答えの候補</span><div class="chips" data-r="cands"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="問題の関数 f のグラフと、答えの候補の傾きを表す点"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">微分すると</span><span class="tex big" data-r="d"></span></div>
+          <div class="row"><span class="k">判定</span><span class="note-txt" data-r="verdict"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜公式が使える形に直してから積分し、微分して確かめる</div>
+      <p class="key-lead key-big">根号・分数は $x^a$ に、かっこは展開、分数は項ごとに分けてから、項ごとに積分する</p>
+      $$\sqrt x=x^{\frac12},\qquad\frac{1}{x^2}=x^{-2},\qquad\frac{1}{\sqrt x}=x^{-\frac12},\qquad\frac{x^2+1}{x}=x+\frac1x$$
+      <ul>
+        <li>例：$\displaystyle\int\sqrt x\,dx=\frac23x\sqrt x+C$、$\displaystyle\int\frac{dx}{x^2}=-\frac1x+C$、$\displaystyle\int\tan^2x\,dx=\tan x-x+C$（$C$ は積分定数）</li>
+        <li>答えを微分して、問題の関数に戻れば正解</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>不定積分</th><td>$F'(x)=f(x)$ のとき $\displaystyle\int f(x)\,dx=F(x)+C$（$C$ は積分定数）。$+C$ はグラフを上下にずらしたもの</td></tr>
+        <tr><th>べき</th><td>$\displaystyle\int x^a\,dx=\frac{x^{a+1}}{a+1}+C\ (a\neq-1)$、$\displaystyle\int\frac1x\,dx=\log|x|+C$</td></tr>
+        <tr><th>指数</th><td>$\displaystyle\int e^x\,dx=e^x+C$、$\displaystyle\int a^x\,dx=\frac{a^x}{\log a}+C$</td></tr>
+        <tr><th>三角</th><td>$\displaystyle\int\sin x\,dx=-\cos x+C$、$\displaystyle\int\cos x\,dx=\sin x+C$、$\displaystyle\int\frac{dx}{\cos^2x}=\tan x+C$</td></tr>
+        <tr><th>逆三角</th><td>$\displaystyle\int\frac{dx}{1+x^2}=\tan^{-1}x+C$、$\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x+C$</td></tr>
+        <tr><th>双曲線</th><td>$\displaystyle\int\sinh x\,dx=\cosh x+C$、$\displaystyle\int\cosh x\,dx=\sinh x+C$</td></tr>
+        <tr><th>計算のコツ</th><td>$x^a$ の形に書く・展開する・分数を分ける → 項ごとに積分 → 微分して確かめる</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：原始関数タイムアタック</h2>
+
+    <p>
+      $f(x)$ が出たら、不定積分 $\displaystyle\int f(x)\,dx$ を4つの中から選びましょう。答えると、紫で原始関数のグラフが出ます。
+      ステージ1〜4は6問ずつ（まちがい $0$ で★3、$1$〜$2$ 問で★2、それ以上は★1）。ステージ5は全部まぜた $60$ 秒アタックです。迷ったら「どれを微分すると $f(x)$ に戻るか」を考えましょう。
+    </p>
+    <div class="widget" id="w-game-ta">
+      <div class="widget-head">原始関数タイムアタック <span class="game-total" data-r="total"></span><span class="hint">正しい不定積分を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div>
+        <div class="ta-bar"><i data-r="bar"></i></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="d43-q" data-r="q"></div>
+      <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips ta-ans" data-r="ans"></div></div>
+      <div class="stage"><canvas aria-label="問題の関数と原始関数のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">進み具合</span><span data-r="prog"></span></div>
+          <div class="row"><span class="k">時間</span><span data-r="time"></span></div>
+          <div class="row"><span class="k">最高記録</span><span data-r="best"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">答えの $C$ は積分定数とする。</p>
+    <ol class="quiz">
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int(4x^3-6x^2+2x-1)\,dx$　(2) $\displaystyle\int(2x-1)(x+3)\,dx$　(3) $\displaystyle\int(x+1)^3\,dx$</li>
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int x\sqrt x\,dx$　(2) $\displaystyle\int\frac{1}{x^3}\,dx$　(3) $\displaystyle\int\frac{3}{x\sqrt x}\,dx$　(4) $\displaystyle\int\frac{x^2-3x+2}{x}\,dx$</li>
+      <li>次の不定積分を求めよ。<br>
+        (1) $\displaystyle\int(3e^x-4\sin x)\,dx$　(2) $\displaystyle\int5^x\,dx$　(3) $\displaystyle\int\left(\cos x-\frac{1}{\cos^2x}\right)dx$　(4) $\displaystyle\int\left(\frac{2}{1+x^2}-\frac{1}{\sqrt{1-x^2}}\right)dx$</li>
+      <li>$\displaystyle\int(\sinh x+\cosh x)\,dx$ を求めよ。また、答えを微分して確かめよ。</li>
+      <li>(1) $\displaystyle\int_1^4\frac{1}{\sqrt x}\,dx$ を求めよ。　(2) $\displaystyle\int_1^e\frac{x+1}{x}\,dx$ を求めよ。<br>
+        (3) $F'(x)=3x^2-2$、$F(1)=4$ をみたす関数 $F(x)$ を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $4\cdot\dfrac{x^4}{4}-6\cdot\dfrac{x^3}{3}+2\cdot\dfrac{x^2}{2}-x+C$<br>$=x^4-2x^3+x^2-x+C$<br>
+          (2) 展開して $(2x-1)(x+3)=2x^2+5x-3$<br>
+          $\displaystyle\int(2x^2+5x-3)\,dx$<br>$=\dfrac23x^3+\dfrac52x^2-3x+C$<br>
+          (3) 展開して $(x+1)^3=x^3+3x^2+3x+1$<br>
+          $\displaystyle\int(x^3+3x^2+3x+1)\,dx$<br>$=\dfrac{x^4}{4}+x^3+\dfrac32x^2+x+C$<br>
+          （$\dfrac{(x+1)^4}{4}+C$ も正解。展開すると定数 $\dfrac14$ だけちがう）</li>
+        <li>(1) $x\sqrt x=x^{\frac32}$ なので<br>
+          $\displaystyle\int x^{\frac32}\,dx=\dfrac{x^{\frac52}}{\frac52}+C$<br>$=\dfrac25x^2\sqrt x+C$<br>
+          (2) $\displaystyle\int x^{-3}\,dx=\dfrac{x^{-2}}{-2}+C$<br>$=-\dfrac{1}{2x^2}+C$<br>
+          (3) $\dfrac{3}{x\sqrt x}=3x^{-\frac32}$ なので<br>
+          $\displaystyle\int3x^{-\frac32}\,dx=3\cdot\dfrac{x^{-\frac12}}{-\frac12}+C$<br>$=-\dfrac{6}{\sqrt x}+C$<br>
+          (4) 分数を分けて $\dfrac{x^2-3x+2}{x}=x-3+\dfrac2x$<br>
+          $\displaystyle\int\left(x-3+\frac2x\right)dx$<br>$=\dfrac{x^2}{2}-3x+2\log|x|+C$</li>
+        <li>(1) $3e^x-4(-\cos x)+C$<br>$=3e^x+4\cos x+C$<br>
+          （確かめ：$(3e^x+4\cos x)'=3e^x-4\sin x$）<br>
+          (2) $\dfrac{5^x}{\log5}+C$<br>
+          (3) $\sin x-\tan x+C$<br>
+          (4) $2\tan^{-1}x-\sin^{-1}x+C$</li>
+        <li>$\displaystyle\int(\sinh x+\cosh x)\,dx$<br>$=\cosh x+\sinh x+C$<br>
+          確かめ：$(\cosh x+\sinh x+C)'$<br>$=\sinh x+\cosh x$ でもとに戻る。<br>
+          （$\sinh x+\cosh x$<br>$=\dfrac{e^x-e^{-x}}{2}+\dfrac{e^x+e^{-x}}{2}=e^x$ なので、答えは $e^x+C$ と同じ）</li>
+        <li>(1) $\displaystyle\int_1^4x^{-\frac12}\,dx=\Bigl[2\sqrt x\Bigr]_1^4$<br>$=2\cdot2-2\cdot1=2$<br>
+          (2) $\dfrac{x+1}{x}=1+\dfrac1x$ なので<br>
+          $\displaystyle\int_1^e\left(1+\frac1x\right)dx=\Bigl[x+\log x\Bigr]_1^e$<br>$=(e+1)-(1+0)=e$<br>
+          (3) $F(x)=\displaystyle\int(3x^2-2)\,dx$<br>$=x^3-2x+C$<br>
+          $F(1)=1-2+C=4$ より $C=5$。よって $F(x)=x^3-2x+5$</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-2.html"><span class="dir">← 前の節</span><span class="nm">5.2 微分積分学の基本定理</span></a>
+    <a class="next" href="5-4.html"><span class="dir">次の節 →</span><span class="nm">5.4 置換積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-3.js?v=202612020044"></script>
+</body>
+</html>

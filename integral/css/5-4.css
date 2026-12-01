@@ -1,0 +1,17 @@
+/* 5.4節だけのスタイル */
+#w-check .panel.two, #w-sinh .panel.two, #w-stretch .panel.two, #w-blur .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-check .readout .row, #w-sinh .readout .row, #w-stretch .readout .row, #w-blur .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-check .readout .row > .tex, #w-sinh .readout .row > .tex, #w-stretch .readout .row > .tex, #w-blur .readout .row > .tex,
+  #w-sinh .readout .row > .note-txt { flex-basis: 100%; }
+}
+/* チャレンジ：置き換えを見抜け */
+#w-game-sub .sb-pick { padding-bottom: 4px; }
+#w-game-sub .ta-ans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+#w-game-sub .ta-ans .ta-chip { min-width: 0; min-height: 50px; padding: 4px 6px; font-size: 15px; }
+#w-game-sub .ta-ans .ta-chip mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 600px) { #w-game-sub .ta-ans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#w-game-sub .sb-work { margin: 12px 0 2px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 15px; line-height: 1.7; overflow-x: auto; }
+#w-game-sub .sb-work-ttl { font-weight: 800; font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+#w-game-sub .sb-work mjx-container[display="true"] { margin: .3em 0 !important; text-align: left !important; }
+#w-game-sub .sb-c { margin: 0; font-size: 13px; color: var(--muted); }

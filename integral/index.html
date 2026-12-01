@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5章 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分：区分求積・基本定理・不定積分・置換積分・部分積分・有理関数・三角関数・定積分の応用・広義積分">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+</head>
+<body class="chapter calm index-page">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html" class="active" aria-current="page"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <div class="page-hero">
+    <div class="eyebrow">第5章</div>
+    <h1>積分</h1>
+    <p class="lead">
+      積分は「少しずつ足し合わせる」道具です。速度のグラフの面積が走った距離になることから始め、面積を微分すると元の関数に戻る「微分積分学の基本定理」で、積分を微分の逆として計算できるようにします。
+      そのあと、置換積分・部分積分・部分分数分解などの計算方法を身につけ、面積・体積・平均を求めたり、無限の先まで足したりします。
+      9つの節で学びます。各節で特に大事なことは <span class="key-mark">覚える</span> の枠にまとめてあります。
+    </p>
+  </div>
+
+  <section class="sec first" id="chapters">
+    <h2 class="h-sub"><span class="tag">節</span>第5章の節</h2>
+    <div class="cards">
+      <a class="card chap-card ch1" href="5-1.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.1節</span>
+          <h3>足し合わせと面積</h3>
+          <p>速度のグラフと距離・長方形で埋める・定積分の記号・放物線の面積</p>
+        </div>
+      </a>
+      <a class="card chap-card ch2" href="5-2.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.2節</span>
+          <h3>微分積分学の基本定理</h3>
+          <p>面積関数・原始関数・$F(b)-F(a)$・加速度→速度→位置</p>
+        </div>
+      </a>
+      <a class="card chap-card ch3" href="5-3.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.3節</span>
+          <h3>不定積分の公式</h3>
+          <p>$+C$ の意味・公式の表・展開してから積分・検算</p>
+        </div>
+      </a>
+      <a class="card chap-card ch4" href="5-4.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.4節</span>
+          <h3>置換積分</h3>
+          <p>$t=g(x)$ と $dt$・$\dfrac{f'}{f}$・双曲線関数による置換</p>
+        </div>
+      </a>
+      <a class="card chap-card ch5" href="5-5.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.5節</span>
+          <h3>部分積分</h3>
+          <p>公式と選び方・2回使う・同じ形に戻る・面積の図</p>
+        </div>
+      </a>
+      <a class="card chap-card ch6" href="5-6.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.6節</span>
+          <h3>有理関数の積分</h3>
+          <p>割り算・係数比較・代入・重解・2次因数と $\tan^{-1}$</p>
+        </div>
+      </a>
+      <a class="card chap-card ch7" href="5-7.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.7節</span>
+          <h3>三角関数の積分</h3>
+          <p>半角・積和・奇数乗・$\dfrac{1}{\cos x}$・ワイエルシュトラス置換</p>
+        </div>
+      </a>
+      <a class="card chap-card ch8" href="5-8.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.8節</span>
+          <h3>定積分の応用</h3>
+          <p>範囲の変換・偶関数と奇関数・2曲線の面積・回転体・平均値</p>
+        </div>
+      </a>
+      <a class="card chap-card ch9" href="5-9.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">5.9節</span>
+          <h3>広義積分</h3>
+          <p>$\int_1^\infty\dfrac{dx}{x^2}$・発散・ガブリエルのラッパ・ガウス積分</p>
+        </div>
+      </a>
+    </div>
+    <a class="card island-card" href="game.html">
+      <span class="isl-ic" aria-hidden="true">∫</span>
+      <div>
+        <span class="badge">ミニゲーム</span>
+        <h3>積分のダム</h3>
+        <p>各節のチャレンジの★でダムに水をため、総合ステージ「ダムを満たせ」で章のバッジ「積分マスター」をとろう</p>
+      </div>
+      <span class="isl-meter-v" data-isl-total></span>
+    </a>
+  </section>
+
+  <section class="sec" id="summary">
+    <h2 class="h-sub"><span class="tag">まとめ</span>第5章のまとめ</h2>
+    <a class="card keys-card" href="keys.html">
+      <span class="keys-card-ttl">覚えることのまとめ <span aria-hidden="true">→</span></span>
+      <span class="keys-card-sub">9つの節の「覚える｜この節のまとめ」を1ページに集めました（印刷もできます）</span>
+    </a>
+    <div class="key summary"><div class="key-ttl">覚える｜第5章 積分の全体像</div>
+      <p class="key-lead">積分は「少しずつ足し合わせる」こと。面積として見え、微分の逆として計算できる</p>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>定積分</th><td>$\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\Delta x$<span class="use">細い長方形の和の行き先＝面積。速度の積分は進んだ距離（<a href="5-1.html">5.1</a>）</span></td></tr>
+        <tr><th>基本定理</th><td>$\dfrac{d}{dx}\displaystyle\int_a^xf(t)\,dt=f(x)$、$\displaystyle\int_a^bf(x)\,dx=\bigl[F(x)\bigr]_a^b=F(b)-F(a)$<span class="use">面積を微分すると高さ（<a href="5-2.html">5.2</a>）</span></td></tr>
+        <tr><th>基本の公式</th><td>$\displaystyle\int x^a\,dx=\frac{x^{a+1}}{a+1}+C\ (a\neq-1)$、$\displaystyle\int\frac{dx}{x}=\log|x|+C$、$\displaystyle\int e^x\,dx=e^x+C$、$\displaystyle\int\cos x\,dx=\sin x+C$<span class="use">微分の公式を逆に読む（<a href="5-3.html">5.3</a>）</span></td></tr>
+        <tr><th>置換積分</th><td>$\displaystyle\int f(g(x))\,g'(x)\,dx=F(g(x))+C$<span class="use">合成関数の微分の逆（<a href="5-4.html">5.4</a>）</span></td></tr>
+        <tr><th>部分積分</th><td>$\displaystyle\int f\,g'\,dx=fg-\int f'g\,dx$<span class="use">積の微分の逆（<a href="5-5.html">5.5</a>）</span></td></tr>
+        <tr><th>有理関数</th><td>部分分数分解して $\log$ と $\tan^{-1}$ に<span class="use">（<a href="5-6.html">5.6</a>）</span></td></tr>
+        <tr><th>三角関数</th><td>半角・積和・奇数乗の置換・$t=\tan\dfrac x2$<span class="use">（<a href="5-7.html">5.7</a>）</span></td></tr>
+        <tr><th>応用</th><td>面積 $\displaystyle\int_a^b(f-g)\,dx$、回転体 $\pi\displaystyle\int_a^bf(x)^2\,dx$、平均値 $\dfrac{1}{b-a}\displaystyle\int_a^bf\,dx$<span class="use">（<a href="5-8.html">5.8</a>）</span></td></tr>
+        <tr><th>広義積分</th><td>$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$、$\displaystyle\int_1^\infty\frac{dx}{x}=\infty$<span class="use">無限の先まで足す（<a href="5-9.html">5.9</a>）</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="移動">
+    <a class="prev" href="../diff/index.html"><span class="dir">← 第4章</span><span class="nm">微分</span></a>
+    <a class="next" href="5-1.html"><span class="dir">最初の節 →</span><span class="nm">5.1 足し合わせと面積</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script>
+  // ミニゲームのカードに、各節のチャレンジで集めた★の合計を表示
+  (function () {
+    var box = document.querySelector('[data-isl-total]');
+    if (!box || !window.Lab) return;
+    function show() {
+      var all = Lab.progress.all(), n = 0;
+      ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-7', '5-8', '5-9'].forEach(function (k) {
+        var v = all[k + ':game'] || {};
+        Object.keys(v).forEach(function (i) { n += +v[i] || 0; });
+      });
+      box.textContent = (all['5-badge'] && all['5-badge'].master ? '🏅 ' : '') + '★ ' + n + ' / 135';
+    }
+    show();
+    document.addEventListener('progress', show);
+  })();
+</script>
+</body>
+</html>

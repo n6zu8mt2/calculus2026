@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>積分のダム | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 ミニゲーム「積分のダム」：各節のチャレンジの★を集めてダムに水をため、総合ステージ「ダムを満たせ」で章のバッジをとろう">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/game.css?v=202612020044">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 20 L44 20 L44 56 L6 56 Z" fill="currentColor" opacity=".18"/><path d="M6 34 C 16 30, 26 38, 44 33 L44 56 L6 56 Z" fill="currentColor" opacity=".45"/><path d="M44 12 L52 12 L60 58 L40 58 Z" fill="currentColor" opacity=".8"/><path d="M14 8 Q 19 3, 24 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ ミニゲーム</div>
+      <h1>積分のダム</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">このダムの遊び方</div>
+    <ol>
+      <li>山に降った雨は、川を下ってダムにたまります。川ぞいの場所をクリックすると、その節のチャレンジに行けます。取った★の数だけ、ダムの水位が上がります。</li>
+      <li>最後に、章のいろいろな計算を使う総合ステージ「ダムを満たせ」に挑戦します。面積・体積・たまる水の量を、計算して数で答えます。</li>
+      <li>全部の節のチャレンジで★を1つ以上取り、総合ステージをクリアすると、章のバッジ「積分マスター」がもらえます。</li>
+    </ol>
+    <div class="goal-meta">チャレンジ 9か所 ・ 総合ステージ 5ステージ ・ ★の記録はこのブラウザの中だけに保存されます</div>
+  </div>
+
+  <section class="sec first" id="map">
+    <h2 class="h-sub"><span class="tag">地図</span>川とダムの地図と★</h2>
+
+    <div class="isl-meter" id="dm-meter">
+      <div class="isl-meter-top"><span class="isl-meter-k">各節のチャレンジで集めた★（＝ダムの水位）</span><span class="isl-meter-v" data-r="total">★ 0 / 135</span></div>
+      <div class="isl-bar" aria-hidden="true"><i data-r="bar"></i></div>
+    </div>
+
+    <div class="isl-map" id="dm-map">
+      <svg viewBox="0 0 600 380" role="img" aria-label="積分のダムの地図。山から川が流れ、ダムにたまる">
+        <defs>
+          <clipPath id="dm-lake-clip"><path d="M392 206 C 420 194, 480 194, 530 198 L 530 354 L 380 354 C 370 300, 374 240, 392 206 Z"/></clipPath>
+        </defs>
+        <rect class="dm-sky" x="0" y="0" width="600" height="380" rx="14"/>
+        <path class="dm-far" d="M0 120 L50 60 L96 92 L150 30 L210 84 L260 52 L320 96 L380 60 L450 110 L520 70 L600 120 L600 380 L0 380 Z"/>
+        <path class="dm-land" d="M0 150 C 80 120, 160 140, 240 120 C 320 100, 420 130, 600 150 L600 380 L0 380 Z"/>
+        <g class="dm-cloud"><ellipse cx="44" cy="22" rx="34" ry="13"/><ellipse cx="70" cy="14" rx="24" ry="12"/><ellipse cx="22" cy="16" rx="18" ry="10"/></g>
+        <g class="dm-rain"><path d="M18 40 l-4 10 M34 42 l-4 10 M50 40 l-4 10 M66 36 l-4 10 M82 32 l-4 10"/></g>
+        <path class="dm-river" d="M20 24 C27 31, 40 49, 60 64 C80 79, 136 92, 140 112 C144 132, 80 159, 82 184 C84 209, 122 241, 150 262 C178 283, 222 314, 250 310 C278 306, 316 261, 318 236 C320 211, 260 184, 262 160 C264 136, 304 94, 330 92 C356 90, 400 128, 420 150 C440 172, 447 213, 452 226"/>
+        <path class="dm-lake" d="M392 206 C 420 194, 480 194, 530 198 L 530 354 L 380 354 C 370 300, 374 240, 392 206 Z"/>
+        <g clip-path="url(#dm-lake-clip)"><rect class="dm-water" data-r="water" x="370" y="330" width="170" height="40"/></g>
+        <path class="dm-scale" d="M392 230 L402 230 M388 262 L398 262 M384 294 L394 294 M382 326 L392 326"/>
+        <path class="dm-dam" d="M526 186 L548 186 L570 360 L508 360 Z"/>
+        <path class="dm-out" d="M570 344 C 580 350, 590 352, 600 352"/>
+        <path class="isl-route" d="M60 64 L140 112 L82 184 L150 262 L250 310 L318 236 L262 160 L330 92 L420 150 L538 150"/>
+      </svg>
+      <div class="isl-pins" data-r="pins"></div>
+    </div>
+
+    <div class="isl-spots" id="dm-spots"></div>
+  </section>
+
+  <section class="sec" id="final">
+    <h2 class="h-sub"><span class="tag">総合</span>総合ステージ：ダムを満たせ</h2>
+
+    <p>
+      ダムを水で満たすための5つの仕事です。面積・体積・たまる水の量を、<b>この章で学んだ積分</b>で計算しましょう。
+      紙と電卓で計算してから、答えの数を入力します（<code>4/3</code> のような分数や、<code>8pi</code>・<code>8π</code> のように $\pi$ を使った式も入れられます）。3回まで挑戦できて、<b>1回目で正解すると★3</b>です。
+    </p>
+
+    <div class="widget" id="w-game-dam">
+      <div class="widget-head">ダムを満たせ <span class="game-total" data-r="total"></span><span class="hint">計算してから入力</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="isl-skills" data-r="skills"></div>
+      <div class="stage"><canvas aria-label="ダムを満たせ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="badge">
+    <h2 class="h-sub"><span class="tag">バッジ</span>章のバッジ</h2>
+    <div class="isl-badge" data-r="badge">
+      <div class="isl-medal" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path class="isl-ribbon" d="M30 58 L18 94 L34 86 L42 98 L50 66 Z M70 58 L82 94 L66 86 L58 98 L50 66 Z"/><circle class="isl-disc" cx="50" cy="42" r="32"/><circle class="isl-disc-in" cx="50" cy="42" r="24"/><path class="isl-wave" d="M60 24 C 56 18, 49 20, 49 28 L 51 56 C 51 64, 44 66, 40 60"/><circle class="isl-dot" cx="60" cy="24" r="3.5"/><circle class="isl-dot" cx="40" cy="60" r="3.5"/></svg>
+      </div>
+      <div class="isl-badge-body">
+        <div class="isl-badge-ttl" data-r="bttl">積分マスター</div>
+        <div class="isl-badge-st" data-r="bst">まだです</div>
+        <ul class="isl-check" data-r="blist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="移動">
+    <a class="prev" href="5-9.html"><span class="dir">← 5.9</span><span class="nm">広義積分</span></a>
+    <a class="next" href="index.html"><span class="dir">第5章の目次 →</span><span class="nm">積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/game.js?v=202612020044"></script>
+</body>
+</html>

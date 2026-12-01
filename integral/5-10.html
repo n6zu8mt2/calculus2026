@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.10 数値積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.10節：長方形・台形・シンプソン・誤差・円周率">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-10.css?v=202612020044">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.10節</div>
+      <h1><span class="chap-no">5.10</span>数値積分：コンピュータで足す（試作）</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>公式では積分できない関数があり、そのときはコンピュータで「足し算」して近似値を求めることを説明できる。</li>
+      <li>中点の長方形・台形公式・シンプソンの公式で、定積分の近似値を計算できる。</li>
+      <li>分ける数 $n$ を増やすと誤差がどう減るか（台形は $\frac{1}{n^2}$、シンプソンは $\frac{1}{n^4}$）を、表とグラフで説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 5つ ・ 確認問題 3問 ・ この節は試作です（目次には載っていません）</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-1.html">5.1節</a>の 長方形の和（区分求積）、<a href="5-2.html">5.2節</a>の 微分積分学の基本定理、<a href="../diff/4-9.html">4.9節</a>の 数値微分と誤差、<a href="../diff/4-1.html">4.1節</a>の ボールの落下 $x=5t^2$</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      5.2節からあとは、原始関数 $F$ を見つけて $\bigl[F(x)\bigr]_a^b$ を計算してきました。ところが、どんなにがんばっても<b>原始関数を式で書けない関数</b>があります。
+      そのときは、5.1節の「細い長方形を足す」に戻って、<b>コンピュータに足し算をさせます</b>。これを<b>数値積分</b>といいます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>公式では積分できない関数</h2>
+
+    <p>
+      たとえば、次の2つの関数です。どちらもなめらかなグラフで、面積（定積分）はちゃんと決まります。
+    </p>
+    <div class="eq-box">$$\int_0^1e^{-x^2}\,dx=\ ?\qquad\qquad\int_0^\pi\frac{\sin x}{x}\,dx=\ ?$$</div>
+    <ul>
+      <li>$e^{-x^2}$ は、正規分布（テストの点数の分布など）の形です。5.9節で $\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$ という値だけを紹介しました。</li>
+      <li>$\dfrac{\sin x}{x}$ は、光や音の波が広がるようすを表すときに出てきます。</li>
+    </ul>
+    <p>
+      ところが、この2つの原始関数は、$x^a$・$e^x$・$\log x$・$\sin x$ などを足したり、かけたり、組み合わせたりして<b>どう作っても書けない</b>ことが証明されています（置換積分も部分積分も効きません）。
+      原始関数は「ある」のに、式で書けないのです。そこで、5.1節の長方形の和を、そのままコンピュータで計算します。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>計算方法：長方形・台形・シンプソン</h2>
+
+    <p>
+      $a\leqq x\leqq b$ を $n$ 等分し、幅を $\red{h}=\dfrac{b-a}{n}$、分けた点を $x_0=a,\ x_1,\ x_2,\ \cdots,\ x_n=b$ とします。$f(x_k)$ を短く $f_k$ と書きます。
+      グラフの上の端を<b>何で近似するか</b>で、3つの方法があります。
+    </p>
+    <h3 class="h-mini">中点の長方形：上の端を水平な線で近似</h3>
+    <div class="eq-box">$$\int_a^bf(x)\,dx\approx\red{h}\Bigl\{f(m_1)+f(m_2)+\cdots+f(m_n)\Bigr\}\qquad(m_k\text{ は }k\text{ 番目の区間の真ん中})$$</div>
+    <h3 class="h-mini">台形公式：上の端を直線（線分）で近似</h3>
+    <p>$k$ 番目の台形の面積は $\dfrac{f_{k-1}+f_k}{2}\red{h}$ です。全部足すと、両端以外の $f_k$ は2回ずつ出てくるので</p>
+    <div class="eq-box">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{2}\Bigl\{f_0+2f_1+2f_2+\cdots+2f_{n-1}+f_n\Bigr\}$$</div>
+    <h3 class="h-mini">シンプソンの公式：上の端を放物線で近似</h3>
+    <p>
+      区間を2つずつ組にして（$n$ は偶数）、3点 $(x_0,f_0),\ (x_1,f_1),\ (x_2,f_2)$ を通る放物線の下の面積を使います。真ん中の点を $x=0$ にずらして、放物線を $y=px^2+qx+r$ とすると、$f_1=r$、$f_0+f_2=2ph^2+2r$ なので
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_{-h}^{h}(px^2+qx+r)\,dx&=\frac{2ph^3}{3}+2rh=\frac{h}{3}\bigl(2ph^2+6r\bigr)\\&=\frac{h}{3}\bigl(f_0+f_2-2f_1+6f_1\bigr)=\frac{\red{h}}{3}\bigl(f_0+4f_1+f_2\bigr)\end{aligned}$$</div>
+    <p>
+      これを全部の組について足すと
+    </p>
+    <div class="eq-box eq-hero">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{3}\Bigl\{f_0+4f_1+2f_2+4f_3+2f_4+\cdots+4f_{n-1}+f_n\Bigr\}$$</div>
+    <p>係数は、両端が $1$、あとは $4,\,2,\,4,\,2,\,\cdots,\,4$ と交互に並びます。</p>
+
+    <h3 class="h-mini">例1：$\displaystyle\int_0^1x^2\,dx=\frac13$ を $n=2$ で</h3>
+    <p>$h=\dfrac12$、$f_0=0,\ f_1=\dfrac14,\ f_2=1$（中点は $f\left(\frac14\right)=\frac{1}{16},\ f\left(\frac34\right)=\frac{9}{16}$）です。</p>
+    <div class="eq-box">$$\begin{aligned}\text{中点}&=\frac12\left(\frac1{16}+\frac9{16}\right)=\frac{5}{16}=0.3125\\\text{台形}&=\frac14\left(0+2\cdot\frac14+1\right)=\frac14\cdot\frac32=\frac38=0.375\\\text{シンプソン}&=\frac16\left(0+4\cdot\frac14+1\right)=\frac16\cdot2=\frac13\end{aligned}$$</div>
+    <p>
+      シンプソンの公式は、たった $n=2$ で<b>ぴったり</b> $\dfrac13$ になりました。$y=x^2$ はもともと放物線なので、放物線で近似しても<b>ずれがない</b>からです。
+    </p>
+
+    <h3 class="h-mini">例2：$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx$ を $n=4$ で</h3>
+    <p>$h=\dfrac14$ です。分けた点での値は</p>
+    <div class="eq-box">$$f_0=4,\quad f_1=\frac{4}{1+\frac1{16}}=\frac{64}{17}\approx3.76471,\quad f_2=\frac{4}{1+\frac14}=\frac{16}{5}=3.2,\quad f_3=\frac{4}{1+\frac9{16}}=\frac{64}{25}=2.56,\quad f_4=2$$</div>
+    <div class="eq-box">$$\begin{aligned}\text{台形}&=\frac18\bigl(4+2\times3.76471+2\times3.2+2\times2.56+2\bigr)\\&=\frac18\times25.04941=3.13118\\\text{シンプソン}&=\frac1{12}\bigl(4+4\times3.76471+2\times3.2+4\times2.56+2\bigr)\\&=\frac1{12}\times37.69882=3.14157\end{aligned}$$</div>
+    <p>
+      じつはこの定積分の本当の値は<b>円周率 $\pi=3.14159\cdots$</b> です。5.3節の公式 $\displaystyle\int\frac{dx}{1+x^2}=\tan^{-1}x+C$（$C$ は積分定数）を使うと
+    </p>
+    <div class="eq-box">$$\int_0^1\frac{4}{1+x^2}\,dx=\Bigl[4\tan^{-1}x\Bigr]_0^1=4\cdot\frac\pi4-0=\pi$$</div>
+    <p>
+      台形は小数第1位まで、シンプソンは小数第4位まで合っています。同じ5つの値 $f_0,\cdots,f_4$ を使っているのに、<b>係数を変えるだけで</b>ずっと正確になりました。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜台形公式とシンプソンの公式</div>
+      <p class="key-lead key-big">上の端を、直線でつなぐのが台形、放物線でつなぐのがシンプソン</p>
+      $$\begin{aligned}\text{台形}&:\ \frac{h}{2}\Bigl\{f_0+2f_1+2f_2+\cdots+2f_{n-1}+f_n\Bigr\}\\\text{シンプソン}&:\ \frac{h}{3}\Bigl\{f_0+4f_1+2f_2+4f_3+\cdots+4f_{n-1}+f_n\Bigr\}\quad(n\text{ は偶数})\end{aligned}$$
+      <ul>
+        <li>$h=\dfrac{b-a}{n}$、$f_k=f(x_k)$。どちらも、分けた点での値に係数をかけて足すだけ</li>
+        <li>シンプソンの公式は、2次式（と3次式）ならぴったり正しい値になる</li>
+      </ul>
+      <p class="key-note">例：$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$ を $n=4$ で計算すると、台形 $3.13118$、シンプソン $3.14157$。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>図で見る：長方形・台形・放物線</h2>
+
+    <p>
+      下の図で、3つの方法がグラフの上の端をどう近似しているか見てみましょう。赤い線が近似に使う形、赤のうす塗りが近似した面積です。
+      シンプソンを選ぶと、2つの区間ごとに放物線（赤い曲線）が描かれ、青いグラフとほとんど重なります。
+    </p>
+
+    <div class="widget" id="w-nint">
+      <div class="widget-head">数値積分の3つの方法 <span class="hint">関数・方法を選ぶ／分ける数 $\red{n}$ を変える</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><span class="lbl-sm">方法</span><div class="chips" data-r="modes"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="関数のグラフと、それを長方形・台形・放物線で近似した図"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">公式</span><span class="tex" data-r="rule"></span></div>
+          <div class="row"><span class="k">近似値</span><span class="tex big" data-r="val"></span></div>
+          <div class="row"><span class="k">本当の値</span><span class="tex" data-r="exact"></span></div>
+          <div class="row"><span class="k">誤差</span><span class="tex" data-r="err"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      $e^{-x^2}$ や $\dfrac{\sin x}{x}$ は、公式では積分できないので、本当の値もコンピュータで（$n$ をとても大きくして）求めたものです：
+    </p>
+    <div class="eq-box">$$\int_0^1e^{-x^2}\,dx=0.746824\cdots,\qquad\int_0^\pi\frac{\sin x}{x}\,dx=1.851937\cdots$$</div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>$n$ を増やすと、誤差はどう減る？</h2>
+
+    <p>
+      $\displaystyle\int_0^1e^{-x^2}\,dx=0.7468241\cdots$ を、$n$ を2倍ずつにして計算した誤差（本当の値との差）です。
+    </p>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>$n$</th><th>$2$</th><th>$4$</th><th>$8$</th><th>$16$</th><th>$n$ を2倍にすると</th></tr></thead>
+      <tbody>
+        <tr><th>左端の長方形</th><td>$0.14$</td><td>$0.075$</td><td>$0.039$</td><td>$0.020$</td><td>約 $\frac12$</td></tr>
+        <tr><th>台形</th><td>$0.016$</td><td>$0.0038$</td><td>$0.00096$</td><td>$0.00024$</td><td>約 $\frac14$</td></tr>
+        <tr><th>シンプソン</th><td>$0.00036$</td><td>$0.000031$</td><td>$0.0000020$</td><td>$0.00000013$</td><td>約 $\frac1{16}$</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      $n$ を2倍にすると、左端の長方形の誤差は $\frac12$、台形は $\frac14=\frac1{2^2}$、シンプソンは $\frac1{16}=\frac1{2^4}$ になっています。
+      つまり、誤差はおよそ<b>左端の長方形は $\dfrac1n$、台形は $\dfrac{1}{n^2}$、シンプソンは $\dfrac{1}{n^4}$</b> に比例します。
+      4.9節の数値微分のときと同じように、横軸・縦軸とも10倍ごとの目盛り（両対数のグラフ）にすると、この違いが<b>直線の傾き</b>として見えます。
+    </p>
+
+    <div class="widget" id="w-err">
+      <div class="widget-head">$\red{n}$ を増やすと、誤差はどうなる？ <span class="hint">関数を選ぶ／$n$ のスライダーを動かす（横軸・縦軸とも 10 倍ごとの目盛り）</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="分ける数 n と数値積分の誤差のグラフ（両対数）"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">左端</span><span class="tex" data-r="e0"></span></div>
+          <div class="row"><span class="k">中点</span><span class="tex" data-r="e1"></span></div>
+          <div class="row"><span class="k">台形</span><span class="tex" data-r="e2"></span></div>
+          <div class="row"><span class="k">シンプソン</span><span class="tex big" data-r="e3"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      なぜ、こんなに差がつくのでしょう。グラフを $n$ 個の区間に分けたとき、幅 $h$ の1つの区間の中で、曲線と近似の形の<b>すきま</b>を考えます。
+    </p>
+    <ul>
+      <li><b>左端の長方形</b>：曲線の傾きの分だけずれます。すきまは「傾き×$h$×$h$」くらいで $h^2$ に比例。$n$ 個足すと $n\times h^2\propto\dfrac1n$。</li>
+      <li><b>台形</b>：直線でつなぐので、傾きのずれは消えます。残るのは曲線の<b>曲がり</b>によるすきまで、$h^3$ に比例。$n$ 個足すと $n\times h^3\propto\dfrac1{n^2}$。</li>
+      <li><b>シンプソン</b>：放物線は曲がりも表せるので、さらに小さい $h^5$ のすきましか残りません。$n$ 個足すと $\dfrac1{n^4}$。</li>
+    </ul>
+    <p>
+      また、中点の長方形の誤差は、台形の誤差のおよそ半分で、向きが反対（台形が大きすぎるときは中点が小さすぎる）です。そこで、同じ分け方の中点と台形で「$(\text{中点}\times2+\text{台形})\div3$」を計算すると、ずれが打ち消し合います。じつはこれが、分ける数を2倍にしたシンプソンの公式と同じ式になります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜誤差の減り方</div>
+      <p class="key-lead key-big">$n$ を2倍にすると、台形の誤差は $\frac14$、シンプソンの誤差は $\frac1{16}$ になる</p>
+      $$\text{誤差}\ \propto\ \frac1n\ (\text{左端・右端}),\qquad\frac1{n^2}\ (\text{中点・台形}),\qquad\frac1{n^4}\ (\text{シンプソン})$$
+      <ul>
+        <li>両対数のグラフでは、誤差が傾き $-1,\,-2,\,-4$ の直線になる</li>
+        <li>同じ計算の手間（$f$ の値の数）なら、シンプソンがいちばん正確</li>
+      </ul>
+      <p class="key-note">例：台形で誤差 $0.001$ のとき、$n$ を10倍にすると誤差は約 $0.00001$（$\frac1{100}$）。</p>
+    </div>
+
+    <h3 class="h-mini">円周率を計算する</h3>
+    <p>
+      $\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$ を使うと、円を描かなくても足し算だけで円周率が計算できます。「$n$ を2倍」を押して、正しい桁（緑）がそろっていくようすを見ましょう。
+    </p>
+
+    <div class="widget" id="w-pi">
+      <div class="widget-head">足し算で $\pi$ を計算する <span class="hint">「$n$ を2倍」を押す</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><button class="btn" type="button" data-r="dbl">$n$ を2倍</button><button class="btn" type="button" data-r="reset">最初から</button>
+          <span class="note-txt">本当の値 $\pi=3.14159265358979\cdots$</span></div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table class="ratio-table int-tab d510-pitab">
+          <thead><tr><th>$n$</th><th>台形</th><th>シンプソン</th></tr></thead>
+          <tbody data-r="rows"></tbody>
+        </table></div>
+        <p class="note-txt" data-r="how" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+
+    <p>
+      シンプソンの公式は、$n=128$ で小数第12位まで合います（この関数では、たまたまシンプソンの誤差が $\frac1{n^4}$ よりさらに速く、$\frac1{n^6}$ で減ります）。実際の計算ソフトは、このような方法を工夫して、ほとんど一瞬で何桁もの正しい値を出しています。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>現実の話</h2>
+
+    <h3 class="h-mini">ゲームの物理は「長方形の和」</h3>
+    <p>
+      ゲームの画面は、1秒間に $30$ 回や $60$ 回（$30$ fps、$60$ fps）書きかえられます。ボールを落とすとき、ゲームは毎フレーム、時間 $\red{\Delta t}=\dfrac1{60}$ 秒ずつ次の計算をします。
+    </p>
+    <div class="eq-box">$$v\leftarrow v+a\,\red{\Delta t},\qquad x\leftarrow x+v\,\red{\Delta t}$$</div>
+    <p>
+      2つめの式は、「その瞬間の速さ×短い時間」を足していく計算で、まさに<b>長方形の和</b>です（オイラー法といいます）。
+      4.1節のボールの落下（$a=10$、本当は $x=5t^2$）をこの方法で計算すると、$N$ フレーム目の速さは $v=10N\Delta t$ なので、落ちた距離は
+    </p>
+    <div class="eq-box">$$x=10(\Delta t)^2\bigl(1+2+\cdots+N\bigr)=10(\Delta t)^2\cdot\frac{N(N+1)}{2}=5t^2\left(1+\frac1N\right)\qquad(t=N\Delta t)$$</div>
+    <p>
+      となります。1秒後（$t=1$）は、$30$ fps なら $5\times\frac{31}{30}=5.167$ m、$60$ fps なら $5\times\frac{61}{60}=5.083$ m で、本当の $5$ m より少し多く落ちます。<b>フレームの速さでボールの動きが少し変わる</b>のです。
+    </p>
+
+    <div class="widget" id="w-euler">
+      <div class="widget-head">30 fps と 60 fps でボールを落とす <span class="hint">「▶ 落とす」／時刻 $t$ を動かす／下のグラフのフレームの速さを選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><button class="btn" type="button" data-r="play">▶ 落とす</button><span class="lbl-sm">下のグラフ</span><div class="chips" data-r="fps"></div></div>
+      </div>
+      <div class="stage"><span class="cap l">落ちたボール</span><canvas aria-label="10 fps・30 fps・60 fps と本当の動きで落ちるボール"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">速度のグラフ</span><canvas aria-label="速度のグラフと、フレームごとの長方形"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">落ちた距離</span><span class="tex big" data-r="dist"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      ずれは $\dfrac1N$、つまり $\Delta t$ に比例します（左端・右端の長方形と同じ）。そのため、精密な物理シミュレーションでは、台形やシンプソンのように<b>もっと正確な方法</b>（ルンゲ＝クッタ法など）が使われます。
+      微分方程式の章で、もう一度くわしく扱います。
+    </p>
+
+    <h3 class="h-mini">加速度センサーから位置を求めると、ずれがたまる</h3>
+    <p>
+      スマートフォンには、加速度をはかるセンサーが入っています。加速度を積分すると速度、速度を積分すると位置がわかるはずです。
+      ところが、センサーの値にほんの少しのずれ $\varepsilon$（たとえば $0.01\ \mathrm{m/s^2}$）があると、
+    </p>
+    <div class="eq-box">$$\text{速度のずれ}=\int_0^t\varepsilon\,ds=\varepsilon t,\qquad\text{位置のずれ}=\int_0^t\varepsilon s\,ds=\frac12\varepsilon t^2$$</div>
+    <p>
+      と、2回積分するうちに $t^2$ に比例してふくらみます。$\varepsilon=0.01$ でも、$1$ 分後には $\frac12\times0.01\times60^2=18$ m、$10$ 分後には $1800$ m もずれます。
+      そのため、カーナビやスマートフォンは、加速度センサーだけでなく GPS などで位置をこまめに直しています。
+    </p>
+
+    <div class="widget" id="w-drift">
+      <div class="widget-head">センサーのずれは2回の積分でふくらむ <span class="hint">ずれ $\varepsilon$ と時間 $t$ を変える</span></div>
+      <div class="stage"><canvas aria-label="時間と位置のずれのグラフ（放物線）"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">速度のずれ</span><span class="tex" data-r="v"></span></div>
+          <div class="row"><span class="k">位置のずれ</span><span class="tex big" data-r="x"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>数値積分</th><td>原始関数が式で書けない関数（$e^{-x^2}$、$\frac{\sin x}{x}$ など）は、分けた点での値を足して近似する</td></tr>
+        <tr><th>台形公式</th><td>$\dfrac{h}{2}\bigl\{f_0+2f_1+\cdots+2f_{n-1}+f_n\bigr\}$。誤差は $\dfrac1{n^2}$ に比例</td></tr>
+        <tr><th>シンプソン</th><td>$\dfrac{h}{3}\bigl\{f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n\bigr\}$（$n$ は偶数）。誤差は $\dfrac1{n^4}$ に比例</td></tr>
+        <tr><th>例</th><td>$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$、$\displaystyle\int_0^1e^{-x^2}\,dx\approx0.7468$</td></tr>
+        <tr><th>現実の話</th><td>ゲームの物理 $x\leftarrow x+v\Delta t$ は長方形の和（ずれは $\Delta t$ に比例）。加速度のずれ $\varepsilon$ は、位置では $\frac12\varepsilon t^2$ にふくらむ</td></tr>
+      </tbody></table></div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$\displaystyle\int_0^2x^3\,dx$ を考える。<br>
+        (1) 本当の値を求めよ。　(2) $n=2$ の台形公式で近似値を求めよ。　(3) $n=2$ のシンプソンの公式で近似値を求めよ。</li>
+      <li>$\displaystyle\int_1^2\frac{dx}{x}=\log2=0.69315\cdots$ を、$n=2$ の台形公式とシンプソンの公式で計算し、それぞれの誤差を求めよ（分数で計算してから小数に直す）。</li>
+      <li>ある関数の定積分を $n=10$ で計算したら、台形公式の誤差は $0.002$、シンプソンの公式の誤差は $0.000001$ だった。<br>
+        (1) $n=20$ にすると、それぞれの誤差はおよそいくつになるか。　(2) 台形公式で誤差を $0.00002$ 以下にするには、$n$ をおよそいくつにすればよいか。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $\displaystyle\int_0^2x^3\,dx=\left[\frac{x^4}{4}\right]_0^2=\frac{16}{4}-0=4$<br>
+          (2) $h=1$、$f_0=0,\ f_1=1,\ f_2=8$。<br>
+          台形 $=\dfrac12(f_0+2f_1+f_2)$<br>$=\dfrac12(0+2+8)=5$（誤差 $1$）<br>
+          (3) シンプソン $=\dfrac13(f_0+4f_1+f_2)$<br>$=\dfrac13(0+4+8)=4$<br>
+          ぴったり正しい値になる。シンプソンの公式は、3次式でも誤差が出ない。</li>
+        <li>$h=\dfrac12$、$f_0=1,\ f_1=\dfrac{1}{1.5}=\dfrac23,\ f_2=\dfrac12$。<br>
+          台形 $=\dfrac14\left(1+2\cdot\dfrac23+\dfrac12\right)=\dfrac14\cdot\dfrac{17}{6}=\dfrac{17}{24}=0.70833\cdots$<br>
+          誤差 $=0.70833-0.69315=0.01519$<br>
+          シンプソン $=\dfrac16\left(1+4\cdot\dfrac23+\dfrac12\right)=\dfrac16\cdot\dfrac{25}{6}=\dfrac{25}{36}=0.69444\cdots$<br>
+          誤差 $=0.69444-0.69315=0.00130$<br>
+          同じ3つの値を使っているのに、シンプソンの誤差は台形の約 $\frac1{12}$。</li>
+        <li>(1) $n$ を2倍にすると、台形の誤差は $\frac1{2^2}=\frac14$、シンプソンは $\frac1{2^4}=\frac1{16}$ になる。<br>
+          台形：$0.002\times\dfrac14=0.0005$<br>
+          シンプソン：$0.000001\times\dfrac1{16}=0.0000000625$（約 $6\times10^{-8}$）<br>
+          (2) 誤差を $\dfrac{0.00002}{0.002}=\dfrac1{100}$ にしたい。台形の誤差は $\dfrac1{n^2}$ に比例するので、$n$ を $\sqrt{100}=10$ 倍にする。<br>
+          $n=10\times10=100$</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="移動">
+    <a class="prev" href="5-9.html"><span class="dir">← 5.9</span><span class="nm">広義積分</span></a>
+    <a class="next" href="index.html"><span class="dir">目次 →</span><span class="nm">第5章 積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-10.js?v=202612020044"></script>
+</body>
+</html>

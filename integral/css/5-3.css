@@ -1,0 +1,9 @@
+/* 5.3節だけのスタイル */
+table.int53-tab th, table.int53-tab td { padding: 8px 12px; white-space: nowrap; }
+table.int53-tab td:first-child { color: var(--muted); }
+#w-reverse .panel.two, #w-check .panel.two { grid-template-columns: minmax(0, 1fr); }
+#w-family .readout .row > .tex, #w-reverse .readout .row > .tex { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 560px) {
+  #w-family .readout .row, #w-reverse .readout .row, #w-check .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-family .readout .row > .tex, #w-reverse .readout .row > .tex, #w-check .readout .row > .tex { flex-basis: 100%; }
+}

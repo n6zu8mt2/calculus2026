@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.7 三角関数の積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.7節：半角・積和・奇数乗・{1}{cos x}・ワイエルシュトラス置換">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-7.css?v=202612020044">
+</head>
+<body class="chapter ch7 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html" class="active" aria-current="page"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.7節</div>
+      <h1><span class="chap-no">5.7</span>三角関数の積分：パターンと置換</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>三角関数の積分を、形を見て「半角」「積を和に」「奇数乗を1つ取り出す」などのパターンに分けて計算できる。</li>
+      <li>ワイエルシュトラス置換 $t=\tan\dfrac x2$ の式を単位円の図から導き、どんな $\sin,\ \cos$ の分数の式も有理関数の積分に直せる。</li>
+      <li>$\sin^2$ の平均が $\dfrac12$ であることを使って、交流の実効値などの応用を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="../trig/3-5.html">3.5節</a>の 加法定理・倍角の公式、<a href="5-4.html">5.4節</a>の 置換積分、<a href="5-6.html">5.6節</a>の 部分分数分解、<a href="../diff/4-3.html">4.3節</a>の 双曲線関数</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      $\displaystyle\int\sin x\,dx=-\cos x+C$ は公式ですぐに出ますが、$\sin^2x$ や $\dfrac{1}{\cos x}$ はそのままでは積分できません。
+      三角関数の積分には決まった<b>パターン</b>があり、形を見てパターンを選べば、あとは5.3〜5.6節の方法で計算できます。
+      この節では、まずパターンごとに計算方法と例を見て、そのあと図で意味を確かめ、最後に電気・太陽光・地図への応用を紹介します。
+      （この節でも $C$ は積分定数です。）
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>パターン①：半角の公式で次数を下げる</h2>
+
+    <p>
+      <a href="../trig/3-5.html">3.5節</a>の倍角の公式 $\cos2x=1-2\sin^2x=2\cos^2x-1$ を $\sin^2x,\ \cos^2x$ について解くと、<b>半角の公式</b>になります。
+    </p>
+    <div class="eq-box eq-hero">$$\sin^2x=\frac{1-\cos2x}{2},\qquad \cos^2x=\frac{1+\cos2x}{2}$$</div>
+    <p>
+      2乗（2次）が消えて、$\cos2x$ の1次式になりました。これなら積分できます（$\displaystyle\int\cos2x\,dx=\frac12\sin2x$ は<a href="5-4.html">5.4節</a>の1次式の置換）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\sin^2x\,dx&=\int\frac{1-\cos2x}{2}\,dx\\&=\frac x2-\frac{\sin2x}{4}+C\\[8pt]\int\cos^2x\,dx&=\int\frac{1+\cos2x}{2}\,dx\\&=\frac x2+\frac{\sin2x}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例</b>　$\cos^4x$ は、半角の公式を2回使います。</p>
+    <div class="eq-box">$$\begin{aligned}\cos^4x&=\left(\frac{1+\cos2x}{2}\right)^2=\frac{1+2\cos2x+\cos^22x}{4}\\&=\frac14\left(1+2\cos2x+\frac{1+\cos4x}{2}\right)\\&=\frac38+\frac12\cos2x+\frac18\cos4x\\[6pt]\int\cos^4x\,dx&=\frac38x+\frac14\sin2x+\frac{1}{32}\sin4x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>パターン②：積を和に直す</h2>
+
+    <p>
+      $\sin3x\cos x$ のような<b>かけ算</b>は、加法定理 $\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$ などを足したり引いたりしてできる<b>積を和に直す公式</b>で、足し算に直します。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\sin\alpha\cos\beta&=\frac12\bigl\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\bigr\}\\ \cos\alpha\cos\beta&=\frac12\bigl\{\cos(\alpha-\beta)+\cos(\alpha+\beta)\bigr\}\\ \sin\alpha\sin\beta&=\frac12\bigl\{\cos(\alpha-\beta)-\cos(\alpha+\beta)\bigr\}\end{aligned}$$</div>
+    <p>（1行目は、$\sin(\alpha+\beta)$ と $\sin(\alpha-\beta)$ の加法定理を足すと $\cos\alpha\sin\beta$ が消えて $2\sin\alpha\cos\beta$ が残ることから。）</p>
+    <p><b>例</b>　$\displaystyle\int\sin3x\cos x\,dx$。$\alpha=3x,\ \beta=x$ として</p>
+    <div class="eq-box">$$\begin{aligned}\sin3x\cos x&=\frac12(\sin4x+\sin2x)\\[4pt]\int\sin3x\cos x\,dx&=\frac12\left(-\frac{\cos4x}{4}-\frac{\cos2x}{2}\right)+C\\&=-\frac{\cos4x}{8}-\frac{\cos2x}{4}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      <b>例</b>　$m,\ n$ を正の整数とします。積を和に直すと
+    </p>
+    <div class="eq-box">$$\sin mx\sin nx=\frac12\bigl\{\cos(m-n)x-\cos(m+n)x\bigr\}$$</div>
+    <p>なので、$m\neq n$ なら</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^{2\pi}\sin mx\sin nx\,dx&=\frac12\left[\frac{\sin(m-n)x}{m-n}-\frac{\sin(m+n)x}{m+n}\right]_0^{2\pi}\\&=0\qquad(\sin2k\pi=0)\end{aligned}$$</div>
+    <p>
+      $m=n$ なら $\sin^2mx$ の積分で、半角の公式から $\displaystyle\int_0^{2\pi}\sin^2mx\,dx=\pi$ です。
+      「ちがう高さの音（$\sin mx$ と $\sin nx$）をかけて1周期積分すると $0$」という性質は、音を高さごとに分ける<b>フーリエ級数</b>のしくみの土台です（<a href="../trig/3-8.html">3.8節</a>の「波を足す」の逆の計算。くわしくは先の授業で）。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜次数を下げる・積を和に</div>
+      <p class="key-lead key-big">2乗は半角の公式で1次に、かけ算は積和の公式で足し算に直してから積分する</p>
+      $$\begin{gathered}\sin^2x=\frac{1-\cos2x}{2},\quad \cos^2x=\frac{1+\cos2x}{2}\\[4pt] \sin\alpha\cos\beta=\frac12\bigl\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\bigr\}\end{gathered}$$
+      <ul>
+        <li>$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$、$\displaystyle\int\cos^2x\,dx=\frac x2+\frac{\sin2x}{4}+C$（$C$ は積分定数）</li>
+        <li>$m\neq n$ なら $\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0$（フーリエ級数の土台）</li>
+      </ul>
+      <p class="key-note">$\cos\alpha\cos\beta=\frac12\{\cos(\alpha-\beta)+\cos(\alpha+\beta)\}$、$\sin\alpha\sin\beta=\frac12\{\cos(\alpha-\beta)-\cos(\alpha+\beta)\}$ も同じように加法定理から作れる。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>パターン③：$\sin^mx\cos^nx$ は奇数乗から1つ取り出す</h2>
+
+    <p>
+      $\sin^mx\cos^nx$ の形は、指数 $m,\ n$ が奇数か偶数かで方法が決まります。
+    </p>
+    <ul>
+      <li><b>どちらかが奇数乗</b>：奇数乗のほうから1つだけ取り出し、残りの偶数乗を $\sin^2x+\cos^2x=1$ で書き直して置換します。$\cos x$ を1つ取り出したら $t=\sin x$（$dt=\cos x\,dx$）、$\sin x$ を1つ取り出したら $t=\cos x$（$dt=-\sin x\,dx$）。</li>
+      <li><b>両方とも偶数乗</b>：半角の公式（パターン①）で次数を下げます。</li>
+    </ul>
+    <p><b>例</b>　$\displaystyle\int\sin^3x\,dx$。$\sin x$ を1つ取り出して、$t=\cos x$ とおきます。</p>
+    <div class="eq-box">$$\begin{aligned}\int\sin^3x\,dx&=\int\sin^2x\cdot\sin x\,dx=\int(1-\cos^2x)\sin x\,dx\\&=\int(1-\amber{t}^2)\cdot(-d\amber{t})\qquad(\amber{t}=\cos x,\ d\amber{t}=-\sin x\,dx)\\&=-\amber{t}+\frac{\amber{t}^3}{3}+C\\&=-\cos x+\frac{\cos^3x}{3}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例</b>　$\displaystyle\int\sin^2x\cos^3x\,dx$。奇数乗の $\cos$ から1つ取り出して、$t=\sin x$ とおきます。</p>
+    <div class="eq-box">$$\begin{aligned}\int\sin^2x\cos^3x\,dx&=\int\sin^2x(1-\sin^2x)\cos x\,dx\\&=\int\amber{t}^2(1-\amber{t}^2)\,d\amber{t}\qquad(\amber{t}=\sin x,\ d\amber{t}=\cos x\,dx)\\&=\frac{\amber{t}^3}{3}-\frac{\amber{t}^5}{5}+C\\&=\frac{\sin^3x}{3}-\frac{\sin^5x}{5}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例</b>　両方とも偶数乗の $\displaystyle\int\sin^2x\cos^2x\,dx$。倍角 $\sin x\cos x=\dfrac12\sin2x$ と半角の公式を使います。</p>
+    <div class="eq-box">$$\begin{aligned}\sin^2x\cos^2x&=\left(\frac{\sin2x}{2}\right)^2=\frac14\sin^22x=\frac14\cdot\frac{1-\cos4x}{2}\\[4pt]\int\sin^2x\cos^2x\,dx&=\frac x8-\frac{\sin4x}{32}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜$\sin^mx\cos^nx$ の積分</div>
+      <p class="key-lead key-big">奇数乗があれば1つ取り出して置換、両方偶数なら半角の公式</p>
+      $$\int\sin^mx\cos^{\,\text{奇数}}x\,dx\ \to\ \amber{t}=\sin x,\qquad \int\sin^{\,\text{奇数}}x\cos^nx\,dx\ \to\ \amber{t}=\cos x$$
+      <ul>
+        <li>取り出した $\cos x\,dx$（または $\sin x\,dx$）が $d\amber{t}$（または $-d\amber{t}$）になる。残りは $\sin^2x+\cos^2x=1$ で $\amber{t}$ の式に</li>
+        <li>例：$\displaystyle\int\sin^3x\,dx=-\cos x+\frac{\cos^3x}{3}+C$（$C$ は積分定数）</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>パターン④：$\tan x$ と $\dfrac{1}{\cos x}$ のなかま</h2>
+
+    <p>$\tan x=\dfrac{\sin x}{\cos x}$ は、分子が分母の微分の $-1$ 倍なので $\dfrac{f'}{f}$ の形（<a href="5-4.html">5.4節</a>）です。</p>
+    <div class="eq-box">$$\begin{aligned}\int\tan x\,dx&=-\int\frac{(\cos x)'}{\cos x}\,dx=-\log|\cos x|+C\\[6pt]\int\frac{dx}{\cos^2x}&=\tan x+C\qquad\bigl((\tan x)'=\tfrac{1}{\cos^2x}\ \text{を逆に読む}\bigr)\\[6pt]\int\tan^2x\,dx&=\int\left(\frac{1}{\cos^2x}-1\right)dx=\tan x-x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>（3つ目は $\tan^2x+1=\dfrac{1}{\cos^2x}$ を使いました。）</p>
+    <p>
+      <b>例</b>　$\displaystyle\int\frac{dx}{\cos x}$。このままでは置換が見つからないので、<b>分母と分子に $\cos x$ をかけ</b>ます。分母は $\cos^2x=1-\sin^2x$ になり、分子に $\cos x\,dx$ ができるので $t=\sin x$ とおけます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{\cos x}&=\int\frac{\cos x}{\cos^2x}\,dx=\int\frac{\cos x}{1-\sin^2x}\,dx\\&=\int\frac{d\amber{t}}{1-\amber{t}^2}\qquad(\amber{t}=\sin x)\\&=\int\frac12\left(\frac{1}{1+\amber{t}}+\frac{1}{1-\amber{t}}\right)d\amber{t}\qquad(\text{5.6節の部分分数分解})\\&=\frac12\bigl(\log|1+\amber{t}|-\log|1-\amber{t}|\bigr)+C\\&=\frac12\log\frac{1+\sin x}{1-\sin x}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>（$-1\lt\sin x\lt1$ なので $1\pm\sin x\gt0$ で、絶対値ははずせます。）この積分は、あとで地図（メルカトル図法）の応用に出てきます。</p>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>パターン⑤：ワイエルシュトラス置換 $t=\tan\dfrac x2$</h2>
+
+    <p>
+      $\dfrac{1}{2+\cos x}$ のように、①〜④のどれにも当てはまらない「$\sin x,\ \cos x$ の分数の式」には、<b>万能の置換</b>があります。それが<b>ワイエルシュトラス置換</b> $\amber{t}=\tan\dfrac x2$ です。
+      この置換で $\sin x,\ \cos x$ がどうなるかを、単位円の図で導きましょう。
+    </p>
+    <p>
+      角 $x$ に対して、単位円上の点 $\mathrm{P}(\cos x,\ \sin x)$ と、円の左端の点 $\mathrm{A}(-1,\ 0)$ をとります。
+      中心 $\mathrm{O}$ から見た角 $\angle\mathrm{P}\mathrm{O}\mathrm{B}$（$\mathrm{B}(1,0)$）は $x$ です。円周上の点 $\mathrm{A}$ から見た角 $\angle\mathrm{PAB}$ は、同じ弧 $\mathrm{BP}$ に対する<b>円周角なので中心角の半分</b>、つまり $\dfrac x2$ です。
+      よって、直線 $\mathrm{AP}$ の傾きは
+    </p>
+    <div class="eq-box eq-hero">$$\text{直線 AP の傾き}=\tan\frac x2=\amber{t}$$</div>
+    <p>
+      です。この直線は $\mathrm{A}(-1,0)$ を通るので、図の座標を $(X,\ Y)$ と書くと $Y=\amber{t}(X+1)$。$X=0$ のとき $Y=\amber{t}$ なので、<b>直線が $Y$ 軸と交わる高さが $\amber{t}$</b> です。
+      この直線と円 $X^2+Y^2=1$ の交点を計算します。$Y$ を消すと
+    </p>
+    <div class="eq-box">$$\begin{aligned}X^2+\amber{t}^2(X+1)^2&=1\\ X^2-1+\amber{t}^2(X+1)^2&=0\\ (X+1)\bigl\{(X-1)+\amber{t}^2(X+1)\bigr\}&=0\end{aligned}$$</div>
+    <p>
+      $X=-1$ は点 $\mathrm{A}$ です。もう1つの交点 $\mathrm{P}$ は $(X-1)+\amber{t}^2(X+1)=0$、つまり $(1+\amber{t}^2)X=1-\amber{t}^2$ から
+    </p>
+    <div class="eq-box">$$\begin{aligned}\cos x&=X=\frac{1-\amber{t}^2}{1+\amber{t}^2}\\[4pt]\sin x&=Y=\amber{t}(X+1)=\amber{t}\cdot\frac{(1-\amber{t}^2)+(1+\amber{t}^2)}{1+\amber{t}^2}=\frac{2\amber{t}}{1+\amber{t}^2}\end{aligned}$$</div>
+    <p>
+      さらに $x=2\tan^{-1}\amber{t}$ なので、<a href="../diff/4-6.html">4.6節</a>の $\left(\tan^{-1}t\right)'=\dfrac{1}{1+t^2}$ から $dx=\dfrac{2}{1+\amber{t}^2}\,d\amber{t}$。
+      下の図で点 $\mathrm{P}$ を動かして、式の値と図が一致することを確かめましょう。
+    </p>
+
+    <div class="widget" id="w-weier">
+      <div class="widget-head">単位円で見るワイエルシュトラス置換 <span class="hint">点 $\mathrm{P}$ をドラッグ／スライダーで角 $x$ を変える</span></div>
+      <div class="stage"><canvas aria-label="単位円上の点 P と点 A(−1, 0) を結ぶ直線。中心角 x と円周角 x/2、直線が Y 軸と交わる高さ t"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">角</span><span class="tex" data-r="ang"></span></div>
+          <div class="row"><span class="k">傾き</span><span class="tex big" data-r="t"></span></div>
+          <div class="row"><span class="k">$\cos x$</span><span class="tex" data-r="cos"></span></div>
+          <div class="row"><span class="k">$\sin x$</span><span class="tex" data-r="sin"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      この置換で、$\sin x,\ \cos x,\ dx$ はすべて $\amber{t}$ の<b>分数の式</b>になります。だから「$\sin x,\ \cos x$ の分数の式」の積分は、<b>必ず有理関数の積分（<a href="5-6.html">5.6節</a>）に直せて、必ず計算できます</b>。
+    </p>
+    <p><b>例</b>　$\displaystyle\int\frac{dx}{1+\cos x}$。$1+\cos x=1+\dfrac{1-t^2}{1+t^2}=\dfrac{2}{1+t^2}$ なので</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{1+\cos x}&=\int\frac{1+\amber{t}^2}{2}\cdot\frac{2}{1+\amber{t}^2}\,d\amber{t}=\int d\amber{t}\\&=\amber{t}+C=\tan\frac x2+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例</b>　$\displaystyle\int\frac{dx}{2+\cos x}$。分母を $t$ で表すと</p>
+    <div class="eq-box">$$2+\cos x=\frac{2(1+t^2)+(1-t^2)}{1+t^2}=\frac{3+t^2}{1+t^2}$$</div>
+    <p>なので</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{2+\cos x}&=\int\frac{1+\amber{t}^2}{3+\amber{t}^2}\cdot\frac{2}{1+\amber{t}^2}\,d\amber{t}=\int\frac{2}{\amber{t}^2+(\sqrt3)^2}\,d\amber{t}\\&=\frac{2}{\sqrt3}\tan^{-1}\frac{\amber{t}}{\sqrt3}+C\\&=\frac{2}{\sqrt3}\tan^{-1}\left(\frac{1}{\sqrt3}\tan\frac x2\right)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例</b>　$\displaystyle\int\frac{dx}{\sin x}$。$\sin x=\dfrac{2t}{1+t^2}$ なので</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{\sin x}&=\int\frac{1+\amber{t}^2}{2\amber{t}}\cdot\frac{2}{1+\amber{t}^2}\,d\amber{t}=\int\frac{d\amber{t}}{\amber{t}}\\&=\log|\amber{t}|+C=\log\left|\tan\frac x2\right|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      ワイエルシュトラス置換はいつでも使えますが、式が長くなりがちです。<b>①〜④で解けるときはそちらが楽</b>で、ワイエルシュトラス置換は「ほかの方法が見つからないときの最後の手段」と考えましょう。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜ワイエルシュトラス置換</div>
+      <p class="key-lead key-big">$\amber{t}=\tan\dfrac x2$（点 $(-1,0)$ を通る直線の傾き）とおくと、$\sin,\ \cos$ の分数の式は $\amber{t}$ の有理関数になる</p>
+      $$\cos x=\frac{1-\amber{t}^2}{1+\amber{t}^2},\qquad \sin x=\frac{2\amber{t}}{1+\amber{t}^2},\qquad dx=\frac{2}{1+\amber{t}^2}\,d\amber{t}$$
+      <ul>
+        <li>単位円上の $\mathrm{P}(\cos x,\sin x)$ と $\mathrm{A}(-1,0)$ を結ぶ直線の傾きが $\tan\frac x2$（円周角は中心角の半分）</li>
+        <li>例：$\displaystyle\int\frac{dx}{1+\cos x}=\tan\frac x2+C$、$\displaystyle\int\frac{dx}{\sin x}=\log\left|\tan\frac x2\right|+C$（$C$ は積分定数）</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(6)</span>発展：双曲線関数の積分</h2>
+
+    <p>
+      <a href="../diff/4-3.html">4.3節</a>の双曲線関数 $\cosh x=\dfrac{e^x+e^{-x}}{2}$、$\sinh x=\dfrac{e^x-e^{-x}}{2}$ にも、三角関数とよく似た公式があります。
+      定義から計算すると $\cosh2x=\cosh^2x+\sinh^2x$、$\cosh^2x-\sinh^2x=1$ なので、$\cosh2x=1+2\sinh^2x$。これは半角の公式のなかまです。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\sinh^2x&=\frac{\cosh2x-1}{2}\\[4pt]\int\sinh^2x\,dx&=\frac{\sinh2x}{4}-\frac x2+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      また、$\tanh x$ の逆関数は $\tanh^{-1}u=\dfrac12\log\dfrac{1+u}{1-u}$ なので、パターン④の結果は
+      $\displaystyle\int\frac{dx}{\cos x}=\tanh^{-1}(\sin x)+C$ とも書けます。三角関数と双曲線関数は、積分でもつながっています。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(7)</span>直感的な意味：$\sin^2x$ の平均は $\dfrac12$</h2>
+
+    <p>
+      $\displaystyle\int_0^{\pi}\sin^2x\,dx=\left[\frac x2-\frac{\sin2x}{4}\right]_0^{\pi}=\frac{\pi}{2}$ です。これは図で見るとすぐわかります。
+      $y=\sin^2x$ のグラフは、高さ $\dfrac12$ の線を中心に上下対称な波です。<b>$\dfrac12$ より上の山を切り取って、$\dfrac12$ より下の谷に入れると、ぴったり埋まって高さ $\dfrac12$ の長方形になります</b>。
+      面積は $\dfrac12\times\pi=\dfrac\pi2$。つまり $\sin^2x$ の<b>平均は $\dfrac12$</b> です。
+    </p>
+
+    <div class="widget" id="w-half">
+      <div class="widget-head">山を切って谷へ：$\blue{y=\sin^2x}$ が高さ $\dfrac12$ の長方形になる <span class="hint">関数を選ぶ／スライダーか ▶ で山を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div>
+          <button class="btn" type="button" data-r="play">▶ 山を谷へ</button></div>
+      </div>
+      <div class="stage"><canvas aria-label="y = sin²x のグラフ。1/2 より上の山を回して下の谷に入れる"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">面積</span><span class="tex" data-r="area"></span></div>
+          <div class="row"><span class="k">平均</span><span class="tex big" data-r="mean"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(8)</span>現実の応用：交流・太陽光・地図</h2>
+
+    <h3 class="h-mini">コンセントの「100 V」の本当の最大値は 141 V</h3>
+    <p>
+      家のコンセントの電圧は、$V(t)=V_m\sin\omega t$ のように $+$ と $-$ を行き来する<b>交流</b>です。電球や電気ストーブの発熱は $V^2$ に比例するので、「平均してどれくらいの力があるか」は $V^2$ の平均で測ります。
+      その平方根を<b>実効値</b>といい、コンセントの「100 V」は実効値のことです。周期を $T$ として、$\sin^2$ の平均が $\dfrac12$ であることを使うと
+    </p>
+    <div class="eq-box">$$\text{実効値}=\sqrt{\frac1T\int_0^TV_m^2\sin^2\omega t\,dt}=\sqrt{V_m^2\cdot\frac12}=\frac{V_m}{\sqrt2}$$</div>
+    <p>
+      実効値が $100$ V なら、最大値は $V_m=100\sqrt2\approx141$ V。コンセントの電圧は、1秒間に50回（東日本）や60回（西日本）、$+141$ V と $-141$ V の間をゆれているのです。
+    </p>
+
+    <h3 class="h-mini">太陽光パネルの1日の発電量</h3>
+    <p>
+      晴れた日の太陽光パネルの発電の強さ（電力）を、日の出 $t=0$ から日の入り $t=T$ までの山の形 $P(t)=P_0\sin\dfrac{\pi t}{T}$ とみなします（$P_0$ は正午の最大の電力）。1日の発電量は電力の積分です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_0^TP_0\sin\frac{\pi t}{T}\,dt&=P_0\left[-\frac{T}{\pi}\cos\frac{\pi t}{T}\right]_0^T\\&=P_0\cdot\frac{T}{\pi}\bigl(-\cos\pi+\cos0\bigr)=\frac{2P_0T}{\pi}\end{aligned}$$</div>
+    <p>
+      たとえば最大 $P_0=3$ kW、昼の長さ $T=12$ 時間なら、$\dfrac{2\times3\times12}{\pi}\approx22.9$ kWh。1日中ずっと最大の場合（$3\times12=36$ kWh）の $\dfrac2\pi\approx0.64$ 倍です。
+    </p>
+
+    <h3 class="h-mini">メルカトル図法：緯度が高いほど縦に伸びる</h3>
+    <p>
+      学校の世界地図でおなじみの<b>メルカトル図法</b>は、経線（南北の線）をすべて平行な縦線にかいた地図です。地球儀では、緯度 $\varphi$ の緯線の長さは赤道の $\cos\varphi$ 倍しかないのに、地図では赤道と同じ長さにかくので、横に $\dfrac{1}{\cos\varphi}$ 倍に引き伸ばされています。
+      形をゆがめないために、縦も同じ $\dfrac{1}{\cos\varphi}$ 倍に伸ばします。緯度を少し $d\varphi$ 進むごとに縦に $\dfrac{d\varphi}{\cos\varphi}$ ずつ進むので、赤道から緯度 $\varphi$ までの地図上の高さは（地球の半径を $1$ として）
+    </p>
+    <div class="eq-box">$$y(\varphi)=\int_0^{\varphi}\frac{d\varphi}{\cos\varphi}=\frac12\log\frac{1+\sin\varphi}{1-\sin\varphi}$$</div>
+    <p>
+      パターン④の積分そのものです。$\varphi\to90^\circ$ で $y\to\infty$ となるので、北極・南極は地図にかけません。グリーンランドがアフリカ並みに大きく見えるのはこのためです。
+    </p>
+
+    <div class="widget" id="w-merc">
+      <div class="widget-head">メルカトル図法の緯線の間隔 $y(\varphi)=\displaystyle\int_0^{\varphi}\frac{d\varphi}{\cos\varphi}$ <span class="hint">緯度 $\varphi$ を変える</span></div>
+      <div class="stage"><canvas aria-label="1/cos φ のグラフと、0 から φ までの面積"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">地図の緯線（$10^\circ$ ごと）</span><canvas aria-label="メルカトル図法の地図の枠と、10度ごとの緯線。北へ行くほど間隔が広い"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">地図の高さ</span><span class="tex big" data-r="y"></span></div>
+          <div class="row"><span class="k">伸び</span><span class="tex" data-r="k"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>①半角</th><td>$\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ で次数を下げる。$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$</td></tr>
+        <tr><th>②積を和に</th><td>$\sin\alpha\cos\beta=\frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ など。$\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0\ (m\neq n)$</td></tr>
+        <tr><th>③奇数乗</th><td>奇数乗から1つ取り出し、$t=\sin x$ か $t=\cos x$ で置換。両方偶数なら半角</td></tr>
+        <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$</td></tr>
+        <tr><th>⑤万能の置換</th><td>$t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2},\ \sin x=\dfrac{2t}{1+t^2},\ dx=\dfrac{2\,dt}{1+t^2}$（$C$ は積分定数）</td></tr>
+        <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、発電量 $\frac{2P_0T}{\pi}$、メルカトル図法</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(9)</span>チャレンジ：どのパターン？</h2>
+
+    <p>
+      積分を見て、<b>いちばん楽な方法</b>を選びましょう。正しいボタンを押すと、解き方と原始関数のグラフ（紫）が出ます。
+      ワイエルシュトラス置換はいつでも使えますが、計算が重いので「ほかの方法で解けないとき」だけが正解です。
+      1ステージは3問。まちがい $0$ で★3、$1$ 問で★2、$2$ 問以上で★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-pat">
+      <div class="widget-head">どのパターン？ <span class="game-total" data-r="total"></span><span class="hint">使う方法を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="pat-q" data-r="q"></div>
+      <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips ta-ans pat-ans" data-r="ans"></div></div>
+      <div class="pat-sol" data-r="sol"></div>
+      <div class="stage"><canvas aria-label="積分する関数（青）と、求めた原始関数（紫）のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">進み具合</span><span data-r="prog"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>(1) 不定積分 $\displaystyle\int\cos^22x\,dx$ を求めよ。　(2) 定積分 $\displaystyle\int_0^{\pi}\sin^2x\,dx$ を求めよ。</li>
+      <li>積を和に直す公式を使って、不定積分 $\displaystyle\int\sin2x\cos3x\,dx$ を求めよ。</li>
+      <li>不定積分 $\displaystyle\int\cos^5x\,dx$ を求めよ。</li>
+      <li>(1) ワイエルシュトラス置換 $t=\tan\dfrac x2$ を使って、不定積分 $\displaystyle\int\frac{dx}{1+\sin x}$ を求めよ。<br>
+        (2) 定積分 $\displaystyle\int_0^{\pi/3}\tan x\,dx$ を求めよ。</li>
+      <li>(1) エアコン用のコンセントの電圧は、実効値 $200$ V の交流である。電圧の最大値はおよそ何 V か。<br>
+        (2) 正午の最大の電力が $4$ kW、昼の長さが $12$ 時間の太陽光パネルの1日の発電量を、$P(t)=P_0\sin\dfrac{\pi t}{T}$ として求めよ（小数第1位まで）。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) 半角の公式で $\cos^22x=\dfrac{1+\cos4x}{2}$ より<br>
+          $\displaystyle\int\cos^22x\,dx=\int\frac{1+\cos4x}{2}\,dx=\frac x2+\frac{\sin4x}{8}+C$（$C$ は積分定数）<br>
+          (2) $\displaystyle\int_0^{\pi}\sin^2x\,dx=\left[\frac x2-\frac{\sin2x}{4}\right]_0^{\pi}$<br>
+          $=\left(\dfrac\pi2-\dfrac{\sin2\pi}{4}\right)-(0-0)=\dfrac\pi2$<br>
+          （高さ $\dfrac12$・横 $\pi$ の長方形の面積と同じ）
+          <div class="stage quiz-fig"><canvas data-q="1" aria-label="y = sin²x の 0 から π までの面積と、高さ 1/2 の線"></canvas></div></li>
+        <li>$\alpha=2x,\ \beta=3x$ として $\sin2x\cos3x=\dfrac12\bigl\{\sin5x+\sin(-x)\bigr\}=\dfrac12(\sin5x-\sin x)$<br>
+          $\displaystyle\int\sin2x\cos3x\,dx=\frac12\left(-\frac{\cos5x}{5}+\cos x\right)+C$<br>
+          $=-\dfrac{\cos5x}{10}+\dfrac{\cos x}{2}+C$（$C$ は積分定数）</li>
+        <li>奇数乗なので $\cos x$ を1つ取り出し、$t=\sin x$（$dt=\cos x\,dx$）とおく。<br>
+          $\cos^5x=(\cos^2x)^2\cos x=(1-\sin^2x)^2\cos x$ より<br>
+          $\displaystyle\int\cos^5x\,dx=\int(1-t^2)^2\,dt=\int(1-2t^2+t^4)\,dt$<br>
+          $=t-\dfrac{2t^3}{3}+\dfrac{t^5}{5}+C$<br>
+          $=\sin x-\dfrac{2\sin^3x}{3}+\dfrac{\sin^5x}{5}+C$（$C$ は積分定数）</li>
+        <li>(1) $1+\sin x=1+\dfrac{2t}{1+t^2}=\dfrac{1+2t+t^2}{1+t^2}=\dfrac{(1+t)^2}{1+t^2}$、$dx=\dfrac{2}{1+t^2}\,dt$ より<br>
+          $\displaystyle\int\frac{dx}{1+\sin x}=\int\frac{1+t^2}{(1+t)^2}\cdot\frac{2}{1+t^2}\,dt=\int\frac{2}{(1+t)^2}\,dt$<br>
+          $=-\dfrac{2}{1+t}+C=-\dfrac{2}{1+\tan\frac x2}+C$（$C$ は積分定数）<br>
+          （分母と分子に $1-\sin x$ をかける方法では $\tan x-\dfrac{1}{\cos x}+C$ となる。2つの答えの差は定数 $1$ で、どちらも正しい）<br>
+          (2) $\displaystyle\int_0^{\pi/3}\tan x\,dx=\Bigl[-\log|\cos x|\Bigr]_0^{\pi/3}$<br>
+          $=-\log\dfrac12+\log1=\log2$</li>
+        <li>(1) 実効値 $=\dfrac{V_m}{\sqrt2}$ より $V_m=200\sqrt2\approx283$ V<br>
+          (2) $P_0=4$ kW、$T=12$ 時間。<br>
+          $\displaystyle\int_0^{12}4\sin\frac{\pi t}{12}\,dt=4\left[-\frac{12}{\pi}\cos\frac{\pi t}{12}\right]_0^{12}$<br>
+          $=4\cdot\dfrac{12}{\pi}(1+1)=\dfrac{96}{\pi}\approx30.6$ kWh</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-6.html"><span class="dir">← 前の節</span><span class="nm">5.6 有理関数の積分</span></a>
+    <a class="next" href="5-8.html"><span class="dir">次の節 →</span><span class="nm">5.8 定積分の応用</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-7.js?v=202612020044"></script>
+</body>
+</html>

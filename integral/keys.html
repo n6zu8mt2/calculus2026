@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覚えることのまとめ | 第5章 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分の各節の「覚える」をまとめたページ（印刷用）">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-1.css?v=202612020044">
+</head>
+<body class="chapter calm keys-page">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero"><div><div class="eyebrow">第5章 積分</div><h1>覚えることのまとめ</h1></div></header>
+  <p class="keys-intro">各節の「覚える｜この節のまとめ」を集めたページです。節の名前を押すとその節に移動します。<button class="btn small" type="button" onclick="window.print()">🖨 このページを印刷</button></p>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-1.html">5.1足し合わせと面積：区分求積</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>距離と面積</th><td>進んだ距離 ＝ 速度のグラフの下の面積（細かく区切って「速さ×時間」を足す）</td></tr>
+        <tr><th>区分求積</th><td>$n$ 等分した長方形の和で $n\to\infty$。例：$\displaystyle\int_0^1x^2\,dx=\lim\frac16\left(1+\frac1n\right)\left(2+\frac1n\right)=\frac13$</td></tr>
+        <tr><th>定積分</th><td>$\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\,\Delta x$。$x$ 軸より下の部分は引かれる</td></tr>
+        <tr><th>和の公式</th><td>$1+2+\cdots+n=\dfrac{n(n+1)}2$、$1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}6$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-2.html">5.2微分積分学の基本定理：面積を微分すると高さ</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>面積関数</th><td>$S(x)=\displaystyle\int_a^xf(t)\,dt$（$a$ から $x$ までの面積）</td></tr>
+        <tr><th>基本定理</th><td>$S'(x)=f(x)$。理由：$S(x+h)-S(x)\approx f(x)h$（細い長方形1本）</td></tr>
+        <tr><th>原始関数</th><td>$F'(x)=f(x)$ となる $F(x)$。原始関数どうしの差は一定の数</td></tr>
+        <tr><th>定積分の計算</th><td>$\displaystyle\int_a^bf(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a)$</td></tr>
+        <tr><th>運動</th><td>$v(t)=v(0)+\displaystyle\int_0^ta\,du$、$x(t)=x(0)+\displaystyle\int_0^tv\,du$。落下：$a=10\to v=10t\to x=5t^2$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-3.html">5.3不定積分の公式：微分を逆に読む</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>不定積分</th><td>$F'(x)=f(x)$ のとき $\displaystyle\int f(x)\,dx=F(x)+C$（$C$ は積分定数）。$+C$ はグラフを上下にずらしたもの</td></tr>
+        <tr><th>べき</th><td>$\displaystyle\int x^a\,dx=\frac{x^{a+1}}{a+1}+C\ (a\neq-1)$、$\displaystyle\int\frac1x\,dx=\log|x|+C$</td></tr>
+        <tr><th>指数</th><td>$\displaystyle\int e^x\,dx=e^x+C$、$\displaystyle\int a^x\,dx=\frac{a^x}{\log a}+C$</td></tr>
+        <tr><th>三角</th><td>$\displaystyle\int\sin x\,dx=-\cos x+C$、$\displaystyle\int\cos x\,dx=\sin x+C$、$\displaystyle\int\frac{dx}{\cos^2x}=\tan x+C$</td></tr>
+        <tr><th>逆三角</th><td>$\displaystyle\int\frac{dx}{1+x^2}=\tan^{-1}x+C$、$\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x+C$</td></tr>
+        <tr><th>双曲線</th><td>$\displaystyle\int\sinh x\,dx=\cosh x+C$、$\displaystyle\int\cosh x\,dx=\sinh x+C$</td></tr>
+        <tr><th>計算のコツ</th><td>$x^a$ の形に書く・展開する・分数を分ける → 項ごとに積分 → 微分して確かめる</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-4.html">5.4置換積分：合成関数の微分を逆にたどる</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>置換積分</th><td>$\displaystyle\int f(g(x))\,g'(x)\,dx=F(g(x))+C$。$t=g(x)$、$dt=g'(x)\,dx$ で $t$ だけの積分にする</td></tr>
+        <tr><th>1次式</th><td>$\displaystyle\int f(ax+b)\,dx=\frac1aF(ax+b)+C$</td></tr>
+        <tr><th>$\dfrac{f'}{f}$ の形</th><td>$\displaystyle\int\frac{f'(x)}{f(x)}\,dx=\log|f(x)|+C$。例：$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$</td></tr>
+        <tr><th>$x$ を $t$ で表す置換</th><td>$\sqrt{1-x^2}$ には $x=\sin t$、$\sqrt{x^2+1}$ には $x=\sinh t$。$\displaystyle\int\frac{dx}{\sqrt{x^2+1}}=\log\left(x+\sqrt{x^2+1}\right)+C$</td></tr>
+        <tr><th>意味</th><td>横軸を $t=g(x)$ に取り替えると、帯の幅が $g'(x)$ 倍に伸び縮みする</td></tr>
+      </tbody></table></div>
+      <p class="key-note">$C$ は積分定数。</p>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-5.html">5.5部分積分：積の微分を逆にたどる</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>部分積分</th><td>$\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$（積の微分の逆）</td></tr>
+        <tr><th>選び方</th><td>$f$（微分する方）：多項式・$\log x$・$\tan^{-1}x$　$g'$（積分する方）：$e^x,\ \sin x,\ \cos x$</td></tr>
+        <tr><th>よく使う結果</th><td>$\displaystyle\int xe^x\,dx=(x-1)e^x+C$、$\displaystyle\int\log x\,dx=x\log x-x+C$</td></tr>
+        <tr><th>特別な形</th><td>多項式の次数だけくり返す（表を使うと速い）。$e^x\sin x$ は2回で同じ形に戻り、方程式を解く</td></tr>
+        <tr><th>定積分</th><td>$\displaystyle\int_a^bfg'\,dx=\Bigl[fg\Bigr]_a^b-\int_a^bf'g\,dx$。図では「下の面積＋左の面積＝長方形の差」</td></tr>
+      </tbody></table></div>
+      <p class="key-note">$C$ は積分定数。</p>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-6.html">5.6有理関数の積分：部分分数分解</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>ゴールの積分</th><td>$\displaystyle\int\frac{dx}{x-a}=\log|x-a|$、$\displaystyle\int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}$、$\displaystyle\int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa$（$+C$、$C$ は積分定数）</td></tr>
+        <tr><th>手順</th><td>①割り算（分子の次数 $\geqq$ 分母の次数のとき）②分母の因数分解 ③係数を決める ④1項ずつ積分</td></tr>
+        <tr><th>係数の求め方</th><td>係数比較・数の代入・隠す方法（$(x-a)$ を隠して $x=a$ を代入）</td></tr>
+        <tr><th>用意する項</th><td>$x-a\to\dfrac{A}{x-a}$、$(x-a)^2\to\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$、$x^2+bx+c\to\dfrac{Px+Q}{x^2+bx+c}$</td></tr>
+        <tr><th>意味と応用</th><td>グラフは双曲線 $\dfrac{A}{x-p}$ の足し算。ラプラス変換で元に戻す計算、望遠鏡和 $\displaystyle\sum_{k=1}^{\infty}\frac{1}{k(k+1)}=1$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-7.html">5.7三角関数の積分：パターンと置換</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>①半角</th><td>$\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ で次数を下げる。$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$</td></tr>
+        <tr><th>②積を和に</th><td>$\sin\alpha\cos\beta=\frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ など。$\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0\ (m\neq n)$</td></tr>
+        <tr><th>③奇数乗</th><td>奇数乗から1つ取り出し、$t=\sin x$ か $t=\cos x$ で置換。両方偶数なら半角</td></tr>
+        <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$</td></tr>
+        <tr><th>⑤万能の置換</th><td>$t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2},\ \sin x=\dfrac{2t}{1+t^2},\ dx=\dfrac{2\,dt}{1+t^2}$（$C$ は積分定数）</td></tr>
+        <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、発電量 $\frac{2P_0T}{\pi}$、メルカトル図法</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-8.html">5.8定積分の計算と応用：面積・体積・平均</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>置換積分</th><td>範囲も取り替える：$\displaystyle\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(t)\,dt$</td></tr>
+        <tr><th>部分積分</th><td>$\displaystyle\int_a^bfg'\,dx=\Bigl[fg\Bigr]_a^b-\int_a^bf'g\,dx$</td></tr>
+        <tr><th>偶関数・奇関数</th><td>$\displaystyle\int_{-a}^a(\text{奇})\,dx=0$、$\displaystyle\int_{-a}^a(\text{偶})\,dx=2\int_0^a(\text{偶})\,dx$</td></tr>
+        <tr><th>面積</th><td>$\displaystyle S=\int_a^b(\text{上}-\text{下})\,dx$、$\displaystyle\int_\alpha^\beta(x-\alpha)(x-\beta)\,dx=-\frac16(\beta-\alpha)^3$</td></tr>
+        <tr><th>体積</th><td>$\displaystyle V=\int_a^bA(x)\,dx$、回転体 $\displaystyle V=\pi\int_a^bf(x)^2\,dx$（円錐 $\frac13\pi r^2h$、球 $\frac43\pi r^3$）</td></tr>
+        <tr><th>平均値</th><td>$\displaystyle\overline f=\frac1{b-a}\int_a^bf(x)\,dx$（面積をならした高さ）</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="5-9.html">5.9広義積分：無限の先まで足す</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>端が無限大</th><td>$\displaystyle\int_a^\infty f\,dx=\lim_{b\to\infty}\int_a^bf\,dx$。例：$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$、$\displaystyle\int_0^\infty e^{-x}dx=1$、$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$</td></tr>
+        <tr><th>関数が無限大</th><td>$\displaystyle\int_0^1f\,dx=\lim_{\varepsilon\to+0}\int_\varepsilon^1f\,dx$。例：$\displaystyle\int_0^1\frac{dx}{\sqrt x}=2$、$\displaystyle\int_1^2\frac{dx}{\sqrt{x-1}}=2$</td></tr>
+        <tr><th>$\frac1{x^a}$ の判定</th><td>$\displaystyle\int_1^\infty$ は $a\gt1$ で $\frac1{a-1}$、$\displaystyle\int_0^1$ は $a\lt1$ で $\frac1{1-a}$。$a=1$（$\frac1x$）はどちらも発散</td></tr>
+        <tr><th>応用</th><td>ガブリエルのラッパ（体積 $\pi$・表面積 $\infty$）、崩壊の総数 $N_0$、ガウス積分 $\sqrt\pi$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 覚えることのまとめ（tools/build.py で自動生成）</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+</body>
+</html>

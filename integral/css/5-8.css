@@ -1,0 +1,8 @@
+/* 5.8節だけのスタイル */
+table.m58-range { width: auto; }
+table.m58-range th, table.m58-range td { text-align: center; min-width: 3em; }
+#w-evenodd .panel.two, #w-between .panel.two, #w-mean .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-evenodd .readout .row, #w-between .readout .row, #w-mean .readout .row, #w-solid .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-evenodd .readout .row > .tex, #w-between .readout .row > .tex, #w-mean .readout .row > .tex, #w-solid .readout .row > .tex { flex-basis: 100%; }
+}

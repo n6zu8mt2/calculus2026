@@ -1,0 +1,23 @@
+/* 5.5節だけのスタイル */
+#w-check .panel.two, #w-table .panel.two, #w-pieces .panel.two, #w-fourier .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-check .readout .row, #w-table .readout .row, #w-pieces .readout .row, #w-fourier .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-check .readout .row > .tex, #w-table .readout .row > .tex, #w-pieces .readout .row > .tex, #w-fourier .readout .row > .tex,
+  #w-table .readout .row > .note-txt { flex-basis: 100%; }
+}
+/* 表で部分積分 */
+table.pi-tab { margin: 0 auto; }
+table.pi-tab th, table.pi-tab td { text-align: center; min-width: 4.5em; height: 2.4em; }
+table.pi-tab td.pi-on { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+table.pi-tab td.pi-cur { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 700; }
+/* チャレンジ：どちらを微分する？ */
+#w-game-parts .pi-pick { padding-bottom: 4px; }
+#w-game-parts .ta-ans { display: grid; grid-template-columns: repeat(var(--nopt, 2), minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+#w-game-parts .ta-ans .ta-chip { min-width: 0; min-height: 50px; padding: 4px 6px; font-size: 15px; }
+#w-game-parts .ta-ans .ta-chip mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 600px) { #w-game-parts .ta-ans { grid-template-columns: minmax(0, 1fr); } }
+#w-game-parts .pi-work { margin: 12px 0 2px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 15px; line-height: 1.7; overflow-x: auto; }
+#w-game-parts .pi-work-ttl { font-weight: 800; font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+#w-game-parts .pi-work-ttl.pi-bad { color: var(--accent); }
+#w-game-parts .pi-work mjx-container[display="true"] { margin: .3em 0 !important; text-align: left !important; }
+#w-game-parts .pi-c { margin: 0; font-size: 13.5px; color: var(--muted); }

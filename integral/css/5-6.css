@@ -1,0 +1,18 @@
+/* 5.6節だけのスタイル */
+#w-cover .panel.two, #w-sum .panel.two, #w-tele .panel.two, #w-game-pf .panel.two { grid-template-columns: minmax(0, 1fr); }
+#w-cover .readout .k, #w-sum .readout .k, #w-tele .readout .k { min-width: 5.2em; }
+#w-cover .readout .tex, #w-sum .readout .tex, #w-tele .readout .tex { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+#w-cover .chip, #w-sum .chip { min-height: 44px; }
+/* チャレンジ：問題の式と係数の入力欄 */
+.pf-q { padding: 12px 14px 4px; text-align: center; font-size: 18px; overflow-x: auto; overflow-y: hidden; }
+.pf-q mjx-container { font-size: 118% !important; }
+.pf-inputs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 6px 14px 12px; }
+.pf-in { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; }
+.pf-in input { width: 6.5em; min-height: 40px; padding: 4px 10px; font: inherit; font-size: 17px; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; }
+.pf-in input:focus { outline: none; border-color: var(--accent); }
+.pf-in input:disabled { opacity: .7; }
+@media (max-width: 560px) {
+  #w-cover .readout .row, #w-sum .readout .row, #w-tele .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-cover .readout .row > .tex, #w-sum .readout .row > .tex, #w-tele .readout .row > .tex { flex-basis: 100%; }
+  .pf-q { font-size: 15px; }
+}

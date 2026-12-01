@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.8 定積分の応用 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.8節：範囲の変換・偶関数と奇関数・2曲線の面積・回転体・平均値">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-8.css?v=202612020044">
+</head>
+<body class="chapter ch8 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html" class="active" aria-current="page"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.8節</div>
+      <h1><span class="chap-no">5.8</span>定積分の計算と応用：面積・体積・平均</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>置換積分・部分積分を使った定積分を、積分範囲の変わり方に気をつけて計算できる（偶関数・奇関数、絶対値も）。</li>
+      <li>2つの曲線の間の面積と、回転体の体積を定積分で求められる。</li>
+      <li>関数の平均値 $\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$ を「面積をならした長方形の高さ」として説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-2.html">5.2節</a>の 基本定理 $\displaystyle\int_a^bf(x)\,dx=\bigl[F(x)\bigr]_a^b$、<a href="5-4.html">5.4節</a>の 置換積分、<a href="5-5.html">5.5節</a>の 部分積分、<a href="5-7.html">5.7節</a>の 半角の公式、<a href="../diff/4-1.html">4.1節</a>の 平均の速さ</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      ここまでの節で、いろいろな関数の原始関数（不定積分）を求める方法を学びました。この節では、それを使って<b>定積分の値</b>を計算し、
+      面積・体積・平均を求めます。ワイングラスにどれだけ入るかも、定積分で計算できます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>定積分の計算</h2>
+
+    <h3 class="h-mini">基本：原始関数を求めて、上端の値から下端の値を引く</h3>
+    <p>
+      <a href="5-2.html">5.2節</a>の基本定理により、$F'(x)=f(x)$ となる原始関数 $\violet{F(x)}$ を1つ見つければ
+      $\displaystyle\int_a^b\blue{f(x)}\,dx=\bigl[\violet{F(x)}\bigr]_a^b=F(b)-F(a)$ です（積分定数 $C$ は引き算で消えるので書きません）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_1^2(3x^2-2x)\,dx&=\Bigl[x^3-x^2\Bigr]_1^2\\&=(2^3-2^2)-(1^3-1^2)\\&=4-0=4\\[8pt]\int_0^\pi\sin x\,dx&=\Bigl[-\cos x\Bigr]_0^\pi\\&=(-\cos\pi)-(-\cos0)\\&=1+1=2\end{aligned}$$</div>
+
+    <h3 class="h-mini">置換積分：$\amber{t}$ に置き換えたら、積分範囲も $\amber{t}$ の範囲に変える</h3>
+    <p>
+      <a href="5-4.html">5.4節</a>の置換積分を定積分で使うときは、$x$ を消して $\amber{t}$ の式にするのと同時に、<b>積分範囲も $\amber{t}$ の値に取り替えます</b>。
+      そうすれば、最後に $x$ に戻す必要がありません。範囲は次のような<b>対応表</b>にまとめると間違えません。
+    </p>
+    <p><b>例1</b>　$\displaystyle\int_0^1x\sqrt{1-x^2}\,dx$　（$\amber{t}=1-x^2$ とおく）</p>
+    <div class="table-wrap" style="margin:4px 0 8px"><table class="ratio-table int-tab m58-range">
+      <tbody>
+        <tr><th>$x$</th><td>$0$</td><td>$\to$</td><td>$1$</td></tr>
+        <tr><th>$\amber{t}$</th><td>$\amber{1}$</td><td>$\to$</td><td>$\amber{0}$</td></tr>
+      </tbody>
+    </table></div>
+    <p>$\amber{t}=1-x^2$ を微分すると $\dfrac{d\amber{t}}{dx}=-2x$ なので、$x\,dx=-\dfrac12\,d\amber{t}$ です。</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^1x\sqrt{1-x^2}\,dx&=\int_{\amber{1}}^{\amber{0}}\sqrt{\amber{t}}\cdot\left(-\frac12\right)d\amber{t}\\&=\frac12\int_{\amber{0}}^{\amber{1}}\amber{t}^{\frac12}\,d\amber{t}\qquad(\text{上端と下端を入れかえると符号が変わる})\\&=\frac12\Bigl[\frac23\amber{t}^{\frac32}\Bigr]_0^1\\&=\frac12\cdot\frac23=\frac13\end{aligned}$$</div>
+    <p><b>例2</b>　$\displaystyle\int_0^{\frac\pi2}\sin^2x\cos x\,dx$　（$\amber{t}=\sin x$ とおくと $d\amber{t}=\cos x\,dx$）</p>
+    <div class="table-wrap" style="margin:4px 0 8px"><table class="ratio-table int-tab m58-range">
+      <tbody>
+        <tr><th>$x$</th><td>$0$</td><td>$\to$</td><td>$\dfrac\pi2$</td></tr>
+        <tr><th>$\amber{t}$</th><td>$\amber{0}$</td><td>$\to$</td><td>$\amber{1}$</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq-box">$$\begin{aligned}\int_0^{\frac\pi2}\sin^2x\cos x\,dx&=\int_{\amber{0}}^{\amber{1}}\amber{t}^2\,d\amber{t}\\&=\Bigl[\frac{\amber{t}^3}3\Bigr]_0^1\\&=\frac13\end{aligned}$$</div>
+
+    <h3 class="h-mini">部分積分の定積分</h3>
+    <p><a href="5-5.html">5.5節</a>の部分積分は、定積分では次の形になります。外に出た $fg$ にも範囲をつけて $\bigl[f(x)g(x)\bigr]_a^b$ とします。</p>
+    <div class="eq-box">$$\int_a^bf(x)g'(x)\,dx=\Bigl[f(x)g(x)\Bigr]_a^b-\int_a^bf'(x)g(x)\,dx$$</div>
+    <div class="eq-box">$$\begin{aligned}\int_0^{\frac\pi2}x\sin x\,dx&=\int_0^{\frac\pi2}x\,(-\cos x)'\,dx\\&=\Bigl[x\,(-\cos x)\Bigr]_0^{\frac\pi2}-\int_0^{\frac\pi2}1\cdot(-\cos x)\,dx\\&=\left(-\frac\pi2\cos\frac\pi2\right)-(-0\cdot\cos0)+\int_0^{\frac\pi2}\cos x\,dx\\&=0+\Bigl[\sin x\Bigr]_0^{\frac\pi2}=1\\[8pt]\int_1^e\log x\,dx&=\int_1^e(x)'\log x\,dx\\&=\Bigl[x\log x\Bigr]_1^e-\int_1^ex\cdot\frac1x\,dx\\&=(e\log e-1\cdot\log1)-\int_1^e1\,dx\\&=e-\Bigl[x\Bigr]_1^e=e-(e-1)=1\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜定積分の置換積分と部分積分</div>
+      <p class="key-lead key-big">置き換えたら、積分範囲も新しい変数の範囲に取り替える</p>
+      $$\int_a^bf(g(x))\,g'(x)\,dx=\int_{\amber{g(a)}}^{\amber{g(b)}}f(\amber{t})\,d\amber{t}\qquad(\amber{t}=g(x))$$
+      $$\int_a^bf(x)g'(x)\,dx=\Bigl[f(x)g(x)\Bigr]_a^b-\int_a^bf'(x)g(x)\,dx$$
+      <ul>
+        <li>範囲は「$x$：$a\to b$、$\amber{t}$：$g(a)\to g(b)$」の対応表で書く。$x$ に戻す必要はない</li>
+        <li>例：$\displaystyle\int_0^1x\sqrt{1-x^2}\,dx=\frac13$、$\displaystyle\int_0^{\frac\pi2}x\sin x\,dx=1$、$\displaystyle\int_1^e\log x\,dx=1$</li>
+      </ul>
+    </div>
+
+    <h3 class="h-mini">偶関数・奇関数：左右対称な範囲 $-a\leqq x\leqq a$ で使う</h3>
+    <p>
+      $f(-x)=f(x)$ となる関数を<b>偶関数</b>（グラフが $y$ 軸について対称：$x^2,\ \cos x$ など）、
+      $f(-x)=-f(x)$ となる関数を<b>奇関数</b>（グラフが原点について対称：$x^3,\ \sin x$ など）といいます。
+      $-a$ から $a$ までの定積分では、奇関数は左右の面積が<b>打ち消し合って $0$</b>、偶関数は<b>右半分の $2$ 倍</b>になります。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_{-\frac\pi3}^{\frac\pi3}(\sin x+\cos x)\,dx&=\underbrace{\int_{-\frac\pi3}^{\frac\pi3}\sin x\,dx}_{\text{奇関数}\to0}+\underbrace{\int_{-\frac\pi3}^{\frac\pi3}\cos x\,dx}_{\text{偶関数}}\\&=0+2\int_0^{\frac\pi3}\cos x\,dx\\&=2\Bigl[\sin x\Bigr]_0^{\frac\pi3}=2\cdot\frac{\sqrt3}2=\sqrt3\\[8pt]\int_{-1}^1(x^3+x^2)\,dx&=0+2\int_0^1x^2\,dx\\&=2\Bigl[\frac{x^3}3\Bigr]_0^1=\frac23\end{aligned}$$</div>
+
+    <div class="widget" id="w-evenodd">
+      <div class="widget-head">偶関数と奇関数の定積分 <span class="hint">関数を選ぶ／$a$ を変える</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="fns"></div></div>
+      <div class="stage"><canvas aria-label="-a から a までの面積。奇関数は打ち消し合い、偶関数は右半分の2倍"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">種類</span><span class="note-txt" data-r="kind"></span></div>
+          <div class="row"><span class="k">左半分</span><span class="tex" data-r="left"></span></div>
+          <div class="row"><span class="k">右半分</span><span class="tex" data-r="right"></span></div>
+          <div class="row"><span class="k">定積分</span><span class="tex big" data-r="sum"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">絶対値を含む定積分：符号が変わるところで分ける</h3>
+    <p>
+      $|x-1|$ は、$x\geqq1$ では $x-1$、$x\leqq1$ では $-(x-1)=1-x$ です。符号が変わる $x=1$ で積分範囲を分けて、絶対値をはずします。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_0^3|x-1|\,dx&=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx\\&=\Bigl[x-\frac{x^2}2\Bigr]_0^1+\Bigl[\frac{x^2}2-x\Bigr]_1^3\\&=\left(1-\frac12\right)+\left\{\left(\frac92-3\right)-\left(\frac12-1\right)\right\}\\&=\frac12+2=\frac52\end{aligned}$$</div>
+    <p>グラフでは、底辺 $1$・高さ $1$ の三角形と、底辺 $2$・高さ $2$ の三角形の面積の和 $\dfrac12+2=\dfrac52$ です。</p>
+
+    <div class="key"><div class="key-ttl">覚える｜偶関数・奇関数と絶対値</div>
+      <p class="key-lead key-big">左右対称な範囲では、奇関数は $0$、偶関数は右半分の $2$ 倍</p>
+      $$\int_{-a}^af(x)\,dx=\begin{cases}0&(f\text{ が奇関数：}f(-x)=-f(x))\\[4pt]2\displaystyle\int_0^af(x)\,dx&(f\text{ が偶関数：}f(-x)=f(x))\end{cases}$$
+      <ul>
+        <li>奇関数：$x,\ x^3,\ \sin x,\ \tan x$　偶関数：$1,\ x^2,\ x^4,\ \cos x$</li>
+        <li>絶対値は、中身の符号が変わる点で範囲を分けてはずす。例：$\displaystyle\int_0^3|x-1|\,dx=\frac52$</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>面積</h2>
+
+    <h3 class="h-mini">2つの曲線の間の面積</h3>
+    <p>
+      $a\leqq x\leqq b$ で $\blue{f(x)}\geqq\teal{g(x)}$ のとき、2つの曲線 $y=\blue{f(x)}$（上）と $y=\teal{g(x)}$（下）にはさまれた部分の面積は、
+      縦の長さ $\blue{f(x)}-\teal{g(x)}$、幅 $\red{dx}$ の細い帯を足したものです。
+    </p>
+    <div class="eq-box eq-hero">$$S=\int_a^b\bigl\{\blue{f(x)}-\teal{g(x)}\bigr\}\,dx\qquad(\text{上の式}-\text{下の式})$$</div>
+    <p>
+      <b>例</b>　曲線 $y=\dfrac3x$ と直線 $y=-x+4$ で囲まれた部分の面積。まず交点を求めます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac3x&=-x+4\\3&=-x^2+4x\\x^2-4x+3&=0\\(x-1)(x-3)&=0\qquad\text{よって }x=1,\ 3\end{aligned}$$</div>
+    <p>$1\leqq x\leqq3$ では直線が上にあります（たとえば $x=2$ で $-2+4=2$、$\dfrac32=1.5$）。</p>
+    <div class="eq-box">$$\begin{aligned}S&=\int_1^3\left\{(-x+4)-\frac3x\right\}dx\\&=\Bigl[-\frac{x^2}2+4x-3\log x\Bigr]_1^3\\&=\left(-\frac92+12-3\log3\right)-\left(-\frac12+4-3\log1\right)\\&=\frac{15}2-3\log3-\frac72\\&=4-3\log3\ \ (\approx0.704)\end{aligned}$$</div>
+
+    <div class="widget" id="w-between">
+      <div class="widget-head">2つの曲線の間の面積 <span class="hint">例を選ぶ／赤い帯の位置をドラッグ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="exs"></div></div>
+      <div class="stage"><canvas aria-label="2つの曲線の間の面積と、縦の帯"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">帯の高さ</span><span class="tex" data-r="strip"></span></div>
+          <div class="row"><span class="k">面積</span><span class="tex big" data-r="area"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">放物線と直線：$\dfrac16$ 公式</h3>
+    <p>
+      放物線と直線で囲まれた部分の面積は、交点の $x$ 座標 $\alpha,\ \beta$（$\alpha\lt\beta$）だけで決まります。
+      $x-\beta=(x-\alpha)-(\beta-\alpha)$ を使って、次のように $(x-\alpha)$ のかたまりで表してから積分します。
+    </p>
+    <div class="eq-box">$$\begin{aligned}(x-\alpha)(x-\beta)&=(x-\alpha)\bigl\{(x-\alpha)-(\beta-\alpha)\bigr\}\\&=(x-\alpha)^2-(\beta-\alpha)(x-\alpha)\end{aligned}$$</div>
+    <div class="eq-box">$$\begin{aligned}\int_\alpha^\beta(x-\alpha)(x-\beta)\,dx&=\int_\alpha^\beta\bigl\{(x-\alpha)^2-(\beta-\alpha)(x-\alpha)\bigr\}\,dx\\&=\Bigl[\frac{(x-\alpha)^3}3-(\beta-\alpha)\frac{(x-\alpha)^2}2\Bigr]_\alpha^\beta\\&=\frac{(\beta-\alpha)^3}3-\frac{(\beta-\alpha)^3}2\\&=-\frac16(\beta-\alpha)^3\end{aligned}$$</div>
+    <p>
+      <b>例</b>　放物線 $y=x^2$ と直線 $y=x+2$。交点は $x^2=x+2$、$x^2-x-2=(x+1)(x-2)=0$ より $x=-1,\ 2$。間では直線が上なので
+    </p>
+    <div class="eq-box">$$\begin{aligned}S&=\int_{-1}^2\bigl\{(x+2)-x^2\bigr\}\,dx\\&=-\int_{-1}^2(x+1)(x-2)\,dx\\&=\frac16\bigl(2-(-1)\bigr)^3=\frac{27}6=\frac92\end{aligned}$$</div>
+    <p>そのまま計算しても、次のように一致します。</p>
+    <div class="eq-box">$$\begin{aligned}\int_{-1}^2(x+2-x^2)\,dx&=\Bigl[\frac{x^2}2+2x-\frac{x^3}3\Bigr]_{-1}^2\\&=\frac{10}3-\left(-\frac76\right)=\frac92\end{aligned}$$</div>
+
+    <h3 class="h-mini">円の面積：$x=r\sin\theta$ と置き換える</h3>
+    <p>
+      半径 $r$ の円 $x^2+y^2=r^2$ の上半分は $y=\sqrt{r^2-x^2}$ です。$x=r\sin\theta$ とおくと $dx=r\cos\theta\,d\theta$、
+      $-\dfrac\pi2\leqq\theta\leqq\dfrac\pi2$ では $\cos\theta\geqq0$ なので $\sqrt{r^2-r^2\sin^2\theta}=r\cos\theta$ です。
+    </p>
+    <div class="table-wrap" style="margin:4px 0 8px"><table class="ratio-table int-tab m58-range">
+      <tbody>
+        <tr><th>$x$</th><td>$-r$</td><td>$\to$</td><td>$r$</td></tr>
+        <tr><th>$\theta$</th><td>$-\dfrac\pi2$</td><td>$\to$</td><td>$\dfrac\pi2$</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq-box">$$\begin{aligned}\int_{-r}^r\sqrt{r^2-x^2}\,dx&=\int_{-\frac\pi2}^{\frac\pi2}r\cos\theta\cdot r\cos\theta\,d\theta\\&=r^2\int_{-\frac\pi2}^{\frac\pi2}\frac{1+\cos2\theta}2\,d\theta\qquad(\text{半角の公式})\\&=r^2\Bigl[\frac\theta2+\frac{\sin2\theta}4\Bigr]_{-\frac\pi2}^{\frac\pi2}\\&=r^2\left\{\frac\pi4-\left(-\frac\pi4\right)\right\}=\frac{\pi r^2}2\end{aligned}$$</div>
+    <p>
+      これは半円の面積なので、円の面積は $2\times\dfrac{\pi r^2}2=\pi r^2$。小学校で習った公式が、積分で確かめられました（半角の公式は <a href="5-7.html">5.7節</a>）。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜2つの曲線の間の面積</div>
+      <p class="key-lead key-big">面積は「上の式 − 下の式」を、交点から交点まで積分する</p>
+      $$S=\int_a^b\bigl\{\blue{f(x)}-\teal{g(x)}\bigr\}\,dx$$
+      $$\int_\alpha^\beta(x-\alpha)(x-\beta)\,dx=-\frac16(\beta-\alpha)^3$$
+      <ul>
+        <li>手順：①交点の $x$ 座標を求める ②どちらが上か調べる ③積分する</li>
+        <li>例：$y=\dfrac3x$ と $y=-x+4$ の間は $4-3\log3$。$y=x^2$ と $y=x+2$ の間は $\dfrac16\cdot3^3=\dfrac92$。円は $\displaystyle2\int_{-r}^r\sqrt{r^2-x^2}\,dx=\pi r^2$</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>体積</h2>
+
+    <h3 class="h-mini">断面積を足す：$V=\displaystyle\int_a^bA(x)\,dx$</h3>
+    <p>
+      立体を $x$ 軸に垂直な平面で切ったときの断面積を $A(x)$ とします。厚さ $\red{dx}$ の薄い板の体積は $A(x)\,\red{dx}$ なので、それを全部足すと体積です。
+    </p>
+    <div class="eq-box eq-hero">$$V=\int_a^bA(x)\,\red{dx}\qquad(\text{断面積}\times\text{厚さ を足す})$$</div>
+    <p>
+      これは<b>3Dプリンタ</b>と同じ考え方です。3Dプリンタは、立体を厚さ $0.1$ mm ほどの薄い層（スライス）に切って、下から1層ずつ積み上げて作ります。
+      使う材料の量は「各層の面積×厚さ」の合計で、層を薄くするほど定積分 $\displaystyle\int A(x)\,dx$ に近づきます。
+    </p>
+    <p>
+      <b>例</b>　底面が1辺 $a$ の正方形、高さ $h$ の四角錐。頂点から $x$ の深さで切った断面は、1辺 $\dfrac{a}{h}x$ の正方形なので $A(x)=\dfrac{a^2}{h^2}x^2$。
+    </p>
+    <div class="eq-box">$$\begin{aligned}V&=\int_0^h\frac{a^2}{h^2}x^2\,dx\\&=\frac{a^2}{h^2}\Bigl[\frac{x^3}3\Bigr]_0^h\\&=\frac{a^2}{h^2}\cdot\frac{h^3}3=\frac13a^2h\end{aligned}$$</div>
+    <p>「錐の体積は柱の $\dfrac13$」の $\dfrac13$ は、$\displaystyle\int x^2\,dx=\frac{x^3}{3}$ の $\dfrac13$ だったのです。</p>
+
+    <h3 class="h-mini">回転体：断面は円</h3>
+    <p>
+      曲線 $y=\blue{f(x)}$（$a\leqq x\leqq b$）を $x$ 軸のまわりに1回転してできる立体（<b>回転体</b>）では、断面は半径 $|\blue{f(x)}|$ の円なので $A(x)=\pi\blue{f(x)}^2$ です。
+    </p>
+    <div class="eq-box eq-hero">$$V=\pi\int_a^b\blue{f(x)}^2\,dx$$</div>
+    <p><b>例1：円錐</b>　直線 $y=\dfrac rhx$（$0\leqq x\leqq h$）を回転すると、底面の半径 $r$・高さ $h$ の円錐になります。</p>
+    <div class="eq-box">$$\begin{aligned}V&=\pi\int_0^h\left(\frac rhx\right)^2dx\\&=\frac{\pi r^2}{h^2}\Bigl[\frac{x^3}3\Bigr]_0^h\\&=\frac{\pi r^2}{h^2}\cdot\frac{h^3}3=\frac13\pi r^2h\end{aligned}$$</div>
+    <p><b>例2：球</b>　半円 $y=\sqrt{r^2-x^2}$（$-r\leqq x\leqq r$）を回転すると、半径 $r$ の球になります。$f(x)^2=r^2-x^2$ は偶関数なので</p>
+    <div class="eq-box">$$\begin{aligned}V&=\pi\int_{-r}^r(r^2-x^2)\,dx\\&=2\pi\int_0^r(r^2-x^2)\,dx\\&=2\pi\Bigl[r^2x-\frac{x^3}3\Bigr]_0^r\\&=2\pi\left(r^3-\frac{r^3}3\right)=\frac43\pi r^3\end{aligned}$$</div>
+
+    <div class="widget" id="w-solid">
+      <div class="widget-head">曲線を回転させて立体を作る <span class="hint">青い点をドラッグして曲線の形を変える／赤い点で断面を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">形</span><div class="chips" data-r="presets"></div></div>
+        <div class="btn-row"><span class="lbl-sm">向き</span><div class="chips" data-r="views"></div></div>
+      </div>
+      <div class="stage"><span class="cap">曲線 $y=f(x)$（$0\leqq x\leqq10$, 単位 cm）</span><canvas aria-label="回転させる曲線と制御点"></canvas></div>
+      <div class="stage int-sub"><span class="cap l" data-r="cap3d">回転してできる立体</span><canvas aria-label="曲線を x 軸のまわりに回転してできる立体を斜めから見た図"></canvas></div>
+      <div class="panel two">
+        <div class="readout">
+          <div class="row"><span class="k">断面積</span><span class="tex" data-r="area"></span></div>
+          <div class="row"><span class="k">体積</span><span class="tex big" data-r="vol"></span></div>
+          <div class="row"><span class="k">公式</span><span class="note-txt" data-r="check"></span></div>
+        </div>
+        <div class="readout">
+          <div class="row"><span class="k">見方</span><span class="note-txt">上の図の青い点を上下に動かすと、曲線 $y=f(x)$ が変わり、下の立体も変わります。赤い点の位置の断面（半径 $f(x)$ の円）の面積 $\pi f(x)^2$ を $0$ から $10$ まで足したものが体積です。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜体積</div>
+      <p class="key-lead key-big">体積は「断面積 × 薄い厚さ」を足したもの。回転体の断面は円</p>
+      $$V=\int_a^bA(x)\,dx$$
+      $$V_{\text{回転体}}=\pi\int_a^b\blue{f(x)}^2\,dx$$
+      <ul>
+        <li>錐の体積：$\displaystyle\int_0^h\frac{a^2}{h^2}x^2\,dx=\frac13a^2h$（柱の $\frac13$）。円錐 $\dfrac13\pi r^2h$</li>
+        <li>球：$\displaystyle\pi\int_{-r}^r(r^2-x^2)\,dx=\frac43\pi r^3$</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>平均値</h2>
+
+    <p>
+      $a\leqq x\leqq b$ での関数 $f(x)$ の<b>平均値</b>を、次の式で決めます。
+    </p>
+    <div class="eq-box eq-hero">$$\overline{f}=\frac1{b-a}\int_a^b\blue{f(x)}\,dx\qquad\left(\text{面積}\div\text{幅}\right)$$</div>
+    <p>
+      数の平均は「合計 ÷ 個数」でした。$n$ 等分した点での値の平均 $\dfrac{f(x_1)+\cdots+f(x_n)}{n}$ は、$\Delta x=\dfrac{b-a}n$ を使うと
+      $\dfrac1{b-a}\bigl\{f(x_1)\Delta x+\cdots+f(x_n)\Delta x\bigr\}$ と書け、$n\to\infty$ で上の式になります。
+    </p>
+    <div class="eq-box">$$\begin{aligned}x^2\ (0\leqq x\leqq3)\text{ の平均}&=\frac13\int_0^3x^2\,dx=\frac13\Bigl[\frac{x^3}3\Bigr]_0^3=\frac13\cdot9=3\\[6pt]\sin x\ (0\leqq x\leqq\pi)\text{ の平均}&=\frac1\pi\int_0^\pi\sin x\,dx=\frac1\pi\cdot2=\frac2\pi\ \ (\approx0.637)\end{aligned}$$</div>
+    <p>
+      式を $\overline{f}\times(b-a)=\displaystyle\int_a^bf(x)\,dx$ と書きかえると、意味がわかります。<b>横 $b-a$、高さ $\overline{f}$ の長方形の面積が、グラフの下の面積と等しい</b>。
+      つまり平均値は、でこぼこのグラフの面積を「ならして」長方形にしたときの高さです。
+    </p>
+
+    <div class="widget" id="w-mean">
+      <div class="widget-head">面積をならすと平均値 <span class="hint">関数を選ぶ／「ならす」を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><div class="chips" data-r="fns"></div>
+          <button class="btn" type="button" data-r="play">▶ ならす</button></div>
+      </div>
+      <div class="stage"><canvas aria-label="グラフの面積と、同じ面積の長方形"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">面積</span><span class="tex" data-r="area"></span></div>
+          <div class="row"><span class="k">平均値</span><span class="tex big" data-r="mean"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">平均の速さ（4.1節の回収）</h3>
+    <p>
+      <a href="../diff/4-1.html">4.1節</a>では、$t=a$ から $t=b$ までの平均の速さを $\dfrac{x(b)-x(a)}{b-a}$（位置の変化 ÷ 時間）と決めました。
+      一方、速度 $v(t)=x'(t)$ の平均値を積分で計算すると、基本定理から
+    </p>
+    <div class="eq-box">$$\frac1{b-a}\int_a^bv(t)\,dt=\frac1{b-a}\Bigl[x(t)\Bigr]_a^b=\frac{x(b)-x(a)}{b-a}$$</div>
+    <p>
+      となり、ぴったり一致します。たとえば落下 $v=10t$ の $0\leqq t\leqq3$ では $\dfrac13\displaystyle\int_0^310t\,dt=\dfrac{45}3=15$ m/秒で、
+      $x=5t^2$ から計算した $\dfrac{45-0}{3-0}=15$ と同じです。「速度の平均値」と「平均の速さ」は同じものでした。
+    </p>
+    <p>
+      家庭のコンセントの電圧の「100 V」も平均の一種（2乗の平均の平方根＝<b>実効値</b>）です。$\sin^2$ の平均が $\dfrac12$ になることを使います（<a href="5-7.html">5.7節</a>）。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜平均値</div>
+      <p class="key-lead key-big">平均値は、グラフの面積をならして長方形にしたときの高さ</p>
+      $$\overline{f}=\frac1{b-a}\int_a^bf(x)\,dx$$
+      $$\overline{f}\times(b-a)=\int_a^bf(x)\,dx\quad(\text{長方形の面積}=\text{グラフの面積})$$
+      <ul>
+        <li>速度の平均値 $\dfrac1{b-a}\displaystyle\int_a^bv\,dt=\dfrac{x(b)-x(a)}{b-a}$ は、4.1節の平均の速さと同じ</li>
+        <li>例：$x^2$（$0\leqq x\leqq3$）の平均は $3$、$\sin x$（$0\leqq x\leqq\pi$）の平均は $\dfrac2\pi$</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>置換積分</th><td>範囲も取り替える：$\displaystyle\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(t)\,dt$</td></tr>
+        <tr><th>部分積分</th><td>$\displaystyle\int_a^bfg'\,dx=\Bigl[fg\Bigr]_a^b-\int_a^bf'g\,dx$</td></tr>
+        <tr><th>偶関数・奇関数</th><td>$\displaystyle\int_{-a}^a(\text{奇})\,dx=0$、$\displaystyle\int_{-a}^a(\text{偶})\,dx=2\int_0^a(\text{偶})\,dx$</td></tr>
+        <tr><th>面積</th><td>$\displaystyle S=\int_a^b(\text{上}-\text{下})\,dx$、$\displaystyle\int_\alpha^\beta(x-\alpha)(x-\beta)\,dx=-\frac16(\beta-\alpha)^3$</td></tr>
+        <tr><th>体積</th><td>$\displaystyle V=\int_a^bA(x)\,dx$、回転体 $\displaystyle V=\pi\int_a^bf(x)^2\,dx$（円錐 $\frac13\pi r^2h$、球 $\frac43\pi r^3$）</td></tr>
+        <tr><th>平均値</th><td>$\displaystyle\overline f=\frac1{b-a}\int_a^bf(x)\,dx$（面積をならした高さ）</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：ワイングラスを作れ</h2>
+
+    <p>
+      グラスのデザイナーになって、<b>ちょうど $200\ \text{cm}^3$（200 mL）</b>入るグラスを作りましょう。グラスの内側は、曲線を回転させた回転体です。
+      グラスを横に倒して、底を $x=0$、高さの方向を $x$ 軸にとると、高さ $x$ のところの内側の半径が $f(x)$、容量は $V=\pi\displaystyle\int_0^hf(x)^2\,dx$ です。
+      容量を計算してスライダーで決め、「▶ 注ぐ」を押すと $200\ \text{cm}^3$ のジュースが注がれます。$197\sim203\ \text{cm}^3$ なら成功。
+      1回目で成功すれば★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-glass">
+      <div class="widget-head">ワイングラスを作れ <span class="game-total" data-r="total"></span><span class="hint">スライダーで決めて「▶ 注ぐ」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><span class="cap l">グラスと $200\ \text{cm}^3$ のジュース</span><canvas aria-label="グラスにジュースを注ぐ図"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>次の定積分を求めよ。<br>
+        (1) $\displaystyle\int_0^12x(x^2+1)^2\,dx$　(2) $\displaystyle\int_0^\pi x\cos x\,dx$　(3) $\displaystyle\int_{-2}^2(x^5-3x^3+x^2+1)\,dx$</li>
+      <li>$\displaystyle\int_0^2|x^2-1|\,dx$ を求めよ。</li>
+      <li>放物線 $y=x^2$ と直線 $y=2x$ で囲まれた部分の面積を求めよ。$\dfrac16$ 公式でも確かめよ。</li>
+      <li>次の曲線を $x$ 軸のまわりに1回転してできる立体の体積を求めよ。<br>
+        (1) $y=\sqrt x$（$0\leqq x\leqq4$）　(2) $y=\sin x$（$0\leqq x\leqq\pi$）</li>
+      <li>(1) $f(x)=\sqrt x$ の $0\leqq x\leqq4$ での平均値を求めよ。<br>
+        (2) 直線上を動く点の位置が $x=t^3$、速度が $v=3t^2$ である。$0\leqq t\leqq2$ での速度の平均値を積分で求め、平均の速さ $\dfrac{x(2)-x(0)}{2-0}$ と一致することを確かめよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $t=x^2+1$ とおくと $dt=2x\,dx$。$x:0\to1$ のとき $t:1\to2$。<br>
+          $\displaystyle\int_0^12x(x^2+1)^2\,dx=\int_1^2t^2\,dt$<br>
+          $=\Bigl[\dfrac{t^3}3\Bigr]_1^2=\dfrac83-\dfrac13=\dfrac73$<br>
+          (2) $\displaystyle\int_0^\pi x\cos x\,dx=\int_0^\pi x(\sin x)'\,dx$<br>
+          $=\Bigl[x\sin x\Bigr]_0^\pi-\displaystyle\int_0^\pi\sin x\,dx$<br>
+          $=(\pi\sin\pi-0)-\Bigl[-\cos x\Bigr]_0^\pi$<br>
+          $=0-(1+1)=-2$<br>
+          (3) $x^5,\ -3x^3$ は奇関数、$x^2,\ 1$ は偶関数なので<br>
+          $\displaystyle\int_{-2}^2(x^5-3x^3+x^2+1)\,dx=0+2\int_0^2(x^2+1)\,dx$<br>
+          $=2\Bigl[\dfrac{x^3}3+x\Bigr]_0^2=2\left(\dfrac83+2\right)=\dfrac{28}3$</li>
+        <li>$0\leqq x\leqq1$ では $x^2-1\leqq0$、$1\leqq x\leqq2$ では $x^2-1\geqq0$ なので、$x=1$ で分ける。<br>
+          $\displaystyle\int_0^2|x^2-1|\,dx=\int_0^1(1-x^2)\,dx+\int_1^2(x^2-1)\,dx$<br>
+          $=\Bigl[x-\dfrac{x^3}3\Bigr]_0^1+\Bigl[\dfrac{x^3}3-x\Bigr]_1^2$<br>
+          $=\dfrac23+\left\{\left(\dfrac83-2\right)-\left(\dfrac13-1\right)\right\}$<br>
+          $=\dfrac23+\dfrac43=2$
+          <div class="stage quiz-fig"><canvas data-q="2" aria-label="y = |x² − 1| のグラフと面積"></canvas></div></li>
+        <li>交点：$x^2=2x$ より $x(x-2)=0$、$x=0,\ 2$。$0\leqq x\leqq2$ では直線 $y=2x$ が上。<br>
+          $S=\displaystyle\int_0^2(2x-x^2)\,dx=\Bigl[x^2-\dfrac{x^3}3\Bigr]_0^2$<br>
+          $=4-\dfrac83=\dfrac43$<br>
+          $\dfrac16$ 公式：$\displaystyle\int_0^2(2x-x^2)\,dx=-\int_0^2x(x-2)\,dx=\dfrac16(2-0)^3=\dfrac86=\dfrac43$
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="y = x² と y = 2x で囲まれた部分"></canvas></div></li>
+        <li>(1) $V=\pi\displaystyle\int_0^4(\sqrt x)^2\,dx=\pi\int_0^4x\,dx$<br>
+          $=\pi\Bigl[\dfrac{x^2}2\Bigr]_0^4=8\pi$<br>
+          (2) $V=\pi\displaystyle\int_0^\pi\sin^2x\,dx=\pi\int_0^\pi\frac{1-\cos2x}2\,dx$（半角の公式）<br>
+          $=\pi\Bigl[\dfrac x2-\dfrac{\sin2x}4\Bigr]_0^\pi=\pi\cdot\dfrac\pi2=\dfrac{\pi^2}2$</li>
+        <li>(1) $\overline f=\dfrac14\displaystyle\int_0^4x^{\frac12}\,dx=\dfrac14\Bigl[\dfrac23x^{\frac32}\Bigr]_0^4$<br>
+          $=\dfrac14\cdot\dfrac23\cdot8=\dfrac43$<br>
+          (2) 速度の平均値：$\dfrac12\displaystyle\int_0^23t^2\,dt=\dfrac12\Bigl[t^3\Bigr]_0^2=\dfrac12\cdot8=4$<br>
+          平均の速さ：$\dfrac{x(2)-x(0)}{2-0}=\dfrac{8-0}2=4$。一致する（$v=x'$ なので $\displaystyle\int_0^2v\,dt=x(2)-x(0)$）。</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-7.html"><span class="dir">← 前の節</span><span class="nm">5.7 三角関数の積分</span></a>
+    <a class="next" href="5-9.html"><span class="dir">次の節 →</span><span class="nm">5.9 広義積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-8.js?v=202612020044"></script>
+</body>
+</html>

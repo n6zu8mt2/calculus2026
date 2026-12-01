@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 微分積分学の基本定理 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.2節：面積関数・原始関数・F(b)-F(a)・加速度→速度→位置">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-2.css?v=202612020044">
+</head>
+<body class="chapter ch2 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html" class="active" aria-current="page"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.2節</div>
+      <h1><span class="chap-no">5.2</span>微分積分学の基本定理：面積を微分すると高さ</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>面積関数 $S(x)=\displaystyle\int_a^xf(t)\,dt$ を微分すると $f(x)$ に戻ること（微分積分学の基本定理）を、細い長方形1本で説明できる。</li>
+      <li>原始関数 $F(x)$ を見つけて、定積分を $\bigl[F(x)\bigr]_a^b=F(b)-F(a)$ で計算できる。</li>
+      <li>加速度 → 速度 → 位置 を、積分でたどることができる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-1.html">5.1節</a>の 定積分の記号、<a href="../diff/4-2.html">4.2節</a>の 微分の公式 $(x^n)'=nx^{n-1}$、<a href="../diff/4-3.html">4.3節</a>の $(\sin x)'=\cos x,\ (\cos x)'=-\sin x$、<a href="../diff/4-1.html">4.1節</a>の 自由落下</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      <a href="5-1.html">5.1節</a>では、細い長方形をたくさん足して面積 $\displaystyle\int_0^1x^2\,dx=\frac13$ を求めました。和の公式を使う、長い計算でした。
+      この節では、<b>面積を微分すると高さに戻る</b>という発見（微分積分学の基本定理）を使って、この計算を一瞬で終わらせます。
+      積分と微分は、ちょうど<b>逆の計算</b>になっているのです。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>面積関数：右端を動かすと面積が変わる</h2>
+
+    <p>
+      左端 $a$ を決めておき、右端 $x$ を動かします。$a$ から $x$ までのグラフの下の面積は、$x$ によって決まる量なので、$x$ の関数です。これを<b>面積関数</b>といい、$\violet{S(x)}$ と書きます。
+    </p>
+    <div class="eq-box">$$\violet{S(x)}=\int_a^x\blue{f(t)}\,dt\qquad(a\text{ から }x\text{ までの面積})$$</div>
+    <p>
+      $x$ は右端の位置を表すので、積分の中の変数は別の文字 $t$ にしています（$t$ を $u$ にしても中身は同じです）。
+    </p>
+    <p>
+      例えば $f(t)=t$、$a=0$ なら、$0$ から $x$ までの部分は底辺 $x$、高さ $x$ の三角形なので、$\violet{S(x)}=\dfrac12\cdot x\cdot x=\dfrac{x^2}{2}$ です。
+      これを微分すると $\violet{S'(x)}=x$ となり、<b>もとの関数 $f(x)=x$ に戻りました</b>。偶然でしょうか。下の図で、ほかの関数でも確かめてみましょう。
+    </p>
+
+    <div class="widget" id="w-ftc">
+      <div class="widget-head">面積関数 $\violet{S(x)}$ と、その接線の傾き <span class="hint">関数を選ぶ／右端 $x$ をドラッグ・▶ で動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><button class="btn" type="button" data-r="play">▶ 右端を動かす</button></div>
+      </div>
+      <div class="stage"><span class="cap l">上：$\blue{f(t)}$ と、$a$ から $x$ までの面積</span><canvas aria-label="関数 f のグラフと、a から x までの面積の塗り"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">下：面積関数 $\violet{S(x)}$ と接線</span><canvas aria-label="面積関数 S(x) のグラフと、その接線"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">面積</span><span class="tex big" data-r="s"></span></div>
+          <div class="row"><span class="k">$\teal{S}$ の傾き</span><span class="tex" data-r="slope"></span></div>
+          <div class="row"><span class="k">$f$ の高さ</span><span class="tex" data-r="fx"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      どの関数でも、<b>下の紫のグラフ $\violet{S(x)}$ の接線の傾き（緑）が、上の青いグラフの高さ $\blue{f(x)}$ と同じ</b>です。
+      $f(x)\gt0$ のところでは面積が増えるので $S$ は上り坂、$f(x)\lt0$ のところでは面積が引かれるので $S$ は下り坂、$f(x)=0$ のところで $S$ は水平（山や谷）になります。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>なぜ？ 細い長方形1本で考える</h2>
+
+    <p>
+      右端を $x$ から $x+\red{h}$ まで少しだけ動かします。増えた面積 $S(x+\red h)-S(x)$ は、幅 $\red h$ の<b>細い帯</b>です。
+      $\red h$ が小さければ、この帯は高さ $f(x)$・幅 $\red h$ の<b>長方形1本</b>とほとんど同じです。
+    </p>
+    <div class="eq-box">$$\violet{S(x+\red{h})-S(x)}\approx\blue{f(x)}\times\red{h}$$</div>
+
+    <div class="widget" id="w-strip">
+      <div class="widget-head">増えた面積は細い長方形1本 <span class="hint">$x$ と幅 $\red{h}$ を動かす（下は帯の上の部分を拡大）</span></div>
+      <div class="stage"><span class="cap l">$\blue{f(t)=1+\frac{t^2}{4}}$</span><canvas aria-label="グラフの下の面積と、幅 h の細い帯"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">帯の上の部分を拡大</span><canvas aria-label="細い帯の上の部分を拡大した図。長方形との差が見える"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">増えた面積</span><span class="tex" data-r="ds"></span></div>
+          <div class="row"><span class="k">長方形1本</span><span class="tex" data-r="rect"></span></div>
+          <div class="row"><span class="k">$h$ で割る</span><span class="tex big" data-r="ratio"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      両辺を $\red h$ で割ると $\dfrac{S(x+\red h)-S(x)}{\red h}\approx f(x)$ です。左辺は <a href="../diff/4-2.html">4.2節</a>の微分の定義の式そのものです。
+      $\red h$ を $0$ に近づけると、長方形との差（拡大図の灰色の部分）は $\red h$ よりずっと速く小さくなり、$\approx$ が $=$ になります。
+    </p>
+    <div class="eq-box eq-hero">$$\violet{S'(x)}=\lim_{h\to0}\frac{S(x+h)-S(x)}{h}=\blue{f(x)}\qquad\text{つまり}\qquad\frac{d}{dx}\int_a^x\blue{f(t)}\,dt=\blue{f(x)}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜微分積分学の基本定理</div>
+      <p class="key-lead key-big">面積関数を微分すると、もとの関数（高さ）に戻る</p>
+      $$\frac{d}{dx}\int_a^xf(t)\,dt=f(x)$$
+      <ul>
+        <li>理由：増えた面積 $S(x+h)-S(x)$ は、高さ $f(x)$・幅 $h$ の細い長方形1本とほぼ同じ</li>
+        <li>$f(x)\gt0$ なら $S$ は増え、$f(x)\lt0$ なら $S$ は減る</li>
+      </ul>
+      <p class="key-note">「足し合わせる（積分）」と「変化の割合を調べる（微分）」は逆の計算。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>原始関数で定積分を計算する</h2>
+
+    <p>
+      微分すると $f(x)$ になる関数を、$f(x)$ の<b>原始関数</b>といい、$\violet{F(x)}$ で表します。
+    </p>
+    <div class="eq-box">$$\violet{F'(x)}=\blue{f(x)}\qquad\text{例：}(x^2)'=2x\ \text{なので、}x^2\ \text{は}\ 2x\ \text{の原始関数}$$</div>
+    <p>
+      (2) で見たように、面積関数 $S(x)$ も $f(x)$ の原始関数です。$S(x)$ と $F(x)$ は微分すると同じなので、差 $S(x)-F(x)$ を微分すると $0$、つまりグラフはどこでも水平で、<b>差は一定の数</b>です。
+      その数を $C$ とすると $S(x)=F(x)+C$。ここで $x=a$ とすると、$a$ から $a$ までの面積は $S(a)=0$ なので、$0=F(a)+C$、$C=-F(a)$ です。よって $S(x)=F(x)-F(a)$。$x=b$ とすると、次の公式が得られます。
+    </p>
+    <div class="eq-box eq-hero">$$\int_a^b\blue{f(x)}\,dx=\Bigl[\violet{F(x)}\Bigr]_a^b=\violet{F(b)}-\violet{F(a)}$$</div>
+    <p>
+      $\bigl[F(x)\bigr]_a^b$ は「$F(b)-F(a)$ を計算する」という意味の記号です。<b>面積を求める問題が、「微分すると $f$ になる関数を探す」問題に変わりました</b>。
+    </p>
+
+    <h3 class="h-mini">例1：5.1節の落下（4.1(4) の回収）</h3>
+    <p>$(5t^2)'=10t$ なので、$5t^2$ は $10t$ の原始関数です。</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^310t\,dt&=\Bigl[5t^2\Bigr]_0^3\\&=5\cdot3^2-5\cdot0^2\\&=45\end{aligned}$$</div>
+    <p>5.1節で長方形を $n$ 本並べて求めた $45$ m が、引き算1回で出ました。</p>
+
+    <h3 class="h-mini">例2：放物線の下の面積（5.1節の長い計算が一瞬）</h3>
+    <p>$\left(\dfrac{x^3}{3}\right)'=\dfrac{3x^2}{3}=x^2$ なので、$\dfrac{x^3}{3}$ は $x^2$ の原始関数です。</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^1x^2\,dx&=\left[\frac{x^3}{3}\right]_0^1\\&=\frac{1^3}{3}-\frac{0^3}{3}\\&=\frac13\end{aligned}$$</div>
+    <p>和の公式 $1^2+2^2+\cdots+n^2$ も、$n\to\infty$ も使っていません。</p>
+
+    <h3 class="h-mini">例3：多項式</h3>
+    <p>$(x^3)'=3x^2$、$(x^2)'=2x$ なので、$x^3-x^2$ は $3x^2-2x$ の原始関数です。</p>
+    <div class="eq-box">$$\begin{aligned}\int_1^2(3x^2-2x)\,dx&=\Bigl[x^3-x^2\Bigr]_1^2\\&=(2^3-2^2)-(1^3-1^2)\\&=4-0=4\end{aligned}$$</div>
+
+    <h3 class="h-mini">例4：サインの山1つ分の面積</h3>
+    <p>$(-\cos x)'=\sin x$（<a href="../diff/4-3.html">4.3節</a>）なので、$-\cos x$ は $\sin x$ の原始関数です。</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^{\pi}\sin x\,dx&=\Bigl[-\cos x\Bigr]_0^{\pi}\\&=(-\cos\pi)-(-\cos0)\\&=-(-1)-(-1)=2\end{aligned}$$</div>
+    <p>$y=\sin x$ の山1つ分の面積は、ちょうど $2$ です。</p>
+
+    <h3 class="h-mini">例5：マイナスの部分があるとき</h3>
+    <p>$\left(2x-\dfrac{x^2}{2}\right)'=2-x$ なので</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^4(2-x)\,dx&=\left[2x-\frac{x^2}{2}\right]_0^4\\&=\left(8-\frac{16}{2}\right)-0\\&=0\end{aligned}$$</div>
+    <p>
+      $x$ 軸の上の三角形（面積 $2$）と下の三角形（面積 $2$）が打ち消し合って $0$ です。<a href="5-1.html">5.1節</a>の「投げ上げ」と同じように、$F(b)-F(a)$ でも<b>下の部分は引かれます</b>。
+      上の図(1) で $f(t)=2-t$ を選ぶと、$S(4)=0$ になっていることが確かめられます。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜定積分は原始関数の差</div>
+      <p class="key-lead key-big">微分すると $f$ になる関数 $F$ を見つければ、定積分は引き算1回</p>
+      $$\int_a^bf(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a)\qquad\bigl(F'(x)=f(x)\bigr)$$
+      <ul>
+        <li>例：$\displaystyle\int_0^310t\,dt=\Bigl[5t^2\Bigr]_0^3=45$、$\displaystyle\int_0^1x^2\,dx=\left[\frac{x^3}{3}\right]_0^1=\frac13$</li>
+        <li>原始関数の探し方：微分の公式を逆に読む（くわしくは <a href="5-3.html">5.3節</a>）</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>加速度 → 速度 → 位置</h2>
+
+    <p>
+      <a href="../diff/4-1.html">4.1節</a>の補足では、位置 $x(t)$ を1回微分すると速度 $v(t)$、2回微分すると加速度 $a(t)$ でした。
+      基本定理を使うと、これを<b>逆向き</b>にたどれます。$v'(t)=a(t)$ なので、$v(t)$ は $a(t)$ の原始関数です。
+    </p>
+    <div class="eq-box">$$v(t)-v(0)=\int_0^ta(u)\,du,\qquad x(t)-x(0)=\int_0^tv(u)\,du$$</div>
+    <p>
+      ボールを静かに落とします（下向きを正、重力加速度は $a=10$ m/秒$^2$ とする）。はじめは $v(0)=0$、$x(0)=0$ です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}v(t)&=0+\int_0^t10\,du=\Bigl[10u\Bigr]_0^t=10t\\x(t)&=0+\int_0^t10u\,du=\Bigl[5u^2\Bigr]_0^t=5t^2\end{aligned}$$</div>
+    <p>
+      加速度 $10$ から速度 $v=10t$、位置 $x=5t^2$ が出てきました。4.1(4) の自由落下の式は、こうして加速度から作られていたのです。
+    </p>
+
+    <div class="widget" id="w-avx">
+      <div class="widget-head">加速度 → 速度 → 位置 <span class="hint">動きを選ぶ／時刻 $t$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">動き</span><div class="chips" data-r="fns"></div></div>
+      </div>
+      <div class="stage"><span class="cap l">加速度 $a$（面積 ＝ 速度の変化）</span><canvas aria-label="加速度のグラフ"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">速度 $\blue{v}$（面積 ＝ 位置の変化）</span><canvas aria-label="速度のグラフ"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">位置 $\violet{x}$</span><canvas aria-label="位置のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">速度</span><span class="tex" data-r="v"></span></div>
+          <div class="row"><span class="k">位置</span><span class="tex" data-r="x"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜加速度 → 速度 → 位置</div>
+      <p class="key-lead key-big">微分の逆向きに、積分で 加速度 → 速度 → 位置 とたどれる</p>
+      $$v(t)=v(0)+\int_0^ta(u)\,du,\qquad x(t)=x(0)+\int_0^tv(u)\,du$$
+      <ul>
+        <li>落下（$a=10$、$v(0)=0$、$x(0)=0$）：$v=10t$、$x=5t^2$</li>
+        <li>はじめの速度・位置（$v(0)$、$x(0)$）を足すのを忘れない</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>面積関数</th><td>$S(x)=\displaystyle\int_a^xf(t)\,dt$（$a$ から $x$ までの面積）</td></tr>
+        <tr><th>基本定理</th><td>$S'(x)=f(x)$。理由：$S(x+h)-S(x)\approx f(x)h$（細い長方形1本）</td></tr>
+        <tr><th>原始関数</th><td>$F'(x)=f(x)$ となる $F(x)$。原始関数どうしの差は一定の数</td></tr>
+        <tr><th>定積分の計算</th><td>$\displaystyle\int_a^bf(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a)$</td></tr>
+        <tr><th>運動</th><td>$v(t)=v(0)+\displaystyle\int_0^ta\,du$、$x(t)=x(0)+\displaystyle\int_0^tv\,du$。落下：$a=10\to v=10t\to x=5t^2$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：面積のグラフを選べ</h2>
+
+    <p>
+      上の青いグラフ $y=f(x)$ を見て、面積関数 $\violet{S(x)}=\displaystyle\int_0^xf(t)\,dt$ のグラフを（ア）〜（エ）から選びましょう。
+      <a href="../diff/4-2.html">4.2節</a>の「傾きのグラフを描け」の逆です。手がかりは、<b>$S(0)=0$</b> と、<b>$f$ の高さ＝$S$ の傾き</b>（$f\gt0$ なら $S$ は上り坂）。
+      上のグラフの点をドラッグすると、$0$ からその点までの面積がわかります。1回目で正解すれば★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget" id="w-game-area">
+      <div class="widget-head">面積のグラフを選べ <span class="game-total" data-r="total"></span><span class="hint">$\violet{S(x)}$ のグラフを選んで「判定」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="関数 f のグラフ。点をドラッグすると 0 からの面積がわかる"></canvas></div>
+      <div class="opt-grid" data-r="opts"></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>次の定積分を求めよ。<br>
+        (1) $\displaystyle\int_0^23x^2\,dx$　(2) $\displaystyle\int_1^3(2x+1)\,dx$　(3) $\displaystyle\int_{-1}^2(x^2-1)\,dx$　(4) $\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,dx$</li>
+      <li>$S(x)=\displaystyle\int_1^x(3t^2+1)\,dt$ とする。<br>
+        (1) $S'(x)$ を求めよ。　(2) $S(x)$ を $x$ の式で表せ。　(3) $S(1)$ の値を求め、その理由を面積の言葉で説明せよ。</li>
+      <li>ボールを真上に秒速 $20$ m で投げ上げる（上向きを正、加速度は $a=-10$ m/秒$^2$、投げた位置を $x=0$ とする）。<br>
+        (1) $t$ 秒後の速度 $v(t)$ を積分で求めよ。　(2) $t$ 秒後の高さ $x(t)$ を積分で求めよ。　(3) 最高点の高さを求めよ。</li>
+      <li>$f(x)=x-1$ とし、$S(x)=\displaystyle\int_0^xf(t)\,dt$（$x\geqq0$）とする。<br>
+        (1) $S(x)$ が減っているのは $x$ がどの範囲のときか。$f$ のグラフから答えよ。　(2) $S(x)$ を求め、$S(x)$ が最小になる $x$ と最小値を求めよ。　(3) $S(x)=0$ となる $x\gt0$ を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $(x^3)'=3x^2$ より<br>
+          $\displaystyle\int_0^23x^2\,dx=\Bigl[x^3\Bigr]_0^2$<br>$=2^3-0^3=8$<br>
+          (2) $(x^2+x)'=2x+1$ より<br>
+          $\displaystyle\int_1^3(2x+1)\,dx=\Bigl[x^2+x\Bigr]_1^3$<br>$=(9+3)-(1+1)=10$<br>
+          (3) $\left(\dfrac{x^3}{3}-x\right)'=x^2-1$ より<br>
+          $\displaystyle\int_{-1}^2(x^2-1)\,dx=\left[\frac{x^3}{3}-x\right]_{-1}^2$<br>
+          $=\left(\dfrac83-2\right)-\left(-\dfrac13+1\right)$<br>$=\dfrac23-\dfrac23=0$<br>
+          （$x$ 軸より下の部分 $-1\leqq x\leqq1$ と上の部分 $1\leqq x\leqq2$ の面積が等しく、打ち消し合う）<br>
+          (4) $(\sin x)'=\cos x$ より<br>
+          $\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,dx=\Bigl[\sin x\Bigr]_0^{\frac{\pi}{2}}$<br>$=\sin\dfrac{\pi}{2}-\sin0=1$</li>
+        <li>(1) 基本定理より、面積関数を微分するともとの関数に戻るので<br>
+          $S'(x)=3x^2+1$<br>
+          (2) $(t^3+t)'=3t^2+1$ より<br>
+          $S(x)=\Bigl[t^3+t\Bigr]_1^x$<br>$=(x^3+x)-(1+1)=x^3+x-2$<br>
+          （確かめ：$(x^3+x-2)'=3x^2+1$ で (1) と一致）<br>
+          (3) $S(1)=1+1-2=0$。$1$ から $1$ までは幅 $0$ で、面積がないから。</li>
+        <li>(1) $v(0)=20$ なので<br>
+          $v(t)=20+\displaystyle\int_0^t(-10)\,du$<br>$=20+\Bigl[-10u\Bigr]_0^t=20-10t$<br>
+          (2) $x(0)=0$ なので<br>
+          $x(t)=0+\displaystyle\int_0^t(20-10u)\,du$<br>$=\Bigl[20u-5u^2\Bigr]_0^t=20t-5t^2$<br>
+          (3) 最高点では $v(t)=0$ なので $20-10t=0$、$t=2$。<br>
+          高さは $x(2)=20\cdot2-5\cdot2^2$<br>$=40-20=20$ m</li>
+        <li>(1) $S'(x)=f(x)=x-1$。$0\leqq x\lt1$ では $f(x)\lt0$（グラフが $x$ 軸より下）なので、$S(x)$ は<b>減っている</b>。$x\gt1$ では増える。<br>
+          (2) $\left(\dfrac{t^2}{2}-t\right)'=t-1$ より<br>
+          $S(x)=\left[\dfrac{t^2}{2}-t\right]_0^x=\dfrac{x^2}{2}-x$<br>
+          (1) より $x=1$ で最小。最小値は $S(1)=\dfrac12-1=-\dfrac12$<br>
+          （$0\leqq x\leqq1$ の $x$ 軸の下の三角形、面積 $\frac12\times1\times1=\frac12$ が引かれた分）<br>
+          (3) $\dfrac{x^2}{2}-x=0$ より $x(x-2)=0$。$x\gt0$ なので $x=2$<br>
+          （下の三角形と、$1\leqq x\leqq2$ の上の三角形が打ち消し合う）
+          <div class="stage quiz-fig"><canvas data-q="4" aria-label="f(x) = x − 1 と面積関数 S(x) = x²/2 − x のグラフ"></canvas></div></li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-1.html"><span class="dir">← 前の節</span><span class="nm">5.1 足し合わせと面積</span></a>
+    <a class="next" href="5-3.html"><span class="dir">次の節 →</span><span class="nm">5.3 不定積分の公式</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-2.js?v=202612020044"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 足し合わせと面積 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.1節：速度のグラフと距離・長方形で埋める・定積分の記号・放物線の面積">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-1.css?v=202612020044">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html" class="active" aria-current="page"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.1節</div>
+      <h1><span class="chap-no">5.1</span>足し合わせと面積：区分求積</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>速度のグラフの面積が、進んだ距離になることを説明できる。</li>
+      <li>細い長方形の面積の和を増やしていくと、面積に近づくこと（区分求積）を計算で確かめられる。</li>
+      <li>定積分の記号 $\displaystyle\int_a^bf(x)\,dx$ の意味を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="../diff/4-1.html">4.1節</a>の 平均の速さ・自由落下 $x=5t^2$、<a href="../polynomial/1-1.html">1.1節</a>の 1次関数のグラフ</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      第4章では、位置のグラフから<b>速さ</b>を求めました（微分）。この章では逆に、速さの記録から<b>進んだ距離</b>を求めます。
+      車の速度計の記録だけが残っているとき、走った距離はわかるでしょうか。答えは「速度のグラフの<b>面積</b>」です。
+      この「少しずつ足し合わせて面積を求める」計算が<b>積分</b>です。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>速さ×時間＝長方形の面積</h2>
+
+    <p>
+      秒速 $8$ m で $3$ 秒間走ると、進む距離は $8\times3=24$ m です。横軸を時間 $t$、縦軸を速度 $v$ にとったグラフでは、これは<b>縦 $8$・横 $3$ の長方形の面積</b>です。
+    </p>
+    <div class="eq-box">$$\text{進んだ距離}=\text{速さ}\times\text{時間}=\text{速度のグラフの下の面積}$$</div>
+    <p>
+      では、速度が変わるときはどうでしょう。4.1(4) のボールの落下では、$t$ 秒後の速さは $v=10t$（m/秒）でした。速さがどんどん変わるので、「速さ×時間」は使えません。
+      そこで、時間を細かく分けます。短い時間の間なら速さはほとんど変わらないので、その間は<b>一定の速さ</b>とみなして「速さ×時間」を計算し、それを全部足します。グラフでは、<b>細い長方形を並べて、その面積を足す</b>ことになります。
+    </p>
+
+    <div class="widget" id="w-riemann">
+      <div class="widget-head">速度のグラフを長方形で埋める <span class="hint">動きを選ぶ／本数 $\red{n}$ を変える／高さの取り方を変える</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">動き</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><span class="lbl-sm">高さ</span><div class="chips" data-r="modes"></div>
+          <button class="btn" type="button" data-r="play">▶ 細かくしていく</button></div>
+      </div>
+      <div class="stage"><canvas aria-label="速度のグラフと、それを埋める細い長方形"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">長方形1本</span><span class="tex" data-r="one"></span></div>
+          <div class="row"><span class="k">長方形の和</span><span class="tex big" data-r="sum"></span></div>
+          <div class="row"><span class="k">本当の距離</span><span class="tex" data-r="exact"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      落下 $v=10t$（$0\leqq t\leqq3$）で、時間を $n$ 等分します。1本の幅は $\red{\Delta t}=\dfrac3n$ です。左端の高さで長方形を作ると、和は
+    </p>
+    <div class="eq-box">$$\begin{aligned}&10\cdot0\cdot\Delta t+10\cdot\Delta t\cdot\Delta t+10\cdot2\Delta t\cdot\Delta t+\cdots+10(n-1)\Delta t\cdot\Delta t\\&=10(\Delta t)^2\bigl(0+1+2+\cdots+(n-1)\bigr)=10\cdot\frac{9}{n^2}\cdot\frac{(n-1)n}{2}=45\left(1-\frac1n\right)\end{aligned}$$</div>
+    <p>
+      となります（$1+2+\cdots+(n-1)=\frac{(n-1)n}{2}$）。右端の高さなら $45\left(1+\frac1n\right)$ です。
+    </p>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>$n$</th><th>$3$</th><th>$10$</th><th>$100$</th><th>$1000$</th><th>$\to\infty$</th></tr></thead>
+      <tbody>
+        <tr><th>左端の和</th><td>$30$</td><td>$40.5$</td><td>$44.55$</td><td>$44.955$</td><td>$\to45$</td></tr>
+        <tr><th>右端の和</th><td>$60$</td><td>$49.5$</td><td>$45.45$</td><td>$45.045$</td><td>$\to45$</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      どちらも $45$ に近づきます。グラフでは、長方形の和が三角形の面積 $\frac12\times3\times30=45$ に近づいています。
+      そして $45$ m は、4.1(4) で求めた「3 秒後に落ちた距離 $x(3)=5\times3^2=45$」と一致します。<b>速度のグラフの面積は、本当に進んだ距離</b>です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜距離は速度のグラフの面積</div>
+      <p class="key-lead key-big">速度を細かく区切って「速さ×時間」を足すと、進んだ距離になる</p>
+      $$\text{進んだ距離}\approx v(t_1)\Delta t+v(t_2)\Delta t+\cdots+v(t_n)\Delta t\ \longrightarrow\ \text{速度のグラフの下の面積}$$
+      <ul>
+        <li>区切る数 $n$ を増やす（$\Delta t$ を小さくする）ほど、長方形の和は本当の面積に近づく</li>
+        <li>左端・右端・中点のどれで高さを決めても、行き先は同じ</li>
+      </ul>
+      <p class="key-note">例：落下 $v=10t$ の $0\leqq t\leqq3$ では、和 $45\left(1\mp\frac1n\right)\to45$ m（$x=5t^2$ の $x(3)=45$ と一致）。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>放物線の下の面積：区分求積</h2>
+
+    <p>
+      同じ方法で、曲線 $y=x^2$ と $x$ 軸、直線 $x=1$ で囲まれた部分の面積を求めてみましょう。三角形や長方形ではないので、小学校の公式は使えません。
+      $0\leqq x\leqq1$ を $n$ 等分して、右端の高さで長方形を作ります。$k$ 番目の長方形は、幅 $\dfrac1n$、高さ $\left(\dfrac kn\right)^2$ です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}S_n&=\frac1n\left(\frac1n\right)^2+\frac1n\left(\frac2n\right)^2+\cdots+\frac1n\left(\frac nn\right)^2=\frac{1}{n^3}\left(1^2+2^2+\cdots+n^2\right)\\&=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac16\left(1+\frac1n\right)\left(2+\frac1n\right)\end{aligned}$$</div>
+    <p>
+      ここで、和の公式 $1^2+2^2+\cdots+n^2$ $=\dfrac{n(n+1)(2n+1)}{6}$ を使いました。$n$ を大きくすると $\dfrac1n\to0$ なので、$S_n\to\dfrac16\cdot1\cdot2=\dfrac13$。
+      面積は <b>$\dfrac13$</b> です。外側の正方形（面積 $1$）のちょうど $\dfrac13$ で、古代ギリシャのアルキメデスも（別の方法で）この答えにたどり着いていました。
+    </p>
+
+    <div class="widget" id="w-para">
+      <div class="widget-head">放物線 $\blue{y=x^2}$ の下の面積 <span class="hint">本数 $\red{n}$ を変える</span></div>
+      <div class="stage"><canvas aria-label="y = x² の下を右端の高さの長方形で埋める図"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">長方形の和</span><span class="tex big" data-r="sum"></span></div>
+          <div class="row"><span class="k">本当の面積</span><span class="tex" data-r="exact"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      このように、細い長方形の和の行き先として面積を求める方法を<b>区分求積</b>（区分求積法）といいます。
+      ただし、毎回 $\sum$ の公式を使うのは大変です。次の 5.2節で、<b>微分の逆</b>を使って一瞬で計算する方法を学びます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>定積分の記号</h2>
+
+    <p>
+      関数 $y=f(x)$ のグラフの $a\leqq x\leqq b$ の部分を $n$ 等分し、幅 $\Delta x=\dfrac{b-a}{n}$ の長方形の和の行き先を、次の記号で書きます。これを $f(x)$ の $a$ から $b$ までの<b>定積分</b>といいます。
+    </p>
+    <div class="eq-box eq-hero">$$\int_a^b\blue{f(x)}\,\red{dx}=\lim_{n\to\infty}\Bigl(\blue{f(x_1)}\red{\Delta x}+\blue{f(x_2)}\red{\Delta x}+\cdots+\blue{f(x_n)}\red{\Delta x}\Bigr)$$</div>
+    <ul>
+      <li>$\int$（インテグラル）は、和（Sum）の頭文字 S を縦に伸ばした記号です。</li>
+      <li>$dx$ は、長方形の幅 $\Delta x$ の行き先（とても小さい幅）を表します。$f(x)\,dx$ が「高さ×幅」です。</li>
+      <li>$a$ を下端、$b$ を上端といいます。</li>
+    </ul>
+    <p>この記号を使うと、ここまでの例は次のように書けます。</p>
+    <div class="eq-box">$$\int_0^310t\,dt=45,\qquad \int_0^1x^2\,dx=\frac13$$</div>
+
+    <h3 class="h-mini">速度がマイナスのとき：戻った分は引かれる</h3>
+    <p>
+      真上に秒速 $10$ m で投げたボールの縦の速度は $v=10-10t$ です（上向きが正）。$1$ 秒後に最高点で $v=0$ になり、そのあとは $v\lt0$（下向き）で落ちてきます。
+      $v\lt0$ の長方形は、高さがマイナスなので<b>面積もマイナス</b>として足されます。上の図で「投げ上げ」を選ぶと、$0\leqq t\leqq2$ の定積分は
+    </p>
+    <div class="eq-box">$$\int_0^2(10-10t)\,dt=\underbrace{5}_{\text{上った}}+\underbrace{(-5)}_{\text{下りた}}=0$$</div>
+    <p>
+      となり、2 秒後には投げた位置に戻っている（位置の変化が $0$）ことを表します。実際に動いた道のり $5+5=10$ m とは違うので注意しましょう。
+      <b>定積分は「位置の変化（変位）」</b>で、グラフが $x$ 軸より下の部分の面積は引かれます。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜定積分の記号</div>
+      <p class="key-lead key-big">細い長方形「高さ×幅」の和の行き先を $\displaystyle\int_a^bf(x)\,dx$ と書く</p>
+      $$\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\,\Delta x\qquad\left(\Delta x=\frac{b-a}{n}\right)$$
+      <ul>
+        <li>$f(x)\geqq0$ の部分は面積を足し、$f(x)\lt0$ の部分は面積を引く</li>
+        <li>速度の定積分は、位置の変化（変位）。$\displaystyle\int_0^310t\,dt=45$、$\displaystyle\int_0^1x^2\,dx=\frac13$</li>
+      </ul>
+      <p class="key-note">細い長方形の和で面積を求める方法を区分求積という。計算の近道（微分の逆）は 5.2節で。</p>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>距離と面積</th><td>進んだ距離 ＝ 速度のグラフの下の面積（細かく区切って「速さ×時間」を足す）</td></tr>
+        <tr><th>区分求積</th><td>$n$ 等分した長方形の和で $n\to\infty$。例：$\displaystyle\int_0^1x^2\,dx=\lim\frac16\left(1+\frac1n\right)\left(2+\frac1n\right)=\frac13$</td></tr>
+        <tr><th>定積分</th><td>$\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\,\Delta x$。$x$ 軸より下の部分は引かれる</td></tr>
+        <tr><th>和の公式</th><td>$1+2+\cdots+n=\dfrac{n(n+1)}2$、$1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}6$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：電車をぴったり止めろ</h2>
+
+    <p>
+      電車の運転士になって、ホームの停止位置にぴったり止めましょう。電車は一定の速さで走ってきて、ある時刻からブレーキをかけると、速さが一定の割合で減って止まります。
+      止まるまでに進む距離は、<b>速度のグラフ（台形）の面積</b>です。面積を計算して、スライダーで決めてから「▶ 運転する」を押しましょう。
+      停止位置との差が $1$ m 以内なら成功。1回目で成功すれば★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-train">
+      <div class="widget-head">電車をぴったり止めろ <span class="game-total" data-r="total"></span><span class="hint">スライダーで決めて「▶ 運転する」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><span class="cap l">線路とホーム</span><canvas aria-label="線路とホームの停止位置、走る電車"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">速度のグラフ</span><canvas aria-label="電車の速度のグラフ。面積が進んだ距離"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$y=x$ と $x$ 軸、直線 $x=1$ で囲まれた部分を考える。$0\leqq x\leqq1$ を $n$ 等分し、右端の高さで長方形を作る。<br>
+        (1) 長方形の面積の和 $S_n$ を $n$ の式で表せ。　(2) $n\to\infty$ のときの $S_n$ の行き先を求め、三角形の面積と一致することを確かめよ。</li>
+      <li>電車が秒速 $20$ m で $10$ 秒間走り、そのあと一定の割合で減速して $8$ 秒後に止まった。速度のグラフをかき、走った距離を求めよ。</li>
+      <li>静かに落としたボールの速さは $v=9.8t$（m/秒）である。$0\leqq t\leqq2$ の速度のグラフの面積から、2 秒間に落ちる距離を求めよ。</li>
+      <li>直線上を動く点の速度が $v=4-2t$（$0\leqq t\leqq4$）である。<br>
+        (1) $\displaystyle\int_0^4(4-2t)\,dt$ をグラフの面積から求めよ。　(2) $0\leqq t\leqq4$ に点が実際に動いた道のりを求めよ。　(3) (1) と (2) が違う理由を説明せよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $k$ 番目の長方形は、幅 $\dfrac1n$、高さ $\dfrac kn$ なので<br>
+          $S_n=\dfrac1n\cdot\dfrac1n+\dfrac1n\cdot\dfrac2n+\cdots+\dfrac1n\cdot\dfrac nn$<br>
+          $=\dfrac{1}{n^2}(1+2+\cdots+n)$<br>$=\dfrac{1}{n^2}\cdot\dfrac{n(n+1)}{2}=\dfrac12\left(1+\dfrac1n\right)$<br>
+          (2) $n\to\infty$ で $\dfrac1n\to0$ なので $S_n\to\dfrac12$。<br>
+          底辺 $1$・高さ $1$ の直角三角形の面積 $\dfrac12\times1\times1=\dfrac12$ と一致する。</li>
+        <li>速度のグラフは、$0\leqq t\leqq10$ で高さ $20$ の水平線、$10\leqq t\leqq18$ で $20$ から $0$ まで下がる直線（台形）。<br>
+          走った距離 ＝ 台形の面積<br>$=\dfrac{(10+18)\times20}{2}=280$ m<br>
+          （長方形 $20\times10=200$ と三角形 $\frac12\times8\times20=80$ の和としても求められる）
+          <div class="stage quiz-fig"><canvas data-q="2" aria-label="電車の速度のグラフ（台形）"></canvas></div></li>
+        <li>$v=9.8t$ のグラフは原点を通る直線。$t=2$ で $v=19.6$。<br>
+          落ちる距離 ＝ 三角形の面積<br>$=\dfrac12\times2\times19.6=19.6$ m<br>
+          （4.1節の補足の $x=4.9t^2$ に $t=2$ を入れても $4.9\times4=19.6$ m）</li>
+        <li>(1) $0\leqq t\leqq2$ では $v\geqq0$ で、三角形の面積 $\dfrac12\times2\times4=4$。<br>
+          $2\leqq t\leqq4$ では $v\leqq0$ で、面積 $4$ の三角形が $x$ 軸の下にあるので $-4$。<br>
+          よって $\displaystyle\int_0^4(4-2t)\,dt=4+(-4)=0$<br>
+          (2) 前に $4$ 進み、後ろに $4$ 戻ったので、道のりは $4+4=8$<br>
+          (3) 定積分は位置の変化（変位）を表し、戻った分（$v\lt0$ の部分）を引くから。$t=4$ で点ははじめの位置に戻っている。道のりは戻った分も足す。
+          <div class="stage quiz-fig"><canvas data-q="4" aria-label="v = 4 − 2t のグラフ。上の三角形と下の三角形"></canvas></div></li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="index.html"><span class="dir">← 目次</span><span class="nm">第5章 積分</span></a>
+    <a class="next" href="5-2.html"><span class="dir">次の節 →</span><span class="nm">5.2 微分積分学の基本定理</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-1.js?v=202612020044"></script>
+</body>
+</html>

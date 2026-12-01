@@ -1,0 +1,12 @@
+/* 5.9節だけのスタイル */
+.m59-q { padding: 12px 14px 6px; text-align: center; font-size: 20px; font-weight: 800; min-height: 2.6em; }
+.m59-q mjx-container { font-size: 125% !important; }
+#w-game-imp .m59-ans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#w-game-imp .m59-ans .ta-chip { min-width: 0; min-height: 52px; padding: 4px 6px; font-size: 16px; }
+#w-game-imp .m59-ans .ta-chip mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; font-size: 125% !important; }
+@media (max-width: 600px) { #w-game-imp .m59-ans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#w-compare .panel.two, #w-power .panel.two, #w-horn .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  #w-compare .readout .row, #w-power .readout .row, #w-horn .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-compare .readout .row > .tex, #w-power .readout .row > .tex, #w-horn .readout .row > .tex { flex-basis: 100%; }
+}

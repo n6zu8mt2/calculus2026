@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.9 広義積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.9節：int_1^infty{dx}{x^2}・発散・ガブリエルのラッパ・ガウス積分">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-9.css?v=202612020044">
+</head>
+<body class="chapter ch9 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html" class="active" aria-current="page"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.9節</div>
+      <h1><span class="chap-no">5.9</span>広義積分：無限の先まで足す</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>積分範囲の端が無限大のときや、端で関数が無限大になるときの定積分（広義積分）を、極限を使って計算できる。</li>
+      <li>$\displaystyle\int_1^\infty\frac{dx}{x^a}$、$\displaystyle\int_0^1\frac{dx}{x^a}$ が収束するか発散するかを、$a$ の値で判定できる。</li>
+      <li>「無限に続くのに面積や体積が有限」になる例（ガブリエルのラッパ、放射性物質の崩壊）を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-2.html">5.2節</a>の 基本定理 $\displaystyle\int_a^bf(x)\,dx=\bigl[F(x)\bigr]_a^b$、<a href="5-8.html">5.8節</a>の 回転体の体積、<a href="../diff/4-6.html">4.6節</a>の $\tan^{-1}x$、極限 $\displaystyle\lim_{b\to\infty}\frac1b=0$、$\displaystyle\lim_{b\to\infty}e^{-b}=0$、$\displaystyle\lim_{b\to\infty}\log b=\infty$</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      ここまでの定積分は、$a\leqq x\leqq b$ のような<b>有限の範囲</b>で、関数も有限の値をとるものでした。
+      この節では、範囲が<b>無限の先まで</b>続く場合や、端で関数の値が<b>無限大</b>になる場合を考えます。無限に続く図形なのに、面積が有限の値になることがあります。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>端が無限大の広義積分</h2>
+
+    <p>
+      $\displaystyle\int_1^\infty f(x)\,dx$ は、いきなり $\infty$ を代入するのではなく、まず<b>有限の $b$</b> までの定積分を計算し、そのあと $b\to\infty$ とします。
+    </p>
+    <div class="eq-box eq-hero">$$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx$$</div>
+    <p>
+      右辺の極限が有限の値になるとき、広義積分は<b>収束する</b>といい、その値を $\displaystyle\int_a^\infty f(x)\,dx$ とします。極限が $\infty$ になったり、決まらなかったりするときは<b>発散する</b>といいます。
+    </p>
+
+    <p><b>例1</b>　$\displaystyle\int_1^\infty\frac{dx}{x^2}$</p>
+    <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x^2}&=\int_1^bx^{-2}\,dx=\Bigl[-\frac1x\Bigr]_1^b\\&=-\frac1b-(-1)=1-\frac1b\\\int_1^\infty\frac{dx}{x^2}&=\lim_{b\to\infty}\left(1-\frac1b\right)=1\qquad(\text{収束})\end{aligned}$$</div>
+    <p><b>例2</b>　$\displaystyle\int_1^\infty\frac{dx}{x}$</p>
+    <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x}&=\Bigl[\log x\Bigr]_1^b=\log b-\log1=\log b\\\int_1^\infty\frac{dx}{x}&=\lim_{b\to\infty}\log b=\infty\qquad(\text{発散})\end{aligned}$$</div>
+    <p>
+      $\dfrac1x$ と $\dfrac1{x^2}$ はどちらも $x\to\infty$ で $0$ に近づくのに、結果はまったく違います。$\dfrac1{x^2}$ の方が<b>速く</b> $0$ に近づくからです（下の図で比べます）。
+    </p>
+    <p><b>例3</b>　$\displaystyle\int_1^\infty\frac{dx}{x^a}$（$a\neq1$）</p>
+    <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x^a}&=\int_1^bx^{-a}\,dx=\Bigl[\frac{x^{1-a}}{1-a}\Bigr]_1^b=\frac{b^{1-a}-1}{1-a}\end{aligned}$$</div>
+    <ul>
+      <li>$a\gt1$ のとき：$1-a\lt0$ なので $b^{1-a}=\dfrac{1}{b^{a-1}}\to0$。よって $\displaystyle\int_1^\infty\frac{dx}{x^a}=\frac{0-1}{1-a}=\frac1{a-1}$（収束）</li>
+      <li>$a\lt1$ のとき：$1-a\gt0$ なので $b^{1-a}\to\infty$。発散</li>
+      <li>$a=1$ のとき：例2 より発散</li>
+    </ul>
+    <p>たとえば $\displaystyle\int_1^\infty\frac{dx}{x^3}=\frac1{3-1}=\frac12$、$\displaystyle\int_1^\infty\frac{dx}{\sqrt x}$（$a=\frac12$）は発散です。</p>
+
+    <p><b>例4</b>　$\displaystyle\int_0^\infty e^{-x}\,dx$</p>
+    <div class="eq-box">$$\begin{aligned}\int_0^be^{-x}\,dx&=\Bigl[-e^{-x}\Bigr]_0^b=-e^{-b}-(-e^0)=1-e^{-b}\\\int_0^\infty e^{-x}\,dx&=\lim_{b\to\infty}\left(1-e^{-b}\right)=1\qquad(\text{収束})\end{aligned}$$</div>
+    <p><b>例5</b>　$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}$　（両側が無限大なら、両側それぞれで極限をとる）</p>
+    <div class="eq-box">$$\begin{aligned}\int_{-c}^b\frac{dx}{1+x^2}&=\Bigl[\tan^{-1}x\Bigr]_{-c}^b=\tan^{-1}b-\tan^{-1}(-c)\\\int_{-\infty}^\infty\frac{dx}{1+x^2}&=\lim_{b\to\infty}\tan^{-1}b-\lim_{c\to\infty}\tan^{-1}(-c)\\&=\frac\pi2-\left(-\frac\pi2\right)=\pi\qquad(\text{収束})\end{aligned}$$</div>
+    <p>
+      $\tan^{-1}x$ のグラフは、$x\to\infty$ で $\dfrac\pi2$、$x\to-\infty$ で $-\dfrac\pi2$ に近づきます（<a href="../diff/4-6.html">4.6節</a>）。
+      無限に広がる山 $y=\dfrac1{1+x^2}$ の下の面積は、ちょうど $\pi$ です。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>関数が無限大になる端の広義積分</h2>
+
+    <p>
+      $y=\dfrac1{\sqrt x}$ は、$x\to+0$ で $\infty$ になります（グラフが $y$ 軸にどこまでも近づいて上に伸びる）。このようなときも、少しずらした $\varepsilon$（イプシロン、小さい正の数）から積分して、$\varepsilon\to+0$ とします。
+    </p>
+    <div class="eq-box eq-hero">$$\int_0^1f(x)\,dx=\lim_{\varepsilon\to+0}\int_\varepsilon^1f(x)\,dx$$</div>
+    <p><b>例6</b>　$\displaystyle\int_0^1\frac{dx}{\sqrt x}$</p>
+    <div class="eq-box">$$\begin{aligned}\int_\varepsilon^1\frac{dx}{\sqrt x}&=\int_\varepsilon^1x^{-\frac12}\,dx=\Bigl[2\sqrt x\Bigr]_\varepsilon^1=2-2\sqrt\varepsilon\\\int_0^1\frac{dx}{\sqrt x}&=\lim_{\varepsilon\to+0}\left(2-2\sqrt\varepsilon\right)=2\qquad(\text{収束})\end{aligned}$$</div>
+    <p><b>例7</b>　$\displaystyle\int_0^1\frac{dx}{x}$</p>
+    <div class="eq-box">$$\begin{aligned}\int_\varepsilon^1\frac{dx}{x}&=\Bigl[\log x\Bigr]_\varepsilon^1=0-\log\varepsilon=-\log\varepsilon\\\int_0^1\frac{dx}{x}&=\lim_{\varepsilon\to+0}(-\log\varepsilon)=\infty\qquad(\text{発散})\end{aligned}$$</div>
+    <p><b>例8</b>　$\displaystyle\int_0^1\frac{dx}{x^a}$（$a\neq1$）</p>
+    <div class="eq-box">$$\int_\varepsilon^1\frac{dx}{x^a}=\Bigl[\frac{x^{1-a}}{1-a}\Bigr]_\varepsilon^1=\frac{1-\varepsilon^{1-a}}{1-a}$$</div>
+    <ul>
+      <li>$a\lt1$ のとき：$1-a\gt0$ なので $\varepsilon^{1-a}\to0$。よって $\displaystyle\int_0^1\frac{dx}{x^a}=\frac1{1-a}$（収束）</li>
+      <li>$a\gt1$ のとき：$\varepsilon^{1-a}=\dfrac1{\varepsilon^{a-1}}\to\infty$。発散（$a=1$ も例7 より発散）</li>
+    </ul>
+    <p>$\infty$ の側とは<b>逆</b>で、$0$ の側では $a$ が<b>小さい</b>（グラフの伸び方がゆるやかな）ときに収束します。</p>
+
+    <p><b>例9</b>　$\displaystyle\int_1^2\frac{dx}{\sqrt{x-1}}$　（$x=1$ で分母が $0$）</p>
+    <div class="eq-box">$$\begin{aligned}\int_{1+\varepsilon}^2\frac{dx}{\sqrt{x-1}}&=\int_{1+\varepsilon}^2(x-1)^{-\frac12}\,dx=\Bigl[2\sqrt{x-1}\Bigr]_{1+\varepsilon}^2\\&=2\sqrt1-2\sqrt\varepsilon=2-2\sqrt\varepsilon\\\int_1^2\frac{dx}{\sqrt{x-1}}&=\lim_{\varepsilon\to+0}\left(2-2\sqrt\varepsilon\right)=2\qquad(\text{収束})\end{aligned}$$</div>
+
+    <h3 class="h-mini">注意：途中で無限大になる関数は、そのまま計算してはいけない</h3>
+    <p>
+      $\displaystyle\int_{-1}^1\frac{dx}{x^2}$ を何も考えずに計算すると $\Bigl[-\dfrac1x\Bigr]_{-1}^1=-1-1=-2$ となります。
+      しかし $\dfrac1{x^2}\gt0$ なので、面積がマイナスになるはずがありません。$x=0$ で $\dfrac1{x^2}$ が無限大になるので、基本定理が使えないのです。
+      $x=0$ で分けて $\displaystyle\int_0^1\frac{dx}{x^2}$ を調べると、例8（$a=2\gt1$）より発散します。つまりこの積分は<b>発散</b>です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜広義積分</div>
+      <p class="key-lead key-big">無限大のところは、手前の $b$（や $\varepsilon$）まで積分してから極限をとる</p>
+      $$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx$$
+      $$\int_0^1f(x)\,dx=\lim_{\varepsilon\to+0}\int_\varepsilon^1f(x)\,dx$$
+      <ul>
+        <li>極限が有限の値なら「収束」、$\infty$ などなら「発散」</li>
+        <li>例：$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$、$\displaystyle\int_0^\infty e^{-x}\,dx=1$、$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$、$\displaystyle\int_0^1\frac{dx}{\sqrt x}=2$</li>
+        <li>途中で無限大になる関数は、その点で分けて調べる</li>
+      </ul>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜$\dfrac{1}{x^a}$ の広義積分</div>
+      <p class="key-lead key-big">$\infty$ の側は $a\gt1$ で収束、$0$ の側は $a\lt1$ で収束。$a=1$ はどちらも発散</p>
+      $$\int_1^\infty\frac{dx}{x^a}=\begin{cases}\dfrac1{a-1}&(a\gt1)\\\infty&(a\leqq1)\end{cases}$$
+      $$\int_0^1\frac{dx}{x^a}=\begin{cases}\dfrac1{1-a}&(a\lt1)\\\infty&(a\geqq1)\end{cases}$$
+      <p class="key-note">例：$\displaystyle\int_1^\infty\frac{dx}{x^3}=\frac12$、$\displaystyle\int_0^1\frac{dx}{\sqrt x}=\frac1{1-\frac12}=2$、$\displaystyle\int_1^\infty\frac{dx}{x}=\int_0^1\frac{dx}{x}=\infty$</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>直感的な意味：$b$ をどんどん大きくすると</h2>
+
+    <p>
+      広義積分の意味を図で見てみましょう。右端を $b$ として $1\leqq x\leqq b$ の面積を求め、$b$ をどんどん大きくします。
+      面積が<b>ある値に近づいていく</b>なら収束、<b>いくらでも大きくなる</b>なら発散です。
+    </p>
+
+    <div class="widget" id="w-compare">
+      <div class="widget-head">$\dfrac1{x^2}$ と $\dfrac1x$ の面積を比べる <span class="hint">$b$ を動かす／「▶ 大きくしていく」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn" type="button" data-r="play">▶ 大きくしていく</button></div></div>
+      <div class="stage"><span class="cap">$y=\dfrac1{x^2}$</span><canvas aria-label="y = 1/x² の 1 から b までの面積"></canvas></div>
+      <div class="stage int-sub"><span class="cap">$y=\dfrac1x$</span><canvas aria-label="y = 1/x の 1 から b までの面積"></canvas></div>
+      <div class="stage int-sub"><span class="cap">面積を $b$ の関数として見る（横軸は $b$、目盛りは10倍ずつ）</span><canvas aria-label="面積 S(b) のグラフ。1/x² は 1 に近づき、1/x はいくらでも大きくなる"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">$\frac1{x^2}$ の面積</span><span class="tex" data-r="s2"></span></div>
+          <div class="row"><span class="k">$\frac1x$ の面積</span><span class="tex" data-r="s1"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      $b=10000$ でも $\dfrac1{x^2}$ の面積は $0.9999$ で、$1$ をこえることはありません。一方 $\dfrac1x$ の面積は $\log10000\approx9.2$。
+      ゆっくりですが、$b$ を大きくすればいくらでも大きくなります（$b=e^{100}$ なら $100$）。
+    </p>
+
+    <div class="widget" id="w-power">
+      <div class="widget-head">$y=\dfrac1{x^a}$ の $a$ を変える <span class="hint">$a$ を動かして、両側の面積が有限か無限か見る</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="pre"></div></div>
+      <div class="stage"><canvas aria-label="y = 1/x^a のグラフと、0 から 1、1 から無限大の面積"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">$0$ から $1$</span><span class="tex" data-r="left"></span></div>
+          <div class="row"><span class="k">$1$ から $\infty$</span><span class="tex" data-r="right"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>現実の応用</h2>
+
+    <h3 class="h-mini">ガブリエルのラッパ：ペンキで満たせるのに、表面は塗りきれない</h3>
+    <p>
+      曲線 $y=\dfrac1x$（$x\geqq1$）を $x$ 軸のまわりに回転させると、どこまでも細く伸びるラッパの形になります。これを<b>ガブリエルのラッパ</b>といいます。
+      <a href="5-8.html">5.8節</a>の回転体の公式で体積を計算すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}V&=\pi\int_1^\infty\left(\frac1x\right)^2dx=\pi\lim_{b\to\infty}\int_1^b\frac{dx}{x^2}\\&=\pi\lim_{b\to\infty}\left(1-\frac1b\right)=\pi\qquad(\text{有限！})\end{aligned}$$</div>
+    <p>
+      一方、表面積は、幅 $dx$ の細い輪の帯（周の長さ $2\pi y$、斜めの幅 $\sqrt{1+(y')^2}\,dx$）を足して求めます（曲面の面積の公式。くわしくは後の章で）。
+      $y'=-\dfrac1{x^2}$ なので $\sqrt{1+\dfrac1{x^4}}\geqq1$ で、
+    </p>
+    <div class="eq-box">$$\begin{aligned}S&=2\pi\int_1^\infty\frac1x\sqrt{1+\frac1{x^4}}\,dx\\&\geqq2\pi\int_1^\infty\frac{dx}x=2\pi\lim_{b\to\infty}\log b=\infty\end{aligned}$$</div>
+    <p>
+      となり、表面積は<b>無限大</b>です。「中に $\pi$ 杯分のペンキを入れれば満たせるのに、表面をペンキで塗ろうとすると無限にペンキがいる」という不思議な立体です。
+      （数学のラッパは、ペンキの粒より細くなった先にもどこまでも続いているので、現実のペンキでは考えられないことが起こります。）
+    </p>
+
+    <div class="widget" id="w-horn">
+      <div class="widget-head">ガブリエルのラッパ <span class="hint">長さ $b$ を伸ばして、体積と表面積を比べる</span></div>
+      <div class="stage"><canvas aria-label="y = 1/x を回転してできるラッパの形の立体"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">体積</span><span class="tex" data-r="vol"></span></div>
+          <div class="row"><span class="k">表面積</span><span class="tex" data-r="surf"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">放射性物質が崩壊する総数</h3>
+    <p>
+      放射性物質のはじめの原子の数を $N_0$ とすると、$t$ 年後に残っている数は $N(t)=N_0e^{-\lambda t}$（$\lambda$ は物質で決まる正の定数）です。
+      1年あたりに崩壊する数（崩壊の速さ）は $-N'(t)=\lambda N_0e^{-\lambda t}$ で、時間とともに減りますが $0$ にはなりません。永遠に崩壊し続ける数を全部足すと
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int_0^\infty\lambda N_0e^{-\lambda t}\,dt&=\lim_{b\to\infty}\Bigl[-N_0e^{-\lambda t}\Bigr]_0^b\\&=\lim_{b\to\infty}\left(N_0-N_0e^{-\lambda b}\right)=N_0\end{aligned}$$</div>
+    <p>
+      となり、ちょうどはじめの数 $N_0$ に一致します。「無限の時間をかけて、全部がちょうど1回ずつ崩壊する」ことが、広義積分で確かめられました。
+    </p>
+
+    <h3 class="h-mini">ガウス積分：正規分布の予告</h3>
+    <p>
+      釣り鐘の形のグラフ $y=e^{-x^2}$ の下の面積は、次のきれいな値になることが知られています。
+    </p>
+    <div class="eq-box eq-hero">$$\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi\ \ (\approx1.7725)$$</div>
+    <p>
+      $e^{-x^2}$ の原始関数は、これまでの関数（多項式・指数・対数・三角関数など）では書けないので、この節の方法では計算できません。
+      証明は、2つの変数の積分（重積分）を使う後の章で行います。このグラフは、確率・統計で最も大切な<b>正規分布</b>（テストの点数や身長の分布）の形です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜無限に続くのに有限</div>
+      <p class="key-lead key-big">無限に続く図形でも、面積や体積が有限になることがある</p>
+      $$\pi\int_1^\infty\frac{dx}{x^2}=\pi,\qquad\int_0^\infty\lambda N_0e^{-\lambda t}\,dt=N_0$$
+      $$\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$$
+      <ul>
+        <li>ガブリエルのラッパ：体積は $\pi$（有限）、表面積は $\infty$</li>
+        <li>崩壊の速さを永遠に足すと、はじめの数 $N_0$ になる</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>端が無限大</th><td>$\displaystyle\int_a^\infty f\,dx=\lim_{b\to\infty}\int_a^bf\,dx$。例：$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$、$\displaystyle\int_0^\infty e^{-x}dx=1$、$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$</td></tr>
+        <tr><th>関数が無限大</th><td>$\displaystyle\int_0^1f\,dx=\lim_{\varepsilon\to+0}\int_\varepsilon^1f\,dx$。例：$\displaystyle\int_0^1\frac{dx}{\sqrt x}=2$、$\displaystyle\int_1^2\frac{dx}{\sqrt{x-1}}=2$</td></tr>
+        <tr><th>$\frac1{x^a}$ の判定</th><td>$\displaystyle\int_1^\infty$ は $a\gt1$ で $\frac1{a-1}$、$\displaystyle\int_0^1$ は $a\lt1$ で $\frac1{1-a}$。$a=1$（$\frac1x$）はどちらも発散</td></tr>
+        <tr><th>応用</th><td>ガブリエルのラッパ（体積 $\pi$・表面積 $\infty$）、崩壊の総数 $N_0$、ガウス積分 $\sqrt\pi$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：有限か無限か</h2>
+
+    <p>
+      広義積分が出ます。<b>収束するなら値を、発散するなら「発散」</b>を選びましょう。グラフの青い部分が、その積分の面積です（無限の先や、無限大になる端まで続いています）。
+      1ステージ4〜5問。まちがいが $0$ 回なら★3、$1$ 回なら★2、$2$ 回なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-imp">
+      <div class="widget-head">有限か無限か <span class="game-total" data-r="total"></span><span class="hint">収束する値か「発散」を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="m59-q" data-r="q"></div>
+      <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips ta-ans m59-ans" data-r="ans"></div></div>
+      <div class="stage"><canvas aria-label="問題の広義積分の関数のグラフと面積"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">進み具合</span><span data-r="prog"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">解説</span><span class="note-txt" data-r="exp"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>次の広義積分が収束するか発散するかを調べ、収束するときは値を求めよ。<br>
+        (1) $\displaystyle\int_1^\infty\frac{dx}{x^3}$　(2) $\displaystyle\int_0^\infty e^{-3x}\,dx$　(3) $\displaystyle\int_0^4\frac{dx}{\sqrt x}$　(4) $\displaystyle\int_1^\infty\frac{dx}{\sqrt x}$</li>
+      <li>部分積分を使って $\displaystyle\int_0^\infty xe^{-x}\,dx$ を求めよ。ただし $\displaystyle\lim_{b\to\infty}be^{-b}=0$ を使ってよい。</li>
+      <li>$\displaystyle\int_{-1}^1\frac{dx}{x^2}=\Bigl[-\frac1x\Bigr]_{-1}^1=-2$ という計算はどこが誤りか。正しくはどうなるか。</li>
+      <li>$\dfrac1{x^2-1}=\dfrac12\left(\dfrac1{x-1}-\dfrac1{x+1}\right)$ を使って、$\displaystyle\int_2^\infty\frac{dx}{x^2-1}$ を求めよ（部分分数分解は <a href="5-6.html">5.6節</a>）。</li>
+      <li>ある放射性物質は、はじめ $N_0=1000$ 個の原子が、$t$ 年後に $N(t)=1000e^{-0.1t}$ 個になる。1年あたりに崩壊する数は $100e^{-0.1t}$ 個である。<br>
+        (1) 最初の $10$ 年間に崩壊する数 $\displaystyle\int_0^{10}100e^{-0.1t}\,dt$ を求めよ（$e^{-1}\approx0.368$）。　(2) $\displaystyle\int_0^\infty100e^{-0.1t}\,dt$ を求め、その意味を説明せよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $\displaystyle\int_1^b x^{-3}\,dx=\Bigl[-\frac1{2x^2}\Bigr]_1^b=\frac12-\frac1{2b^2}\to\frac12$。<b>収束して $\dfrac12$</b><br>
+          (2) $\displaystyle\int_0^be^{-3x}\,dx=\Bigl[-\frac13e^{-3x}\Bigr]_0^b=\frac13-\frac13e^{-3b}\to\frac13$。<b>収束して $\dfrac13$</b><br>
+          (3) $\displaystyle\int_\varepsilon^4x^{-\frac12}\,dx=\Bigl[2\sqrt x\Bigr]_\varepsilon^4=4-2\sqrt\varepsilon\to4$。<b>収束して $4$</b><br>
+          (4) $\displaystyle\int_1^bx^{-\frac12}\,dx=\Bigl[2\sqrt x\Bigr]_1^b=2\sqrt b-2\to\infty$。<b>発散</b>（$a=\frac12\leqq1$）</li>
+        <li>$\displaystyle\int_0^bxe^{-x}\,dx=\int_0^bx\,(-e^{-x})'\,dx$<br>
+          $=\Bigl[-xe^{-x}\Bigr]_0^b-\displaystyle\int_0^b1\cdot(-e^{-x})\,dx$<br>
+          $=-be^{-b}+\displaystyle\int_0^be^{-x}\,dx$<br>
+          $=-be^{-b}+\Bigl[-e^{-x}\Bigr]_0^b=-be^{-b}+1-e^{-b}$<br>
+          $b\to\infty$ で $be^{-b}\to0$、$e^{-b}\to0$ なので $\displaystyle\int_0^\infty xe^{-x}\,dx=1$</li>
+        <li>$\dfrac1{x^2}$ は $x=0$ で無限大になり、$-1\leqq x\leqq1$ 全体で原始関数 $-\dfrac1x$ が使えない（$x=0$ で定義されない）ので、基本定理が使えない。<br>
+          $x=0$ で分けると $\displaystyle\int_\varepsilon^1\frac{dx}{x^2}=\Bigl[-\frac1x\Bigr]_\varepsilon^1=-1+\frac1\varepsilon\to\infty$。<br>
+          よって $\displaystyle\int_{-1}^1\frac{dx}{x^2}$ は<b>発散</b>する。（$\frac1{x^2}\gt0$ なのに答えが負になった時点でおかしいと気づける）</li>
+        <li>$\displaystyle\int_2^b\frac{dx}{x^2-1}=\frac12\int_2^b\left(\frac1{x-1}-\frac1{x+1}\right)dx$<br>
+          $=\dfrac12\Bigl[\log(x-1)-\log(x+1)\Bigr]_2^b=\dfrac12\Bigl[\log\dfrac{x-1}{x+1}\Bigr]_2^b$<br>
+          $=\dfrac12\left(\log\dfrac{b-1}{b+1}-\log\dfrac13\right)$<br>
+          $b\to\infty$ で $\dfrac{b-1}{b+1}=\dfrac{1-\frac1b}{1+\frac1b}\to1$、$\log1=0$ なので<br>
+          $\displaystyle\int_2^\infty\frac{dx}{x^2-1}=-\frac12\log\frac13=\frac12\log3\ \ (\approx0.549)$</li>
+        <li>(1) $\displaystyle\int_0^{10}100e^{-0.1t}\,dt=\Bigl[-1000e^{-0.1t}\Bigr]_0^{10}$<br>
+          $=-1000e^{-1}+1000=1000(1-e^{-1})\approx1000\times0.632=632$ 個<br>
+          (2) $\displaystyle\int_0^b100e^{-0.1t}\,dt=1000-1000e^{-0.1b}\to1000$。<br>
+          永遠に待つと、崩壊する数の合計がはじめの原子の数 $1000$ 個にちょうど一致する（すべての原子がいつかは崩壊する）。</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-8.html"><span class="dir">← 前の節</span><span class="nm">5.8 定積分の応用</span></a>
+    <a class="next" href="game.html"><span class="dir">ミニゲーム →</span><span class="nm">積分のダム</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-9.js?v=202612020044"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.6 有理関数の積分 | 積分 | 解析学 2026</title>
+<meta name="description" content="第5章 積分 5.6節：割り算・係数比較・代入・重解・2次因数と tan^{-1}">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612020044"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020044">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
+<link rel="stylesheet" href="css/int.css?v=202612020044">
+<link rel="stylesheet" href="css/5-6.css?v=202612020044">
+</head>
+<body class="chapter ch6 calm">
+<header id="site-header" data-root="../" data-current="integral"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第5章の節の一覧">
+    <div class="toc-title">第5章 積分</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第5章の目次</span></a>
+    <a href="5-1.html"><span class="cn">5.1</span><span class="ct">足し合わせと面積</span></a>
+    <a href="5-2.html"><span class="cn">5.2</span><span class="ct">微分積分学の基本定理</span></a>
+    <a href="5-3.html"><span class="cn">5.3</span><span class="ct">不定積分の公式</span></a>
+    <a href="5-4.html"><span class="cn">5.4</span><span class="ct">置換積分</span></a>
+    <a href="5-5.html"><span class="cn">5.5</span><span class="ct">部分積分</span></a>
+    <a href="5-6.html" class="active" aria-current="page"><span class="cn">5.6</span><span class="ct">有理関数の積分</span></a>
+    <a href="5-7.html"><span class="cn">5.7</span><span class="ct">三角関数の積分</span></a>
+    <a href="5-8.html"><span class="cn">5.8</span><span class="ct">定積分の応用</span></a>
+    <a href="5-9.html"><span class="cn">5.9</span><span class="ct">広義積分</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 L8 40 C 20 18, 38 16, 56 30 L56 54 Z" fill="currentColor" opacity=".3"/><path d="M8 40 C 20 18, 38 16, 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 54 V30 M32 54 V24 M44 54 V24" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第5章 積分 ／ 5.6節</div>
+      <h1><span class="chap-no">5.6</span>有理関数の積分：部分分数分解</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>分数の関数（有理関数）を、割り算と部分分数分解で簡単な分数の和に直せる。</li>
+      <li>係数を、係数比較・数の代入・「隠す」方法の3通りで求め、使い分けられる。</li>
+      <li>$\log$ と $\tan^{-1}$ を使って、有理関数の積分を最後まで計算できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="5-3.html">5.3節</a>の 不定積分の公式（$\log|x|$、$\tan^{-1}x$）、<a href="5-4.html">5.4節</a>の 置換積分と $\displaystyle\int\frac{f'}{f}\,dx=\log|f|$、<a href="../diff/4-6.html">4.6節</a>の $\left(\tan^{-1}x\right)'=\dfrac{1}{1+x^2}$</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      $\dfrac{x+7}{(x+2)(x-1)}$ のように、分母と分子が多項式になっている分数の関数を<b>有理関数</b>といいます。
+      このままでは公式が使えませんが、$\dfrac{-5/3}{x+2}+\dfrac{8/3}{x-1}$ のような<b>簡単な分数の和</b>に分ければ、1つずつ $\log$ で積分できます。
+      この分け方を<b>部分分数分解</b>といいます。部分分数分解は、積分だけでなく、電気回路やバネの動きを調べる「ラプラス変換」（この先の授業）でも必ず使う計算です。手順を1つずつ、ていねいに身につけましょう。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>ゴールになる4つの積分</h2>
+
+    <p>
+      部分分数分解は、最後に次の4つの形にするための作業です。まず、この4つを確かめておきます（$a$ は定数、$C$ は積分定数）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}&\text{①}\ \int\frac{dx}{x-a}=\log|x-a|+C &&\text{②}\ \int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}+C\\[6pt]&\text{③}\ \int\frac{2x}{x^2+a^2}\,dx=\log(x^2+a^2)+C &&\text{④}\ \int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa+C\quad(a\gt0)\end{aligned}$$</div>
+    <ul>
+      <li>①は $\displaystyle\int\frac{dx}{x}=\log|x|$ を右に $a$ ずらしたもの（<a href="5-4.html">5.4節</a>の1次式の置換）。</li>
+      <li>②は $(x-a)^{-2}$ と見て、$\displaystyle\int t^{-2}\,dt=-t^{-1}$ を使います。</li>
+      <li>③は分子が分母の微分 $(x^2+a^2)'=2x$ になっている $\dfrac{f'}{f}$ の形です。$x^2+a^2\gt0$ なので絶対値はいりません。</li>
+      <li>④は微分して確かめます。<a href="../diff/4-6.html">4.6節</a>の $\left(\tan^{-1}x\right)'=\dfrac{1}{1+x^2}$ と合成関数の微分から</li>
+    </ul>
+    <div class="eq-box">$$\begin{aligned}\left(\frac1a\tan^{-1}\frac xa\right)'&=\frac1a\cdot\frac{1}{1+\left(\frac xa\right)^2}\cdot\frac1a\\&=\frac{1}{a^2+x^2}\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜有理関数の積分のゴール</div>
+      <p class="key-lead key-big">分母が「1次式」「1次式の2乗」「$x^2+a^2$」の分数なら、すぐに積分できる</p>
+      $$\begin{gathered}\int\frac{dx}{x-a}=\log|x-a|+C,\qquad \int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}+C\\[4pt] \int\frac{2x}{x^2+a^2}\,dx=\log(x^2+a^2)+C,\qquad \int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa+C\end{gathered}$$
+      <ul>
+        <li>$C$ は積分定数。$a=1$ なら $\displaystyle\int\frac{dx}{x^2+1}=\tan^{-1}x+C$</li>
+      </ul>
+      <p class="key-note">どんな有理関数も、この4つの形（と多項式）の和に分けられる。分け方が部分分数分解。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>手順①：分子の次数が高ければ、まず割り算</h2>
+
+    <p>
+      分子の次数（いちばん高い $x$ の指数）が分母の次数以上のときは、まず<b>多項式の割り算</b>をします。
+      $\dfrac73=2+\dfrac13$ のように、仮分数を「整数＋真分数」に直すのと同じです。割り算の答えを「商」、残りを「余り」といい、
+    </p>
+    <div class="eq-box">$$\frac{\text{分子}}{\text{分母}}=\text{商}+\frac{\text{余り}}{\text{分母}}\qquad(\text{余りの次数は分母より低い})$$</div>
+    <p>
+      となります。<b>例1</b>　$\dfrac{x^3}{x^2-1}$：分子 $x^3$ を「分母 $\times$ 何か ＋ 余り」の形に書き直します。
+    </p>
+    <div class="eq-box">$$\begin{aligned}x^3&=x(x^2-1)+x\quad(\text{商 }x,\ \text{余り }x)\\[4pt]\frac{x^3}{x^2-1}&=\frac{x(x^2-1)+x}{x^2-1}\\&=x+\frac{x}{x^2-1}\end{aligned}$$</div>
+    <p>
+      残った $\dfrac{x}{x^2-1}$ は、あとで部分分数に分けます（答えは $\dfrac{1/2}{x-1}+\dfrac{1/2}{x+1}$。手順③で確かめます）。これを使うと
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{x^3}{x^2-1}\,dx&=\int\left(x+\frac{1}{2}\cdot\frac{1}{x-1}+\frac{1}{2}\cdot\frac{1}{x+1}\right)dx\\&=\frac{x^2}{2}+\frac12\log|x-1|+\frac12\log|x+1|+C\\&=\frac{x^2}{2}+\frac12\log|x^2-1|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      <b>例2</b>　$\dfrac{x^2+1}{x-1}$：$x^2+1$ を $x-1$ で割ると、商 $x+1$、余り $2$ です（$(x-1)(x+1)=x^2-1$ なので、あと $2$ 足りない）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac{x^2+1}{x-1}&=\frac{(x-1)(x+1)+2}{x-1}=x+1+\frac{2}{x-1}\\[4pt]\int\frac{x^2+1}{x-1}\,dx&=\frac{x^2}{2}+x+2\log|x-1|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      割り算をしないで部分分数に分けようとしても、うまくいきません。<b>「分子の次数 ＜ 分母の次数」になってから</b>、次の手順に進みます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>手順②③：分母を因数分解して、1次式ごとに分ける</h2>
+
+    <p>
+      次に分母を因数分解します。分母が $(x-a)(x-b)$（$a\neq b$）のように<b>異なる1次式の積</b>になったら、
+    </p>
+    <div class="eq-box eq-hero">$$\frac{\text{分子}}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}$$</div>
+    <p>
+      とおいて、定数 $A,\ B$ を求めます。$\dfrac{x+7}{(x+2)(x-1)}=\dfrac{A}{x+2}+\dfrac{B}{x-1}$ を例に、<b>3通りの求め方</b>を比べましょう。
+      どの方法でも、まず右辺を通分すると
+    </p>
+    <div class="eq-box">$$\frac{A}{x+2}+\frac{B}{x-1}=\frac{A(x-1)+B(x+2)}{(x+2)(x-1)}$$</div>
+    <p>なので、分子どうしが等しくなるように $A,\ B$ を決めます。</p>
+    <div class="eq-box">$$x+7=A(x-1)+B(x+2)\qquad(\text{すべての }x\text{ で成り立つ})\quad\cdots(*)$$</div>
+
+    <h3 class="h-mini">方法1：係数比較（連立方程式）</h3>
+    <p>$(*)$ の右辺を展開して、$x$ の係数と定数項をそろえます。</p>
+    <div class="eq-box">$$\begin{aligned}x+7&=(A+B)x+(-A+2B)\\[4pt]&\left\{\begin{aligned}A+B&=1\\-A+2B&=7\end{aligned}\right.\end{aligned}$$</div>
+    <p>2つの式を足すと $3B=8$ なので $B=\dfrac83$。$A=1-B=-\dfrac53$。<b>確実だが、項が増えると連立方程式が大変</b>です。</p>
+
+    <h3 class="h-mini">方法2：数を代入する</h3>
+    <p>$(*)$ はすべての $x$ で成り立つので、<b>片方の項が消える $x$</b> を代入します。</p>
+    <div class="eq-box">$$\begin{aligned}x=1\ \text{を代入}:&\quad 1+7=A\cdot0+B\cdot3 &&\Rightarrow\ B=\frac83\\[4pt] x=-2\ \text{を代入}:&\quad -2+7=A\cdot(-3)+B\cdot0 &&\Rightarrow\ A=-\frac53\end{aligned}$$</div>
+    <p>方法1と同じ答えです。連立方程式を解かずにすむので、ずっと速く求まります。</p>
+
+    <h3 class="h-mini">方法3：ヘヴィサイドの「隠す」方法</h3>
+    <p>
+      方法2をもっと速くしたのが、電気技術者ヘヴィサイドが使った方法です。<b>$A$（分母 $x+2$ の係数）を求めるときは、もとの分数の $(x+2)$ を指で隠し、残りに $x+2=0$ となる $x=-2$ を代入</b>します。
+    </p>
+    <div class="eq-box">$$\begin{aligned}A&=\left.\frac{x+7}{\cancel{(x+2)}\,(x-1)}\right|_{x=-2}=\frac{-2+7}{-2-1}=-\frac53\\[6pt] B&=\left.\frac{x+7}{(x+2)\,\cancel{(x-1)}}\right|_{x=1}=\frac{1+7}{1+2}=\frac83\end{aligned}$$</div>
+    <p>
+      なぜこれでよいのでしょうか。$\dfrac{x+7}{(x+2)(x-1)}=\dfrac{A}{x+2}+\dfrac{B}{x-1}$ の両辺に $(x+2)$ をかけると
+    </p>
+    <div class="eq-box">$$\frac{x+7}{x-1}=A+\frac{B(x+2)}{x-1}$$</div>
+    <p>
+      となります。ここで $x=-2$ とすると右辺の第2項が $0$ になり、$A$ だけが残ります。「隠す」は「$(x+2)$ をかけて消す」の省略なのです。
+      分母が<b>異なる1次式の積</b>のときは、この方法がいちばん速く、暗算でもできます。
+    </p>
+
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>方法</th><th>やること</th><th>向いているとき</th></tr></thead>
+      <tbody>
+        <tr><th>係数比較</th><td>展開して係数をそろえ、連立方程式</td><td>どんな形でも使える（最後の手段）</td></tr>
+        <tr><th>数の代入</th><td>項が消える $x$ を代入</td><td>重解や2次式があるときの残りの係数</td></tr>
+        <tr><th>隠す方法</th><td>$(x-a)$ を隠して $x=a$ を代入</td><td>異なる1次式の積（いちばん速い）</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="widget" id="w-cover">
+      <div class="widget-head">「隠す」方法と、極の近くのようす <span class="hint">分数を選ぶ／隠す因数を選ぶ／$x$ を近づける</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">分数</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><span class="lbl-sm">隠す</span><div class="chips" data-r="facs"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="分数の関数のグラフと、1つの項 A/(x−a) のグラフ。極の近くで重なる"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">隠す</span><span class="tex" data-r="cover"></span></div>
+          <div class="row"><span class="k">近づける</span><span class="tex" data-r="near"></span></div>
+          <div class="row"><span class="k">分解</span><span class="tex" data-r="dec"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      分母が $0$ になる点（$x=a$）を<b>極</b>といいます。極のすぐ近くでは、もとの関数は $\dfrac{A}{x-a}$ の1項とほとんど同じ形です（ほかの項はふつうの大きさの数にとどまるから）。
+      つまり $(x-a)\times(\text{もとの関数})$ は $x\to a$ で $A$ に近づきます。これが「隠す」方法の意味です。
+    </p>
+
+    <h3 class="h-mini">練習：3つの例を最後まで</h3>
+    <p><b>例3</b>　$\dfrac{1}{x(x+1)}=\dfrac{A}{x}+\dfrac{B}{x+1}$。隠す方法で、$A=\left.\dfrac{1}{x+1}\right|_{x=0}=1$、$B=\left.\dfrac{1}{x}\right|_{x=-1}=-1$。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{x(x+1)}&=\int\left(\frac1x-\frac{1}{x+1}\right)dx\\&=\log|x|-\log|x+1|+C\\&=\log\left|\frac{x}{x+1}\right|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例4</b>　$\dfrac{x+7}{(x+2)(x-1)}$：上で求めた $A=-\dfrac53,\ B=\dfrac83$ を使います。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{x+7}{(x+2)(x-1)}\,dx&=\int\left(-\frac53\cdot\frac{1}{x+2}+\frac83\cdot\frac{1}{x-1}\right)dx\\&=-\frac53\log|x+2|+\frac83\log|x-1|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例5</b>　$\dfrac{1}{x^2-4}$：まず因数分解 $x^2-4=(x-2)(x+2)$。隠す方法で $A=\left.\dfrac{1}{x+2}\right|_{x=2}=\dfrac14$、$B=\left.\dfrac{1}{x-2}\right|_{x=-2}=-\dfrac14$。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{x^2-4}&=\frac14\int\left(\frac{1}{x-2}-\frac{1}{x+2}\right)dx\\&=\frac14\bigl(\log|x-2|-\log|x+2|\bigr)+C\\&=\frac14\log\left|\frac{x-2}{x+2}\right|+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      手順①の残り $\dfrac{x}{(x-1)(x+1)}$ も同じです：$A=\left.\dfrac{x}{x+1}\right|_{x=1}=\dfrac12$、$B=\left.\dfrac{x}{x-1}\right|_{x=-1}=\dfrac{-1}{-2}=\dfrac12$。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜部分分数分解の基本</div>
+      <p class="key-lead key-big">分母が異なる1次式の積なら、1次式ごとの分数に分ける。係数は「隠して代入」</p>
+      $$\frac{\text{分子}}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b},\qquad A=\left.\frac{\text{分子}}{x-b}\right|_{x=a},\ \ B=\left.\frac{\text{分子}}{x-a}\right|_{x=b}$$
+      <ul>
+        <li>手順：①分子の次数が分母以上なら割り算 → ②分母を因数分解 → ③係数を決める → ④1項ずつ積分</li>
+        <li>係数の求め方は3通り：係数比較・数の代入・隠す方法。結果は必ず同じ</li>
+      </ul>
+      <p class="key-note">例：$\dfrac{1}{x(x+1)}=\dfrac1x-\dfrac1{x+1}$、$\dfrac{x+7}{(x+2)(x-1)}=\dfrac{-5/3}{x+2}+\dfrac{8/3}{x-1}$。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>手順③のつづき：重解 $(x-a)^2$ があるとき</h2>
+
+    <p>
+      分母に $(x-a)^2$ のような<b>2乗の因数</b>があるときは、$\dfrac{A}{x-a}$ と $\dfrac{B}{(x-a)^2}$ の<b>両方</b>を用意します。
+      （$C$ は積分定数に使うので、3つ目の係数は $D$ と書きます。）
+    </p>
+    <div class="eq-box eq-hero">$$\frac{\text{分子}}{x^2(x+1)}=\frac{A}{x}+\frac{B}{x^2}+\frac{D}{x+1}$$</div>
+    <p>
+      <b>なぜ両方いるの？</b>　$\dfrac{B}{x^2}+\dfrac{D}{x+1}$ だけで $\dfrac{1}{x^2(x+1)}$ を作ろうとすると、通分した分子は $B(x+1)+Dx^2$ です。
+      これが $1$ になるには、$x^2$ の係数から $D=0$、すると $B(x+1)=1$ となり、$x$ の係数 $B=0$ と定数項 $B=1$ が両立しません。
+      $\dfrac{A}{x}$（通分すると分子に $Ax(x+1)$ が加わる）を入れて、はじめて分子の $x^2,\ x,\ 1$ の係数を全部合わせられます。
+      <b>係数の数（$A,\ B,\ D$ の3個）が、分母の次数（3次）と同じ</b>になるように項を用意する、と覚えましょう。
+    </p>
+    <p><b>例6</b>　$\dfrac{1}{x^2(x+1)}$。通分して分子を比べると</p>
+    <div class="eq-box">$$1=Ax(x+1)+B(x+1)+Dx^2\qquad(\text{すべての }x)$$</div>
+    <div class="eq-box">$$\begin{aligned}x=0\ \text{を代入}:&\quad 1=B &&\Rightarrow\ B=1\\ x=-1\ \text{を代入}:&\quad 1=D &&\Rightarrow\ D=1\\ x^2\ \text{の係数をそろえる}:&\quad 0=A+D &&\Rightarrow\ A=-1\end{aligned}$$</div>
+    <p>
+      （$B$ と $D$ は隠す方法でも求まります：$B=\left.\dfrac{1}{x+1}\right|_{x=0}=1$（$x^2$ ごと隠す）、$D=\left.\dfrac{1}{x^2}\right|_{x=-1}=1$。残った $A$ だけ、代入か係数比較で求めます。）
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{x^2(x+1)}&=\int\left(-\frac1x+\frac{1}{x^2}+\frac{1}{x+1}\right)dx\\&=-\log|x|-\frac1x+\log|x+1|+C\\&=\log\left|\frac{x+1}{x}\right|-\frac1x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例7</b>　$\dfrac{x}{(x-1)^2}=\dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}$。分子を比べると $x=A(x-1)+B$。$x=1$ を代入して $B=1$、$x$ の係数から $A=1$。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{x}{(x-1)^2}\,dx&=\int\left(\frac{1}{x-1}+\frac{1}{(x-1)^2}\right)dx\\&=\log|x-1|-\frac{1}{x-1}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>（分子を $x=(x-1)+1$ と書き直しても、すぐに同じ分解が得られます。）</p>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>手順③のつづき：因数分解できない2次式があるとき</h2>
+
+    <p>
+      $x^2+2x+5$ のように、実数の範囲で因数分解できない2次式（判別式 $\lt0$）が分母に残ったら、その分の項は
+      <b>分子を1次式にした $\dfrac{Px+Q}{x^2+bx+c}$</b> にします（分母が2次なので、係数も $P,\ Q$ の2個）。
+      積分は<b>平方完成</b>して、$\log$ の部分と $\tan^{-1}$ の部分に分けます。
+    </p>
+    <p><b>例8</b>　$\displaystyle\int\frac{dx}{x^2+2x+5}$。平方完成すると $x^2+2x+5=(x+1)^2+4$、つまり $(x+1)^2+2^2$ なので、ゴールの積分④を $x+1$ で使います。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dx}{(x+1)^2+2^2}&=\frac12\tan^{-1}\frac{x+1}{2}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p><b>例9</b>　分子に $x$ があるとき：$\displaystyle\int\frac{x+3}{x^2+2x+5}\,dx$。分母の微分は $2x+2$ なので、分子を「$(2x+2)$ の何倍 ＋ 残りの数」に分けます。</p>
+    <div class="eq-box">$$\begin{aligned}x+3&=\frac12(2x+2)+2\\[4pt]\int\frac{x+3}{x^2+2x+5}\,dx&=\frac12\int\frac{2x+2}{x^2+2x+5}\,dx+2\int\frac{dx}{(x+1)^2+2^2}\\&=\frac12\log(x^2+2x+5)+2\cdot\frac12\tan^{-1}\frac{x+1}{2}+C\\&=\frac12\log(x^2+2x+5)+\tan^{-1}\frac{x+1}{2}+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>
+      <b>例10</b>（配布資料の問題）　$\displaystyle\int\frac{x+7}{(x+2)^2(x^2+1)}\,dx$。分母は $(x+2)^2$ と、因数分解できない $x^2+1$ なので
+    </p>
+    <div class="eq-box">$$\frac{x+7}{(x+2)^2(x^2+1)}=\frac{A}{x+2}+\frac{B}{(x+2)^2}+\frac{Px+Q}{x^2+1}$$</div>
+    <p>とおきます（係数4個、分母も4次）。わかる係数から1つずつ求めて、<b>引き算で残りを小さくしていく</b>のが楽です。</p>
+    <div class="eq-box">$$\begin{aligned}&B:\ (x+2)^2\ \text{を隠して}\ x=-2:\quad B=\left.\frac{x+7}{x^2+1}\right|_{x=-2}=\frac{5}{5}=1\\[6pt]&\text{もとの分数}-\frac{1}{(x+2)^2}=\frac{(x+7)-(x^2+1)}{(x+2)^2(x^2+1)}=\frac{-(x+2)(x-3)}{(x+2)^2(x^2+1)}=\frac{3-x}{(x+2)(x^2+1)}\\[6pt]&A:\ (x+2)\ \text{を隠して}\ x=-2:\quad A=\left.\frac{3-x}{x^2+1}\right|_{x=-2}=\frac{5}{5}=1\\[6pt]&\frac{3-x}{(x+2)(x^2+1)}-\frac{1}{x+2}=\frac{(3-x)-(x^2+1)}{(x+2)(x^2+1)}=\frac{-(x+2)(x-1)}{(x+2)(x^2+1)}=\frac{1-x}{x^2+1}\end{aligned}$$</div>
+    <p>よって $P=-1,\ Q=1$ で、</p>
+    <div class="eq-box">$$\frac{x+7}{(x+2)^2(x^2+1)}=\frac{1}{x+2}+\frac{1}{(x+2)^2}+\frac{1-x}{x^2+1}$$</div>
+    <p>（検算：$x=0$ を入れると、左辺 $\dfrac{7}{4}$、右辺 $\dfrac12+\dfrac14+1=\dfrac74$。）最後の項は $\dfrac{1}{x^2+1}-\dfrac12\cdot\dfrac{2x}{x^2+1}$ と分けて積分します。</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{x+7}{(x+2)^2(x^2+1)}\,dx&=\int\left(\frac{1}{x+2}+\frac{1}{(x+2)^2}+\frac{1}{x^2+1}-\frac12\cdot\frac{2x}{x^2+1}\right)dx\\&=\log|x+2|-\frac{1}{x+2}+\tan^{-1}x-\frac12\log(x^2+1)+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+
+    <div class="key"><div class="key-ttl">覚える｜重解と2次式の分け方</div>
+      <p class="key-lead key-big">2乗の因数には2つの項、因数分解できない2次式には「1次式／2次式」の項</p>
+      $$\frac{\text{分子}}{(x-a)^2(x^2+bx+c)}=\frac{A}{x-a}+\frac{B}{(x-a)^2}+\frac{Px+Q}{x^2+bx+c}$$
+      <ul>
+        <li>係数の個数 ＝ 分母の次数。わかる係数（隠して求まるもの）から求め、引き算で残りを小さくする</li>
+        <li>$\dfrac{Px+Q}{x^2+bx+c}$ は、分子を「分母の微分の何倍 ＋ 数」に分けて $\log$ と $\tan^{-1}$（平方完成）に</li>
+      </ul>
+      <p class="key-note">例：$\displaystyle\int\frac{dx}{x^2+2x+5}=\frac12\tan^{-1}\frac{x+1}{2}+C$（$C$ は積分定数）。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(6)</span>まとめ：有理関数は必ず積分できる</h2>
+
+    <p>分母の因数ごとに、次の項を用意します。</p>
+    <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
+      <thead><tr><th>分母の因数</th><th>用意する項</th><th>積分すると</th></tr></thead>
+      <tbody>
+        <tr><td>$x-a$</td><td>$\dfrac{A}{x-a}$</td><td>$A\log|x-a|$</td></tr>
+        <tr><td>$(x-a)^2$</td><td>$\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$</td><td>$A\log|x-a|-\dfrac{B}{x-a}$</td></tr>
+        <tr><td>$(x-a)^3$</td><td>$\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}+\dfrac{D}{(x-a)^3}$</td><td>$\cdots-\dfrac{D}{2(x-a)^2}$</td></tr>
+        <tr><td>$x^2+bx+c$（因数分解できない）</td><td>$\dfrac{Px+Q}{x^2+bx+c}$</td><td>$\log(x^2+bx+c)$ と $\tan^{-1}$</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      実数の係数の多項式は、必ず「1次式」と「因数分解できない2次式」の積に分けられることが知られています（代数学の基本定理）。
+      そのため、<b>どんな有理関数の積分も、多項式・有理関数・$\log$・$\tan^{-1}$ を組み合わせて必ず書けます</b>。
+      これが、この節のはじめの問い「分数の関数は必ず積分できる？」の答えです（ただし、分母の因数分解が難しいときは計算が大変になります）。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(7)</span>直感的な意味：グラフは双曲線の足し算</h2>
+
+    <p>
+      $\dfrac{A}{x-p}$ のグラフは、$y=\dfrac1x$ を右に $p$ ずらして縦に $A$ 倍した<b>双曲線</b>です。
+      部分分数分解は、「複雑な分数の関数のグラフが、簡単な双曲線を何枚か重ねて（足して）できている」ことを表しています。
+      下の図で、項を1つずつ表示して足していくと、点線の合計がもとの関数（太い青）にぴったり重なります。
+    </p>
+
+    <div class="widget" id="w-sum">
+      <div class="widget-head">分数の関数 ＝ 双曲線の足し算 <span class="hint">関数を選ぶ／項をオン・オフ／$x$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
+        <div class="btn-row"><span class="lbl-sm">項</span><div class="chips" data-r="terms"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="もとの関数のグラフ（太い青）と、分解した項のグラフ、その合計（点線）"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">分解</span><span class="tex" data-r="dec"></span></div>
+          <div class="row"><span class="k">値の足し算</span><span class="tex" data-r="val"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      極（分母が $0$ になる点）では、グラフが $+\infty$ と $-\infty$ に<b>飛び</b>ます。その飛び方を決めているのが、その極をもつ項 $\dfrac{A}{x-p}$ です。
+      $A\gt0$ なら左で $-\infty$・右で $+\infty$、$A\lt0$ ならその逆。$\dfrac{B}{(x-p)^2}$ の項があると、左右どちらでも同じ向きに飛びます。
+      そして積分すると、1枚1枚の双曲線が $\log|x-p|$ や $-\dfrac{1}{x-p}$ になります。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(8)</span>現実の応用：ラプラス変換と望遠鏡和</h2>
+
+    <h3 class="h-mini">ラプラス変換（予告）</h3>
+    <p>
+      電気回路やバネの動きは「微分方程式」で表されます。工学では<b>ラプラス変換</b>という道具で、微分方程式を $s$ の分数の式（有理関数）の計算に直して解きます。
+      たとえば、コンデンサーを充電する回路を計算すると、最後に
+    </p>
+    <div class="eq-box">$$\frac{1}{s(s+1)}=\frac1s-\frac{1}{s+1}$$</div>
+    <p>
+      という部分分数分解が出てきます。「$\dfrac1s$ は $1$、$\dfrac{1}{s+1}$ は $e^{-t}$ に戻す」という対応表を使うと、答えは電圧 $1-e^{-t}$（だんだん $1$ に近づく充電のカーブ）とわかります。
+      <b>部分分数に分けておけば、1項ずつ表を引くだけ</b>で元に戻せるのです。くわしくは、この先の授業で学びます。
+    </p>
+
+    <h3 class="h-mini">望遠鏡和：無限に足しても $1$</h3>
+    <p>
+      $\dfrac{1}{k(k+1)}=\dfrac1k-\dfrac{1}{k+1}$ を使うと、和が次々に打ち消し合います（伸ばした望遠鏡がたたまれる様子に似ているので、<b>望遠鏡和</b>といいます）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\sum_{k=1}^{n}\frac{1}{k(k+1)}&=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac{1}{n+1}\right)\\&=1-\frac{1}{n+1}\ \longrightarrow\ 1\quad(n\to\infty)\end{aligned}$$</div>
+
+    <div class="widget" id="w-tele">
+      <div class="widget-head">$\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\frac{1}{3\cdot4}+\cdots$ を長さ $1$ の棒に並べる <span class="hint">項の数 $n$ を変える</span></div>
+      <div class="stage"><canvas aria-label="長さ1の棒を、1/2, 1/6, 1/12, … の長さの区間で左から埋めていく図"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">打ち消し</span><span class="tex" data-r="tel"></span></div>
+          <div class="row"><span class="k">和</span><span class="tex big" data-r="sum"></span></div>
+        </div>
+      </div>
+    </div>
+    <p>
+      $k$ 番目の項 $\dfrac{1}{k(k+1)}$ は、棒の上の $1-\dfrac1k$ から $1-\dfrac{1}{k+1}$ までの長さです。何本足しても棒の右端 $1$ には届かず、残りは $\dfrac{1}{n+1}$。
+      部分分数分解は「打ち消し合いを見つける道具」でもあります。
+    </p>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>ゴールの積分</th><td>$\displaystyle\int\frac{dx}{x-a}=\log|x-a|$、$\displaystyle\int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}$、$\displaystyle\int\frac{dx}{x^2+a^2}=\frac1a\tan^{-1}\frac xa$（$+C$、$C$ は積分定数）</td></tr>
+        <tr><th>手順</th><td>①割り算（分子の次数 $\geqq$ 分母の次数のとき）②分母の因数分解 ③係数を決める ④1項ずつ積分</td></tr>
+        <tr><th>係数の求め方</th><td>係数比較・数の代入・隠す方法（$(x-a)$ を隠して $x=a$ を代入）</td></tr>
+        <tr><th>用意する項</th><td>$x-a\to\dfrac{A}{x-a}$、$(x-a)^2\to\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}$、$x^2+bx+c\to\dfrac{Px+Q}{x^2+bx+c}$</td></tr>
+        <tr><th>意味と応用</th><td>グラフは双曲線 $\dfrac{A}{x-p}$ の足し算。ラプラス変換で元に戻す計算、望遠鏡和 $\displaystyle\sum_{k=1}^{\infty}\frac{1}{k(k+1)}=1$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(9)</span>チャレンジ：分解せよ</h2>
+
+    <p>
+      出てきた分数を部分分数に分解して、係数を入力しましょう（$-\dfrac53$ なら <code>-5/3</code> のように分数で入力できます）。
+      「▶ 判定」を押すと、入力した係数の和のグラフ（赤い点線）がもとの関数（青）と重なるか確かめられます。
+      1回目で正解なら★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget" id="w-game-pf">
+      <div class="widget-head">分解せよ <span class="game-total" data-r="total"></span><span class="hint">係数を入力して「▶ 判定」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="pf-q" data-r="q"></div>
+      <div class="pf-inputs" data-r="inputs"></div>
+      <div class="stage"><canvas aria-label="問題の関数（青）と、入力した係数でつくった関数（赤い点線）のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>部分分数に分解して、不定積分を求めよ。<br>
+        (1) $\displaystyle\int\frac{dx}{(x-1)(x+2)}$　(2) $\displaystyle\int\frac{x+5}{x^2+x-2}\,dx$</li>
+      <li>割り算をしてから、不定積分 $\displaystyle\int\frac{2x^2+3}{x^2-1}\,dx$ を求めよ。</li>
+      <li>$$\frac{x+2}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{D}{(x-1)^2}$$ となる定数 $A,\ B,\ D$ を求め、$\displaystyle\int\frac{x+2}{x(x-1)^2}\,dx$ を求めよ。</li>
+      <li>平方完成を使って、不定積分を求めよ。<br>
+        (1) $\displaystyle\int\frac{dx}{x^2+4x+13}$　(2) $\displaystyle\int\frac{2x+1}{x^2+2x+2}\,dx$</li>
+      <li>(1) 定積分 $\displaystyle\int_1^2\frac{dx}{x(x+1)}$ を求めよ。<br>
+        (2) $\dfrac{1}{k(k+2)}$ を部分分数に分解し、無限の和 $\displaystyle\sum_{k=1}^{\infty}\frac{1}{k(k+2)}$ を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $\dfrac{1}{(x-1)(x+2)}=\dfrac{A}{x-1}+\dfrac{B}{x+2}$。隠す方法で<br>
+          $A=\left.\dfrac{1}{x+2}\right|_{x=1}=\dfrac13$、$B=\left.\dfrac{1}{x-1}\right|_{x=-2}=-\dfrac13$<br>
+          $\displaystyle\int\frac{dx}{(x-1)(x+2)}=\frac13\int\left(\frac{1}{x-1}-\frac{1}{x+2}\right)dx$<br>
+          $=\dfrac13\bigl(\log|x-1|-\log|x+2|\bigr)+C=\dfrac13\log\left|\dfrac{x-1}{x+2}\right|+C$（$C$ は積分定数）<br>
+          (2) $x^2+x-2=(x-1)(x+2)$。$\dfrac{x+5}{(x-1)(x+2)}=\dfrac{A}{x-1}+\dfrac{B}{x+2}$ として<br>
+          $A=\left.\dfrac{x+5}{x+2}\right|_{x=1}=\dfrac63=2$、$B=\left.\dfrac{x+5}{x-1}\right|_{x=-2}=\dfrac{3}{-3}=-1$<br>
+          $\displaystyle\int\frac{x+5}{x^2+x-2}\,dx=\int\left(\frac{2}{x-1}-\frac{1}{x+2}\right)dx$<br>
+          $=2\log|x-1|-\log|x+2|+C$（$C$ は積分定数）</li>
+        <li>分子と分母が同じ2次なので割り算：$2x^2+3=2(x^2-1)+5$ より<br>
+          $\dfrac{2x^2+3}{x^2-1}=2+\dfrac{5}{x^2-1}=2+\dfrac{5}{(x-1)(x+1)}$<br>
+          隠す方法で $\dfrac{5}{(x-1)(x+1)}=\dfrac{5/2}{x-1}-\dfrac{5/2}{x+1}$（$\left.\frac{5}{x+1}\right|_{x=1}=\frac52$、$\left.\frac{5}{x-1}\right|_{x=-1}=-\frac52$）<br>
+          $\displaystyle\int\frac{2x^2+3}{x^2-1}\,dx=\int\left(2+\frac52\cdot\frac{1}{x-1}-\frac52\cdot\frac{1}{x+1}\right)dx$<br>
+          $=2x+\dfrac52\log|x-1|-\dfrac52\log|x+1|+C=2x+\dfrac52\log\left|\dfrac{x-1}{x+1}\right|+C$（$C$ は積分定数）</li>
+        <li>分子を比べると $x+2=A(x-1)^2+Bx(x-1)+Dx$（すべての $x$）。<br>
+          $x=0$ を代入：$2=A$ より $A=2$<br>
+          $x=1$ を代入：$3=D$ より $D=3$<br>
+          $x^2$ の係数：$0=A+B$ より $B=-2$<br>
+          （検算 $x=2$：左辺 $\dfrac{4}{2\cdot1}=2$、右辺 $\dfrac22-\dfrac21+\dfrac31=2$）<br>
+          $\displaystyle\int\frac{x+2}{x(x-1)^2}\,dx=\int\left(\frac2x-\frac{2}{x-1}+\frac{3}{(x-1)^2}\right)dx$<br>
+          $=2\log|x|-2\log|x-1|-\dfrac{3}{x-1}+C$（$C$ は積分定数）</li>
+        <li>(1) $x^2+4x+13=(x+2)^2+9=(x+2)^2+3^2$ より<br>
+          $\displaystyle\int\frac{dx}{(x+2)^2+3^2}=\frac13\tan^{-1}\frac{x+2}{3}+C$（$C$ は積分定数）<br>
+          (2) 分母の微分は $2x+2$。$2x+1=(2x+2)-1$、$x^2+2x+2=(x+1)^2+1$ より<br>
+          $\displaystyle\int\frac{2x+1}{x^2+2x+2}\,dx=\int\frac{2x+2}{x^2+2x+2}\,dx-\int\frac{dx}{(x+1)^2+1}$<br>
+          $=\log(x^2+2x+2)-\tan^{-1}(x+1)+C$（$C$ は積分定数）</li>
+        <li>(1) $\dfrac{1}{x(x+1)}=\dfrac1x-\dfrac{1}{x+1}$ より<br>
+          $\displaystyle\int_1^2\frac{dx}{x(x+1)}=\Bigl[\log x-\log(x+1)\Bigr]_1^2$<br>
+          $=(\log2-\log3)-(\log1-\log2)=2\log2-\log3=\log\dfrac43$<br>
+          (2) 隠す方法で $\dfrac{1}{k(k+2)}=\dfrac12\left(\dfrac1k-\dfrac{1}{k+2}\right)$。和を書き並べると<br>
+          $\displaystyle\sum_{k=1}^{n}\frac{1}{k(k+2)}=\frac12\left\{\left(1-\frac13\right)+\left(\frac12-\frac14\right)+\left(\frac13-\frac15\right)+\cdots+\left(\frac1n-\frac{1}{n+2}\right)\right\}$<br>
+          $=\dfrac12\left(1+\dfrac12-\dfrac{1}{n+1}-\dfrac{1}{n+2}\right)$（$-\frac13$ と $+\frac13$ のように、2つ離れた項が打ち消し合う）<br>
+          $n\to\infty$ で $\dfrac12\cdot\dfrac32=\dfrac34$</li>
+      </ol>
+    </details>
+  </section>
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="5-5.html"><span class="dir">← 前の節</span><span class="nm">5.5 部分積分</span></a>
+    <a class="next" href="5-7.html"><span class="dir">次の節 →</span><span class="nm">5.7 三角関数の積分</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612020044"></script>
+<script src="../assets/plot.js?v=202612020044"></script>
+<script src="../assets/game.js?v=202612020044"></script>
+<script src="../diff/js/diff-common.js?v=202612020044"></script>
+<script src="js/int-common.js?v=202612020044"></script>
+<script src="js/5-6.js?v=202612020044"></script>
+</body>
+</html>
