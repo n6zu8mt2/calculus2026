@@ -206,7 +206,7 @@
     plot.draw = function (g) {
       const c = g.c, p = P(), cd = Cd();
       g.grid({ step: 1, stepY: 1, xlabel: 'x', ylabel: 'y' });
-      D.curve(g, cd.F, { color: c.violet, width: 1.8, alpha: 0.45 });
+      D.curve(g, cd.F, { color: c.violet, width: 2.2, alpha: 0.75 });
       D.curve(g, p.f, { color: c.primary, width: 3 });
       const n = 22;
       for (let i = 0; i <= n; i++) {
@@ -291,7 +291,7 @@
     const bStart = el('button', 'btn primary', 'スタート'), bNext = el('button', 'btn', '次のステージへ →');
     [bStart, bNext].forEach((b) => { b.type = 'button'; row.append(b); });
     ctl.append(row);
-    const note = el('p', 'note-txt', 'グラフの青は問題の関数 f、答えると紫で原始関数 F（C = 0）のグラフが出ます。F の傾きが f の高さになっているか見比べよう。');
+    const note = el('p', 'note-txt', 'グラフの青は問題の関数 f、答えるとオレンジで原始関数 F（C = 0）のグラフが出ます。F の傾きが f の高さになっているか見比べよう。');
     note.style.margin = '10px 0 0';
     ctl.append(note);
     const box = R(root, 'ans'), qBox = R(root, 'q');
@@ -354,7 +354,7 @@
       st.reveal = true;
       btns.forEach((x) => { x.disabled = true; if (x._ok) x.classList.add('ok'); });
       if (b._ok) { st.score++; st.wait = 0.5; game.result('○ 正解！', 'hit'); }
-      else { st.miss++; b.classList.add('ng'); st.wait = 1.4; game.result('× 緑のボタンが正解。紫の原始関数の傾きが、青の高さになっているか確かめよう', 'miss'); }
+      else { st.miss++; b.classList.add('ng'); st.wait = 1.4; game.result('× 緑のボタンが正解。オレンジの原始関数の傾きが、青の高さになっているか確かめよう', 'miss'); }
       if (!timed()) st.i++;
       showProg(); plot.invalidate();
     }

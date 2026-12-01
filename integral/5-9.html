@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020044"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020044">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
-<link rel="stylesheet" href="css/int.css?v=202612020044">
-<link rel="stylesheet" href="css/5-9.css?v=202612020044">
+<script src="../assets/mathjax.js?v=202612020147"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020147">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
+<link rel="stylesheet" href="css/int.css?v=202612020147">
+<link rel="stylesheet" href="css/5-9.css?v=202612020147">
 </head>
 <body class="chapter ch9 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -72,10 +72,12 @@
 
     <p><b>例1</b>　$\displaystyle\int_1^\infty\frac{dx}{x^2}$</p>
     <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x^2}&=\int_1^bx^{-2}\,dx=\Bigl[-\frac1x\Bigr]_1^b\\&=-\frac1b-(-1)=1-\frac1b\\\int_1^\infty\frac{dx}{x^2}&=\lim_{b\to\infty}\left(1-\frac1b\right)=1\qquad(\text{収束})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-x2"></div>
     <p><b>例2</b>　$\displaystyle\int_1^\infty\frac{dx}{x}$</p>
     <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x}&=\Bigl[\log x\Bigr]_1^b=\log b-\log1=\log b\\\int_1^\infty\frac{dx}{x}&=\lim_{b\to\infty}\log b=\infty\qquad(\text{発散})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-x1"></div>
     <p>
-      $\dfrac1x$ と $\dfrac1{x^2}$ はどちらも $x\to\infty$ で $0$ に近づくのに、結果はまったく違います。$\dfrac1{x^2}$ の方が<b>速く</b> $0$ に近づくからです（下の図で比べます）。
+      $\dfrac1x$ と $\dfrac1{x^2}$ はどちらも $x\to\infty$ で $0$ に近づくのに、結果はまったく違います。$\dfrac1{x^2}$ の方が<b>速く</b> $0$ に近づくからです（<a href="#w-compare">(3) の図</a>で並べて比べます）。
     </p>
     <p><b>例3</b>　$\displaystyle\int_1^\infty\frac{dx}{x^a}$（$a\neq1$）</p>
     <div class="eq-box">$$\begin{aligned}\int_1^b\frac{dx}{x^a}&=\int_1^bx^{-a}\,dx=\Bigl[\frac{x^{1-a}}{1-a}\Bigr]_1^b=\frac{b^{1-a}-1}{1-a}\end{aligned}$$</div>
@@ -85,15 +87,18 @@
       <li>$a=1$ のとき：例2 より発散</li>
     </ul>
     <p>たとえば $\displaystyle\int_1^\infty\frac{dx}{x^3}=\frac1{3-1}=\frac12$、$\displaystyle\int_1^\infty\frac{dx}{\sqrt x}$（$a=\frac12$）は発散です。</p>
+    <div class="widget lim-w" id="w-lim-xa"></div>
 
     <p><b>例4</b>　$\displaystyle\int_0^\infty e^{-x}\,dx$</p>
     <div class="eq-box">$$\begin{aligned}\int_0^be^{-x}\,dx&=\Bigl[-e^{-x}\Bigr]_0^b=-e^{-b}-(-e^0)=1-e^{-b}\\\int_0^\infty e^{-x}\,dx&=\lim_{b\to\infty}\left(1-e^{-b}\right)=1\qquad(\text{収束})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-exp"></div>
     <p><b>例5</b>　$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}$　（両側が無限大なら、両側それぞれで極限をとる）</p>
     <div class="eq-box">$$\begin{aligned}\int_{-c}^b\frac{dx}{1+x^2}&=\Bigl[\tan^{-1}x\Bigr]_{-c}^b=\tan^{-1}b-\tan^{-1}(-c)\\\int_{-\infty}^\infty\frac{dx}{1+x^2}&=\lim_{b\to\infty}\tan^{-1}b-\lim_{c\to\infty}\tan^{-1}(-c)\\&=\frac\pi2-\left(-\frac\pi2\right)=\pi\qquad(\text{収束})\end{aligned}$$</div>
     <p>
       $\tan^{-1}x$ のグラフは、$x\to\infty$ で $\dfrac\pi2$、$x\to-\infty$ で $-\dfrac\pi2$ に近づきます（<a href="../diff/4-6.html">4.6節</a>）。
       無限に広がる山 $y=\dfrac1{1+x^2}$ の下の面積は、ちょうど $\pi$ です。
     </p>
+    <div class="widget lim-w" id="w-lim-atan"></div>
 
     <h2 class="h-sub"><span class="tag">(2)</span>関数が無限大になる端の広義積分</h2>
 
@@ -103,8 +108,10 @@
     <div class="eq-box eq-hero">$$\int_0^1f(x)\,dx=\lim_{\varepsilon\to+0}\int_\varepsilon^1f(x)\,dx$$</div>
     <p><b>例6</b>　$\displaystyle\int_0^1\frac{dx}{\sqrt x}$</p>
     <div class="eq-box">$$\begin{aligned}\int_\varepsilon^1\frac{dx}{\sqrt x}&=\int_\varepsilon^1x^{-\frac12}\,dx=\Bigl[2\sqrt x\Bigr]_\varepsilon^1=2-2\sqrt\varepsilon\\\int_0^1\frac{dx}{\sqrt x}&=\lim_{\varepsilon\to+0}\left(2-2\sqrt\varepsilon\right)=2\qquad(\text{収束})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-sqrt0"></div>
     <p><b>例7</b>　$\displaystyle\int_0^1\frac{dx}{x}$</p>
     <div class="eq-box">$$\begin{aligned}\int_\varepsilon^1\frac{dx}{x}&=\Bigl[\log x\Bigr]_\varepsilon^1=0-\log\varepsilon=-\log\varepsilon\\\int_0^1\frac{dx}{x}&=\lim_{\varepsilon\to+0}(-\log\varepsilon)=\infty\qquad(\text{発散})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-inv0"></div>
     <p><b>例8</b>　$\displaystyle\int_0^1\frac{dx}{x^a}$（$a\neq1$）</p>
     <div class="eq-box">$$\int_\varepsilon^1\frac{dx}{x^a}=\Bigl[\frac{x^{1-a}}{1-a}\Bigr]_\varepsilon^1=\frac{1-\varepsilon^{1-a}}{1-a}$$</div>
     <ul>
@@ -112,9 +119,11 @@
       <li>$a\gt1$ のとき：$\varepsilon^{1-a}=\dfrac1{\varepsilon^{a-1}}\to\infty$。発散（$a=1$ も例7 より発散）</li>
     </ul>
     <p>$\infty$ の側とは<b>逆</b>で、$0$ の側では $a$ が<b>小さい</b>（グラフの伸び方がゆるやかな）ときに収束します。</p>
+    <div class="widget lim-w" id="w-lim-xa0"></div>
 
     <p><b>例9</b>　$\displaystyle\int_1^2\frac{dx}{\sqrt{x-1}}$　（$x=1$ で分母が $0$）</p>
     <div class="eq-box">$$\begin{aligned}\int_{1+\varepsilon}^2\frac{dx}{\sqrt{x-1}}&=\int_{1+\varepsilon}^2(x-1)^{-\frac12}\,dx=\Bigl[2\sqrt{x-1}\Bigr]_{1+\varepsilon}^2\\&=2\sqrt1-2\sqrt\varepsilon=2-2\sqrt\varepsilon\\\int_1^2\frac{dx}{\sqrt{x-1}}&=\lim_{\varepsilon\to+0}\left(2-2\sqrt\varepsilon\right)=2\qquad(\text{収束})\end{aligned}$$</div>
+    <div class="widget lim-w" id="w-lim-sqrtx1"></div>
 
     <h3 class="h-mini">注意：途中で無限大になる関数は、そのまま計算してはいけない</h3>
     <p>
@@ -170,14 +179,14 @@
     </p>
 
     <div class="widget" id="w-power">
-      <div class="widget-head">$y=\dfrac1{x^a}$ の $a$ を変える <span class="hint">$a$ を動かして、両側の面積が有限か無限か見る</span></div>
+      <div class="widget-head">$y=\dfrac1{x^a}$ の $a$ を変える <span class="hint">$a$ でグラフの形を変える／$\varepsilon$ と $b$ で両側の端を動かす</span></div>
       <div class="panel" style="padding-bottom:0"><div class="chips" data-r="pre"></div></div>
       <div class="stage"><canvas aria-label="y = 1/x^a のグラフと、0 から 1、1 から無限大の面積"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
-          <div class="row"><span class="k">$0$ から $1$</span><span class="tex" data-r="left"></span></div>
-          <div class="row"><span class="k">$1$ から $\infty$</span><span class="tex" data-r="right"></span></div>
+          <div class="row"><span class="k">$0\lt x\leqq1$ 側</span><span class="tex" data-r="left"></span></div>
+          <div class="row"><span class="k">$1\leqq x$ 側</span><span class="tex" data-r="right"></span></div>
           <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
         </div>
       </div>
@@ -327,11 +336,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020044"></script>
-<script src="../assets/plot.js?v=202612020044"></script>
-<script src="../assets/game.js?v=202612020044"></script>
-<script src="../diff/js/diff-common.js?v=202612020044"></script>
-<script src="js/int-common.js?v=202612020044"></script>
-<script src="js/5-9.js?v=202612020044"></script>
+<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/plot.js?v=202612020147"></script>
+<script src="../assets/game.js?v=202612020147"></script>
+<script src="../diff/js/diff-common.js?v=202612020147"></script>
+<script src="js/int-common.js?v=202612020147"></script>
+<script src="js/5-9.js?v=202612020147"></script>
 </body>
 </html>

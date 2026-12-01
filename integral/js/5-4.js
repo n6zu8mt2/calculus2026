@@ -81,7 +81,7 @@
       const m = D.d1(e.F, x), y = e.F(x), w = (g.xmax - g.xmin) * 0.12;
       g.line(x - w, y - m * w, x + w, y + m * w, { color: c.teal, width: 2.5 });
       g.dot(x, y, { r: 6, color: c.teal });
-      g.texPx('\\violet{y=F(x)}', 8, 8, { align: 'left', valign: 'top', size: 14 });
+      g.texPx('\\violet{y=F(x)}', 8, 8, { align: 'left', valign: 'top', size: 16 });
       g.texPx('\\teal{\\text{接線の傾き }' + fm(m, 3) + '}', g.w - 8, 8, { align: 'right', valign: 'top', size: 14 });
     };
     pf.draw = function (g) {
@@ -90,7 +90,7 @@
       D.curve(g, e.f, { x0: e.a, x1: e.b, color: c.primary, width: 3 });
       g.line(x, 0, x, e.f(x), { color: c.teal, width: 2, dash: [4, 4] });
       g.dot(x, e.f(x), { r: 6, color: c.primary });
-      g.texPx('\\blue{y=f(x)}', 8, 8, { align: 'left', valign: 'top', size: 14 });
+      g.texPx('\\blue{y=f(x)}', 8, 8, { align: 'left', valign: 'top', size: 16 });
       g.texPx('\\blue{\\text{高さ }' + fm(e.f(x), 3) + '}', g.w - 8, 8, { align: 'right', valign: 'top', size: 14 });
     };
     update();
@@ -185,32 +185,34 @@
       const c = g.c;
       for (let i = 0; i < xs.length - 1; i++) {
         if (i === sel) I.fill(g, f, xs[i], xs[i + 1], { alpha: 0.42, color: col });
-        g.line(xs[i], 0, xs[i], f(xs[i]), { color: col, width: 1, alpha: 0.55 });
+        g.line(xs[i], 0, xs[i], f(xs[i]), { color: col, width: 1.6, alpha: 0.85 });
       }
-      const L2 = xs.length - 1; g.line(xs[L2], 0, xs[L2], f(xs[L2]), { color: col, width: 1, alpha: 0.55 });
-      xs.forEach((x) => g.line(x, -(g.ymax - g.ymin) * 0.02, x, (g.ymax - g.ymin) * 0.02, { color: c.text, width: 1.5 }));
+      const L2 = xs.length - 1; g.line(xs[L2], 0, xs[L2], f(xs[L2]), { color: col, width: 1.6, alpha: 0.85 });
+      xs.forEach((x) => g.line(x, -(g.ymax - g.ymin) * 0.03, x, (g.ymax - g.ymin) * 0.03, { color: col, width: 2.5 }));
     }
     p1.draw = function (g) {
       const c = g.c, e = E(), n = st.n, xs = [];
       for (let i = 0; i <= n; i++) xs.push(e.a + (e.b - e.a) * i / n);
-      g.grid({ step: 0.5, stepY: niceStep(g.ymax - g.ymin, 4), xlabel: 'x', ylabel: '' });
+      g.grid({ step: 0.5, stepY: niceStep(g.ymax - g.ymin, 4), xlabel: '', ylabel: '' });
+      g.texPx('x', g.w - 8, g.Y(0) - 6, { align: 'right', valign: 'bottom', size: 18, color: c.text });
       I.fill(g, e.h, e.a, e.b, { alpha: 0.12 });
       drawStrips(g, e.h, xs, st.j - 1, c.accent);
       D.curve(g, e.h, { x0: e.a, x1: e.b, color: c.primary, width: 3 });
-      g.texPx('\\blue{' + e.ht + '}', g.X(e.a) + 10, 30, { align: 'left', valign: 'top', size: 14 });
+      g.texPx('\\blue{' + e.ht + '}', g.X(e.a) + 10, 30, { align: 'left', valign: 'top', size: 16 });
       const s = strip();
-      g.tex('\\red{dx}', (s.x0 + s.x1) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 13 });
+      g.tex('\\red{dx}', (s.x0 + s.x1) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 16 });
     };
     p2.draw = function (g) {
       const c = g.c, e = E(), n = st.n, ts = [];
       for (let i = 0; i <= n; i++) ts.push(e.g(e.a + (e.b - e.a) * i / n));
-      g.grid({ step: 0.5, stepY: niceStep(g.ymax - g.ymin, 4), xlabel: 't', ylabel: '' });
+      g.grid({ step: 0.5, stepY: niceStep(g.ymax - g.ymin, 4), xlabel: '', ylabel: '' });
+      g.texPx('\\amber{t}', g.w - 8, g.Y(0) - 6, { align: 'right', valign: 'bottom', size: 18 });
       I.fill(g, e.f, e.ta, e.tb, { alpha: 0.12 });
       drawStrips(g, e.f, ts, st.j - 1, c.amber);
       D.curve(g, e.f, { x0: e.ta, x1: e.tb, color: c.primary, width: 3 });
-      g.texPx('\\blue{' + e.ft + '}', g.X(e.ta) + 10, 30, { align: 'left', valign: 'top', size: 14 });
+      g.texPx('\\blue{' + e.ft + '}', g.X(e.ta) + 10, 30, { align: 'left', valign: 'top', size: 16 });
       const s = strip();
-      g.tex('d\\amber{t}', (e.g(s.x0) + e.g(s.x1)) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 13 });
+      g.tex('\\amber{dt}', (e.g(s.x0) + e.g(s.x1)) / 2, 0, { align: 'center', valign: 'top', dy: 17, size: 16 });
     };
     update();
   }
@@ -385,7 +387,7 @@
       D.curve(g, S.f, { x0: S.a, x1: S.b, color: c.primary, width: 3 });
       g.texPx('\\blue{y=\\text{積分する関数}}', 8, 8, { align: 'left', valign: 'top', size: 13 });
       if (st.done) {
-        D.curve(g, S.F, { x0: S.a, x1: S.b, color: c.violet, width: 3 });
+        D.curve(g, S.F, { x0: S.a, x1: S.b, color: c.violet, width: 3.5 });
         g.texPx('\\violet{y=' + S.Ft + '}', 8, 30, { align: 'left', valign: 'top', size: 14 });
       }
       conf.draw(g);

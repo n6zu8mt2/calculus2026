@@ -1,15 +1,19 @@
 /* 5.5節だけのスタイル */
-#w-check .panel.two, #w-table .panel.two, #w-pieces .panel.two, #w-fourier .panel.two { grid-template-columns: minmax(0, 1fr); }
+#w-table .panel.two, #w-pieces .panel.two, #w-fourier .panel.two { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) {
-  #w-check .readout .row, #w-table .readout .row, #w-pieces .readout .row, #w-fourier .readout .row { flex-wrap: wrap; row-gap: 2px; }
-  #w-check .readout .row > .tex, #w-table .readout .row > .tex, #w-pieces .readout .row > .tex, #w-fourier .readout .row > .tex,
+  #w-table .readout .row, #w-pieces .readout .row, #w-fourier .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  #w-table .readout .row > .tex, #w-pieces .readout .row > .tex, #w-fourier .readout .row > .tex,
   #w-table .readout .row > .note-txt { flex-basis: 100%; }
 }
-/* 表で部分積分 */
-table.pi-tab { margin: 0 auto; }
-table.pi-tab th, table.pi-tab td { text-align: center; min-width: 4.5em; height: 2.4em; }
-table.pi-tab td.pi-on { background: color-mix(in srgb, var(--primary) 10%, transparent); }
-table.pi-tab td.pi-cur { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 700; }
+/* 選び方の表 */
+table.pi-choose th, table.pi-choose td { white-space: normal; vertical-align: middle; }
+table.pi-choose td.pi-cm { font-size: 13.5px; color: var(--muted); min-width: 10em; }
+/* 瞬間部分積分の例の表 */
+.pi-big { overflow-x: auto; margin: 10px 0 14px; }
+table.pi-tab { margin: 0 auto; font-size: 18px; }
+table.pi-tab th { font-size: 14px; }
+table.pi-tab th, table.pi-tab td { text-align: center; min-width: 4.2em; height: 2.6em; }
+table.pi-tab td.pi-ar { min-width: 1.6em; font-size: 24px; color: var(--teal); font-weight: 800; }
 /* チャレンジ：どちらを微分する？ */
 #w-game-parts .pi-pick { padding-bottom: 4px; }
 #w-game-parts .ta-ans { display: grid; grid-template-columns: repeat(var(--nopt, 2), minmax(0, 1fr)); gap: 8px; margin-top: 6px; }

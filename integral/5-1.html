@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020044"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020044">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
-<link rel="stylesheet" href="css/int.css?v=202612020044">
-<link rel="stylesheet" href="css/5-1.css?v=202612020044">
+<script src="../assets/mathjax.js?v=202612020147"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020147">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
+<link rel="stylesheet" href="css/int.css?v=202612020147">
+<link rel="stylesheet" href="css/5-1.css?v=202612020147">
 </head>
 <body class="chapter ch1 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -64,8 +64,11 @@
     <h2 class="h-sub"><span class="tag">(1)</span>速さ×時間＝長方形の面積</h2>
 
     <p>
-      秒速 $8$ m で $3$ 秒間走ると、進む距離は $8\times3=24$ m です。横軸を時間 $t$、縦軸を速度 $v$ にとったグラフでは、これは<b>縦 $8$・横 $3$ の長方形の面積</b>です。
+      秒速 $8$ m で $3$ 秒間走ると、進む距離は $8\times3=24$ m です。横軸を時間 $t$、縦軸を速度 $v$ にとったグラフ（下の図）では、速度は高さ $8$ の水平な線になり、進んだ距離 $24$ m は<b>縦 $8$・横 $3$ の長方形の面積</b>です。
     </p>
+    <div class="widget int-fig" id="w-rect">
+      <div class="stage"><canvas aria-label="v = 8 のグラフと、縦 8・横 3 の長方形"></canvas></div>
+    </div>
     <div class="eq-box">$$\text{進んだ距離}=\text{速さ}\times\text{時間}=\text{速度のグラフの下の面積}$$</div>
     <p>
       では、速度が変わるときはどうでしょう。4.1(4) のボールの落下では、$t$ 秒後の速さは $v=10t$（m/秒）でした。速さがどんどん変わるので、「速さ×時間」は使えません。
@@ -97,7 +100,14 @@
     <div class="eq-box">$$\begin{aligned}&10\cdot0\cdot\Delta t+10\cdot\Delta t\cdot\Delta t+10\cdot2\Delta t\cdot\Delta t+\cdots+10(n-1)\Delta t\cdot\Delta t\\&=10(\Delta t)^2\bigl(0+1+2+\cdots+(n-1)\bigr)=10\cdot\frac{9}{n^2}\cdot\frac{(n-1)n}{2}=45\left(1-\frac1n\right)\end{aligned}$$</div>
     <p>
       となります（$1+2+\cdots+(n-1)=\frac{(n-1)n}{2}$）。右端の高さなら $45\left(1+\frac1n\right)$ です。
+      例えば $n=3$（1本の幅 $1$ 秒）なら、下の図のように左端の和は $0+10+20=30$、右端の和は $10+20+30=60$ です。本当の面積（三角形）は、その間にあります。
     </p>
+    <div class="widget int-fig" id="w-fall3">
+      <div class="int-duo">
+        <div class="stage"><span class="cap l">左端の高さ：$0+10+20=30$</span><canvas aria-label="n=3、左端の高さの長方形"></canvas></div>
+        <div class="stage"><span class="cap l">右端の高さ：$10+20+30=60$</span><canvas aria-label="n=3、右端の高さの長方形"></canvas></div>
+      </div>
+    </div>
     <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
       <thead><tr><th>$n$</th><th>$3$</th><th>$10$</th><th>$100$</th><th>$1000$</th><th>$\to\infty$</th></tr></thead>
       <tbody>
@@ -263,11 +273,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020044"></script>
-<script src="../assets/plot.js?v=202612020044"></script>
-<script src="../assets/game.js?v=202612020044"></script>
-<script src="../diff/js/diff-common.js?v=202612020044"></script>
-<script src="js/int-common.js?v=202612020044"></script>
-<script src="js/5-1.js?v=202612020044"></script>
+<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/plot.js?v=202612020147"></script>
+<script src="../assets/game.js?v=202612020147"></script>
+<script src="../diff/js/diff-common.js?v=202612020147"></script>
+<script src="js/int-common.js?v=202612020147"></script>
+<script src="js/5-1.js?v=202612020147"></script>
 </body>
 </html>

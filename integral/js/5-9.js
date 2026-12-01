@@ -6,7 +6,7 @@
   const L = window.Lab, D = window.Diff, I = window.Int;
   const { el, setTex, slider, Plot, clamp } = L;
   const R = D.R, tex = D.tex, $id = (id) => document.getElementById(id);
-  const PI = Math.PI;
+  const PI = Math.PI, INF = Infinity;
   const typeset = (node) => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(function () {}); };
   const fm = (v, d) => D.fmt(v, d == null ? 3 : d);
   function setHTML(node, h) { if (node._v === h) return; node._v = h; node.innerHTML = h; typeset(node); }
@@ -176,38 +176,184 @@
   }
 
   /* ==========================================================
-     5.9(3) y = 1/x^a の a を変える
+     5.9(1)(2) 例ごとの図：端を動かして極限をとる
+       mode: 'log'（b = 10^u）／'lin'（b = u）／'eps'（ε = 10^(−u)）
+       u を大きくするほど極限に近づく
+     ========================================================== */
+  const xa = (x, a) => Math.pow(x, -a);
+  const powS = (p, a) => (Math.abs(a - 1) < 1e-9 ? Math.log(p) : (Math.pow(p, 1 - a) - 1) / (1 - a)); // ∫_1^p x^(−a) dx
+  const LIM = {
+    x2: { title: '$\\displaystyle\\int_1^b\\frac{dx}{x^2}$ の $b$ を大きくする', f: (x) => 1 / (x * x), mode: 'log', umin: 0, umax: 3, u0: 0.3,
+      lo: () => 1, hi: (p) => p, S: (p) => 1 - 1 / p, lim: () => 1, view: [-0.4, 12.6, -0.15, 1.3], Sy: [-0.12, 1.3],
+      I: () => '\\int_1^{b}\\frac{dx}{x^2}=1-\\frac1b', L: () => '\\lim_{b\\to\\infty}\\left(1-\\frac1b\\right)=1' },
+    x1: { title: '$\\displaystyle\\int_1^b\\frac{dx}{x}$ の $b$ を大きくする', f: (x) => 1 / x, mode: 'log', umin: 0, umax: 3, u0: 0.3,
+      lo: () => 1, hi: (p) => p, S: (p) => Math.log(p), lim: () => INF, view: [-0.4, 12.6, -0.15, 1.3], Sy: [-0.6, 7.6],
+      I: () => '\\int_1^{b}\\frac{dx}{x}=\\log b', L: () => '\\lim_{b\\to\\infty}\\log b=\\infty' },
+    xa: { title: '$\\displaystyle\\int_1^b\\frac{dx}{x^a}$ の $a$ と $b$ を動かす', f: xa, mode: 'log', umin: 0, umax: 3, u0: 0.3, A: { min: 0.3, max: 3, step: 0.05, v: 2 },
+      lo: () => 1, hi: (p) => p, S: (p, a) => powS(p, a), lim: (a) => (a > 1 + 1e-9 ? 1 / (a - 1) : INF), view: [-0.4, 12.6, -0.15, 1.3], Sy: [-0.4, 6],
+      I: (a) => '\\int_1^{b}\\frac{dx}{x^{' + fm(a, 2) + '}}' + (Math.abs(a - 1) < 1e-9 ? '=\\log b' : '=\\frac{b^{' + fm(1 - a, 2) + '}-1}{' + fm(1 - a, 2) + '}'),
+      L: (a) => (a > 1 + 1e-9 ? '\\to\\frac1{a-1}=' + fm(1 / (a - 1), 3) : '\\to\\infty\\ \\ (a\\leqq1)') },
+    exp: { title: '$\\displaystyle\\int_0^be^{-x}\\,dx$ の $b$ を大きくする', f: (x) => Math.exp(-x), mode: 'lin', umin: 0, umax: 10, u0: 1,
+      lo: () => 0, hi: (p) => p, S: (p) => 1 - Math.exp(-p), lim: () => 1, view: [-0.5, 10.6, -0.12, 1.2], Sy: [-0.12, 1.3],
+      I: () => '\\int_0^{b}e^{-x}\\,dx=1-e^{-b}', L: () => '\\lim_{b\\to\\infty}\\left(1-e^{-b}\\right)=1' },
+    atan: { title: '$\\displaystyle\\int_{-b}^{b}\\frac{dx}{1+x^2}$ の $b$ を大きくする（両側を同時に伸ばす）', f: (x) => 1 / (1 + x * x), mode: 'log', umin: -1, umax: 3, u0: -0.3, sym: true,
+      lo: (p) => -p, hi: (p) => p, S: (p) => 2 * Math.atan(p), lim: () => PI, view: [-10.6, 10.6, -0.15, 1.25], Sy: [-0.25, 3.6],
+      I: () => '\\int_{-b}^{b}\\frac{dx}{1+x^2}=2\\tan^{-1}b', L: () => '\\to\\frac\\pi2-\\left(-\\frac\\pi2\\right)=\\pi' },
+    sqrt0: { title: '$\\displaystyle\\int_\\varepsilon^1\\frac{dx}{\\sqrt x}$ の $\\varepsilon$ を $0$ に近づける', f: (x) => 1 / Math.sqrt(x), mode: 'eps', umin: 0, umax: 4, u0: 0.5,
+      lo: (p) => p, hi: () => 1, S: (p) => 2 - 2 * Math.sqrt(p), lim: () => 2, view: [-0.1, 1.45, -0.4, 7], Sy: [-0.2, 2.4],
+      I: () => '\\int_{\\varepsilon}^{1}\\frac{dx}{\\sqrt x}=2-2\\sqrt\\varepsilon', L: () => '\\lim_{\\varepsilon\\to+0}\\left(2-2\\sqrt\\varepsilon\\right)=2' },
+    inv0: { title: '$\\displaystyle\\int_\\varepsilon^1\\frac{dx}{x}$ の $\\varepsilon$ を $0$ に近づける', f: (x) => 1 / x, mode: 'eps', umin: 0, umax: 4, u0: 0.5,
+      lo: (p) => p, hi: () => 1, S: (p) => -Math.log(p), lim: () => INF, view: [-0.1, 1.45, -0.4, 7], Sy: [-0.8, 10],
+      I: () => '\\int_{\\varepsilon}^{1}\\frac{dx}{x}=-\\log\\varepsilon', L: () => '\\lim_{\\varepsilon\\to+0}(-\\log\\varepsilon)=\\infty' },
+    xa0: { title: '$\\displaystyle\\int_\\varepsilon^1\\frac{dx}{x^a}$ の $a$ と $\\varepsilon$ を動かす', f: xa, mode: 'eps', umin: 0, umax: 4, u0: 0.5, A: { min: 0.2, max: 2.5, step: 0.05, v: 0.5 },
+      lo: (p) => p, hi: () => 1, S: (p, a) => -powS(p, a), lim: (a) => (a < 1 - 1e-9 ? 1 / (1 - a) : INF), view: [-0.1, 1.45, -0.4, 7], Sy: [-0.4, 6],
+      I: (a) => '\\int_{\\varepsilon}^{1}\\frac{dx}{x^{' + fm(a, 2) + '}}' + (Math.abs(a - 1) < 1e-9 ? '=-\\log\\varepsilon' : '=\\frac{1-\\varepsilon^{' + fm(1 - a, 2) + '}}{' + fm(1 - a, 2) + '}'),
+      L: (a) => (a < 1 - 1e-9 ? '\\to\\frac1{1-a}=' + fm(1 / (1 - a), 3) : '\\to\\infty\\ \\ (a\\geqq1)') },
+    sqrtx1: { title: '$\\displaystyle\\int_{1+\\varepsilon}^2\\frac{dx}{\\sqrt{x-1}}$ の $\\varepsilon$ を $0$ に近づける', f: (x) => 1 / Math.sqrt(x - 1), mode: 'eps', umin: 0, umax: 4, u0: 0.5,
+      lo: (p) => 1 + p, hi: () => 2, S: (p) => 2 - 2 * Math.sqrt(p), lim: () => 2, view: [-0.1, 2.45, -0.4, 7], Sy: [-0.2, 2.4],
+      I: () => '\\int_{1+\\varepsilon}^{2}\\frac{dx}{\\sqrt{x-1}}=2-2\\sqrt\\varepsilon', L: () => '\\lim_{\\varepsilon\\to+0}\\left(2-2\\sqrt\\varepsilon\\right)=2' },
+  };
+  const gridStep = (r) => (r > 16 ? 2 : r > 6 ? 1 : r > 2.5 ? 0.5 : 0.25);
+  const epsFmt = (e) => (e >= 0.01 ? fm(e, 3) : e >= 0.001 ? fm(e, 4) : fm(e, 5));
+  function initLims() {
+    document.querySelectorAll('.lim-w').forEach(function (root) {
+      const C = LIM[root.id.replace('w-lim-', '')];
+      if (!C) return;
+      const eps = C.mode === 'eps', V = eps ? '\\varepsilon' : 'b';
+      root.innerHTML = '<div class="widget-head"><span>' + C.title + '</span><span class="hint">スライダーか「▶」で端を動かす</span></div>' +
+        '<div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn" type="button" data-r="play"></button></div></div>' +
+        '<div class="stage"><canvas aria-label="関数のグラフと、端を動かしたときの面積"></canvas></div>' +
+        '<div class="stage int-sub"><span class="cap">面積 $S$ の変化（横軸は $' + V + '$' + (C.mode === 'lin' ? '' : '、目盛りは10倍ずつ') + '）</span><canvas aria-label="面積 S のグラフ"></canvas></div>' +
+        '<div class="panel two"><div class="controls"></div><div class="readout">' +
+        '<div class="row"><span class="k">面積</span><span class="tex" data-r="s"></span></div>' +
+        '<div class="row"><span class="k">極限</span><span class="tex" data-r="lim"></span></div>' +
+        '<div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div></div></div>';
+      typeset(root);
+      const cvs = root.querySelectorAll('canvas');
+      const v = C.view;
+      const pm = new Plot(cvs[0], { xmin: v[0], xmax: v[1], ymin: v[2], ymax: v[3], ratio: [0.62, 0.36] });
+      const pS = new Plot(cvs[1], { xmin: C.umin - (C.umax - C.umin) * 0.05, xmax: C.umax + (C.umax - C.umin) * 0.06, ymin: C.Sy[0] - (C.Sy[1] - C.Sy[0]) * 0.1, ymax: C.Sy[1] + (C.Sy[1] - C.Sy[0]) * 0.22, ratio: [0.5, 0.26] });
+      const st = { u: C.u0, a: C.A ? C.A.v : 0, play: false };
+      const P = (u) => (C.mode === 'lin' ? u : eps ? Math.pow(10, -u) : Math.pow(10, u));
+      const pTex = (p) => (eps ? epsFmt(p) : bFmt(p));
+      const ctl = root.querySelector('.controls');
+      let sa = null;
+      if (C.A) {
+        sa = slider(ctl, { tex: 'a', min: C.A.min, max: C.A.max, step: C.A.step, value: st.a, color: 'primary', aria: '指数 a' });
+        sa.on((x) => { st.a = x; update(); });
+      }
+      const su = slider(ctl, { tex: V, min: C.umin, max: C.umax, step: 0.01, value: st.u, color: 'accent', aria: eps ? '左端 ε' : '右端 b', fmt: (u) => pTex(P(u)) });
+      su.row.style.gridTemplateColumns = '34px minmax(0,1fr) 72px';
+      su.on((u) => { st.play = false; show(); st.u = u; update(); });
+      const bP = R(root, 'play');
+      const show = () => { bP.textContent = st.play ? '⏸ 止める' : (eps ? '▶ 0 に近づけていく' : '▶ 大きくしていく'); };
+      const anim = L.animate(root, function (dt) {
+        if (!st.play) return false;
+        st.u = Math.min(C.umax, st.u + dt * (C.umax - C.umin) / 4); su.set(st.u); update();
+        if (st.u >= C.umax) { st.play = false; show(); }
+        return st.play;
+      });
+      bP.addEventListener('click', () => { st.play = !st.play; if (st.play && st.u >= C.umax - 1e-9) st.u = C.umin; show(); if (st.play) anim.kick(); });
+      show();
+      function update() {
+        const p = P(st.u), S = C.S(p, st.a), lim = C.lim(st.a);
+        tex(root, 's', C.I(st.a) + '=\\violet{' + fm(S, 4) + '}\\quad(' + V + '=' + pTex(p) + ')');
+        tex(root, 'lim', C.L(st.a) + (isFinite(lim) ? '\\ \\ (\\text{収束})' : '\\ \\ (\\text{発散})'));
+        let h;
+        if (isFinite(lim)) h = '端を動かしても、面積は $' + fm(lim, 3) + '$ をこえず、その値にどんどん近づきます（<b>収束</b>）。';
+        else h = '端を動かすほど、面積はいくらでも大きくなります（<b>発散</b>）。増え方がゆっくりでも、ある値に近づくことはありません。';
+        setHTML(R(root, 'how'), h);
+        pm.invalidate(); pS.invalidate();
+      }
+      pm.draw = function (g) {
+        const c = g.c, p = P(st.u), f = (x) => C.f(x, st.a);
+        const lo = Math.max(C.lo(p), g.xmin), hi = Math.min(C.hi(p), g.xmax);
+        g.grid({ step: gridStep(g.xmax - g.xmin), stepY: gridStep(g.ymax - g.ymin), xlabel: 'x', ylabel: 'y' });
+        const fc = (x) => clamp(f(x), g.ymin - 1, g.ymax + 1);
+        I.fill(g, fc, lo, hi, { alpha: 0.3, n: 600 });
+        D.curve(g, f, { x0: eps ? Math.max(g.xmin, C.lo(1e-6)) : g.xmin, x1: g.xmax, color: c.primary, width: 3, n: 900 });
+        const endX = eps ? C.lo(p) : C.hi(p);
+        if (endX >= g.xmin && endX <= g.xmax) {
+          g.line(endX, 0, endX, clamp(f(endX), 0, g.ymax), { color: c.accent, width: 2.5 });
+          const ym = clamp(f(endX), 0, g.ymax) * 0.5;
+          g.tex(V, endX, ym, { color: c.accent, size: 15, align: 'left', dx: 5 });
+          if (C.sym) { g.line(-endX, 0, -endX, f(-endX), { color: c.accent, width: 2.5 }); g.tex('-b', -endX, ym, { color: c.accent, size: 15, align: 'right', dx: -5 }); }
+        } else if (!eps) {
+          g.texPx('\\red{\\to\\ b=' + bFmt(p) + '}\\ \\text{まで続く}', g.w - 8, g.Y((g.ymax + g.ymin) * 0.35), { align: 'right', size: 13 });
+          if (C.sym) g.texPx('\\text{まで続く}\\ \\red{-b\\leftarrow}', 8, g.Y((g.ymax + g.ymin) * 0.35), { align: 'left', size: 13 });
+        }
+        g.texPx('\\violet{S=' + fm(C.S(p, st.a), 3) + '}', g.w * 0.62, g.h * 0.2, { align: 'left', size: 16 });
+      };
+      pS.draw = function (g) {
+        const c = g.c, lim = C.lim(st.a);
+        const ys = gridStep(g.ymax - g.ymin);
+        g.grid({ step: 1, stepY: ys, labels: false, axes: false });
+        g.line(g.xmin, 0, g.xmax, 0, { color: c.axis, width: 1.5 });
+        // 横軸の目盛り
+        for (let u = Math.ceil(C.umin); u <= C.umax + 1e-9; u += C.mode === 'lin' ? 2 : 1) {
+          const t = C.mode === 'lin' ? String(u) : eps ? (u === 0 ? '1' : u <= 2 ? fm(Math.pow(10, -u), 2) : '10^{-' + u + '}') : (u === 0 ? '1' : u <= 3 && u > 0 ? String(Math.pow(10, u)) : '10^{' + u + '}');
+          g.texPx(t, g.X(u), g.Y(0) + 4, { align: 'center', valign: 'top', size: 11, color: c.muted });
+        }
+        for (let y = ys; y <= g.ymax + 1e-9; y += ys) if (Math.abs(y / ys - Math.round(y / ys)) < 1e-6 && Math.round(y / ys) % (g.ymax / ys > 6 ? 2 : 1) === 0) g.texPx(fm(y, 2), 4, g.Y(y), { align: 'left', size: 11, color: c.muted });
+        if (isFinite(lim) && lim < g.ymax) {
+          g.line(g.xmin, lim, g.xmax, lim, { color: c.violet, width: 1.2, dash: [5, 4] });
+          g.tex('\\text{近づく値 }' + fm(lim, 3), g.xmin, lim, { color: c.violet, size: 12, align: 'left', valign: 'bottom', dx: 26, dy: -3 });
+        } else if (!isFinite(lim)) g.texPx('\\violet{S\\to\\infty}', g.w - 8, g.Y(C.Sy[1]), { align: 'right', valign: 'top', size: 14 });
+        D.curve(g, (u) => C.S(P(u), st.a), { x0: C.umin, x1: C.umax, color: c.violet, width: 3 });
+        const S = C.S(P(st.u), st.a);
+        g.line(st.u, 0, st.u, clamp(S, g.ymin, g.ymax), { color: c.accent, width: 1.2, dash: [3, 3] });
+        if (S <= g.ymax) g.dot(st.u, S, { r: 5.5, color: c.violet });
+        g.texPx(V, g.w - 8, g.Y(0) - 4, { align: 'right', valign: 'bottom', size: 14, color: c.muted });
+      };
+      update();
+    });
+  }
+
+  /* ==========================================================
+     5.9(3) y = 1/x^a の a を変える（ε と b も動かせる）
      ========================================================== */
   function initPower() {
     const root = $id('w-power');
     const PRE = [{ tex: 'a=\\tfrac12', a: 0.5 }, { tex: 'a=1', a: 1 }, { tex: 'a=2', a: 2 }];
-    const st = { a: 0.5 };
+    const st = { a: 0.5, ue: 1, ub: 0.8 };
     const plot = new Plot(root.querySelector('canvas'), { xmin: -0.35, xmax: 8.2, ymin: -0.3, ymax: 4.6, ratio: [0.72, 0.42] });
-    const sa = slider(root.querySelector('.controls'), { tex: 'a', min: 0.2, max: 3, step: 0.05, value: st.a, color: 'primary', aria: '指数 a' });
+    const ctl = root.querySelector('.controls');
+    const sa = slider(ctl, { tex: 'a', min: 0.2, max: 3, step: 0.05, value: st.a, color: 'primary', aria: '指数 a' });
+    const se = slider(ctl, { tex: '\\varepsilon', min: 0, max: 4, step: 0.01, value: st.ue, color: 'accent', aria: '左端 ε', fmt: (u) => epsFmt(Math.pow(10, -u)) });
+    const sb = slider(ctl, { tex: 'b', min: 0, max: 3, step: 0.01, value: st.ub, color: 'accent', aria: '右端 b', fmt: (u) => bFmt(Math.pow(10, u)) });
+    [se, sb].forEach((s) => { s.row.style.gridTemplateColumns = '34px minmax(0,1fr) 72px'; });
     const chips = chipRow(R(root, 'pre'), PRE, 0, (it) => { st.a = it.a; sa.set(it.a); update(); });
-    sa.on((v) => { st.a = v; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(Math.abs(PRE[j].a - v) < 1e-9))); update(); });
-    const lt = () => (st.a < 1 - 1e-9 ? { ok: true, v: 1 / (1 - st.a), t: '\\frac1{1-a}=' + fm(1 / (1 - st.a), 3) } : { ok: false });
-    const rt = () => (st.a > 1 + 1e-9 ? { ok: true, v: 1 / (st.a - 1), t: '\\frac1{a-1}=' + fm(1 / (st.a - 1), 3) } : { ok: false });
+    sa.on((x) => { st.a = x; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(Math.abs(PRE[j].a - x) < 1e-9))); update(); });
+    se.on((u) => { st.ue = u; update(); });
+    sb.on((u) => { st.ub = u; update(); });
+    const E = () => Math.pow(10, -st.ue), B = () => Math.pow(10, st.ub);
+    const lt = () => (st.a < 1 - 1e-9 ? 1 / (1 - st.a) : INF);
+    const rt = () => (st.a > 1 + 1e-9 ? 1 / (st.a - 1) : INF);
     function update() {
-      const l = lt(), r = rt(), A = fm(st.a, 2);
-      tex(root, 'left', '\\int_0^1\\frac{dx}{x^{' + A + '}}' + (l.ok ? '=' + l.t + '\\ \\ (\\text{収束})' : '=\\infty\\ \\ (\\text{発散})'));
-      tex(root, 'right', '\\int_1^\\infty\\frac{dx}{x^{' + A + '}}' + (r.ok ? '=' + r.t + '\\ \\ (\\text{収束})' : '=\\infty\\ \\ (\\text{発散})'));
+      const A = fm(st.a, 2), e = E(), b = B(), l = lt(), r = rt();
+      tex(root, 'left', '\\int_{' + epsFmt(e) + '}^1\\frac{dx}{x^{' + A + '}}=\\violet{' + fm(-powS(e, st.a), 3) + '}\\ \\xrightarrow{\\varepsilon\\to+0}\\ ' + (isFinite(l) ? fm(l, 3) + '\\ (\\text{収束})' : '\\infty\\ (\\text{発散})'));
+      tex(root, 'right', '\\int_1^{' + bFmt(b) + '}\\frac{dx}{x^{' + A + '}}=\\violet{' + fm(powS(b, st.a), 3) + '}\\ \\xrightarrow{b\\to\\infty}\\ ' + (isFinite(r) ? fm(r, 3) + '\\ (\\text{収束})' : '\\infty\\ (\\text{発散})'));
       let h;
       if (Math.abs(st.a - 1) < 1e-9) h = '$a=1$（$y=\\frac1x$）は、$0$ の側も $\\infty$ の側も発散。ちょうど境目。';
-      else if (st.a < 1) h = '$a\\lt1$：$0$ の近くはゆるやかに伸びるので有限。でも右へはなかなか $0$ に近づかず、$\\infty$ の側は発散。';
-      else h = '$a\\gt1$：右へは速く $0$ に近づくので $\\infty$ の側は有限。でも $0$ の近くで急に伸びすぎて、$0$ の側は発散。';
+      else if (st.a < 1) h = '$a\\lt1$：$0$ の近くはゆるやかに伸びるので有限。でも右へはなかなか $0$ に近づかず、$\\infty$ の側は発散。$\\varepsilon$ と $b$ を動かして確かめよう。';
+      else h = '$a\\gt1$：右へは速く $0$ に近づくので $\\infty$ の側は有限。でも $0$ の近くで急に伸びすぎて、$0$ の側は発散。$\\varepsilon$ と $b$ を動かして確かめよう。';
       setHTML(R(root, 'how'), h);
       plot.invalidate();
     }
     plot.draw = function (g) {
-      const c = g.c, a = st.a, f = (x) => Math.pow(x, -a), l = lt(), r = rt();
+      const c = g.c, a = st.a, f = (x) => Math.pow(x, -a), e = E(), b = B();
+      const fc = (x) => Math.min(f(x), g.ymax + 1);
       g.grid({ step: 1, xlabel: 'x', ylabel: 'y' });
-      I.fill(g, f, 0.0004, 1, { alpha: l.ok ? 0.3 : 0.14, n: 600 });
-      I.fill(g, f, 1, g.xmax, { alpha: r.ok ? 0.3 : 0.14 });
+      I.fill(g, fc, Math.max(e, 1e-5), 1, { alpha: 0.3, n: 600 });
+      I.fill(g, f, 1, Math.min(b, g.xmax), { alpha: 0.3 });
       D.curve(g, f, { x0: 0.002, x1: g.xmax, color: c.primary, width: 3, n: 800 });
       I.vline(g, 1, 1);
-      g.texPx(l.ok ? '\\text{面積 }' + fm(l.v, 2) : '\\text{面積 }\\infty', g.X(0.5), g.Y(3.9), { align: 'left', size: 14, color: c.primary });
-      g.texPx(r.ok ? '\\text{面積 }' + fm(r.v, 2) : '\\text{面積 }\\infty', g.X(3.2), g.Y(0.85), { align: 'left', size: 14, color: c.primary });
+      if (e > 0.004) { g.line(e, 0, e, Math.min(f(e), g.ymax), { color: c.accent, width: 2.5 }); g.tex('\\varepsilon', e, 0, { color: c.accent, size: 14, align: 'left', valign: 'top', dx: 3, dy: 6 }); }
+      if (b <= g.xmax) { g.line(b, 0, b, f(b), { color: c.accent, width: 2.5 }); g.tex('b', b, 0, { color: c.accent, size: 14, align: 'center', valign: 'top', dy: 6 }); }
+      else g.texPx('\\red{\\to\\ b=' + bFmt(b) + '}', g.w - 8, g.Y(0.6), { align: 'right', size: 13 });
+      const l = lt(), r = rt();
+      g.texPx('\\text{左側 }' + (isFinite(l) ? '\\to' + fm(l, 2) : '\\to\\infty'), g.X(0.5), g.Y(4.1), { align: 'left', size: 14, color: c.primary });
+      g.texPx('\\text{右側 }' + (isFinite(r) ? '\\to' + fm(r, 2) : '\\to\\infty'), g.X(3.2), g.Y(1.15), { align: 'left', size: 14, color: c.primary });
       g.texPx('y=\\frac1{x^{' + fm(a, 2) + '}}', g.w - 10, 8, { align: 'right', valign: 'top', size: 15, color: c.primary });
     };
     update();
@@ -248,7 +394,6 @@
   /* ==========================================================
      5.9(5) チャレンジ：有限か無限か
      ========================================================== */
-  const INF = Infinity;
   const G = [
     { name: '端が無限大', hint: '有限の $b$ まで積分してから $b\\to\\infty$。$\\frac1b\\to0$、$e^{-b}\\to0$、$\\log b\\to\\infty$。',
       Q: [
@@ -380,6 +525,7 @@
   }
 
   D.boot([
+    [initLims, 'main'],
     [initCompare, 'w-compare'],
     [initPower, 'w-power'],
     [initHorn, 'w-horn'],

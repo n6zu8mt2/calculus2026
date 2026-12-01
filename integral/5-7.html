@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020044"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020044">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
-<link rel="stylesheet" href="css/int.css?v=202612020044">
-<link rel="stylesheet" href="css/5-7.css?v=202612020044">
+<script src="../assets/mathjax.js?v=202612020147"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020147">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
+<link rel="stylesheet" href="css/int.css?v=202612020147">
+<link rel="stylesheet" href="css/5-7.css?v=202612020147">
 </head>
 <body class="chapter ch7 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -48,7 +48,7 @@
       <li>ワイエルシュトラス置換 $t=\tan\dfrac x2$ の式を単位円の図から導き、どんな $\sin,\ \cos$ の分数の式も有理関数の積分に直せる。</li>
       <li>$\sin^2$ の平均が $\dfrac12$ であることを使って、交流の実効値などの応用を説明できる。</li>
     </ol>
-    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
   </div>
 
   <p class="prereq">この節で使うこと：<a href="../trig/3-5.html">3.5節</a>の 加法定理・倍角の公式、<a href="5-4.html">5.4節</a>の 置換積分、<a href="5-6.html">5.6節</a>の 部分分数分解、<a href="../diff/4-3.html">4.3節</a>の 双曲線関数</p>
@@ -58,7 +58,7 @@
     <p>
       $\displaystyle\int\sin x\,dx=-\cos x+C$ は公式ですぐに出ますが、$\sin^2x$ や $\dfrac{1}{\cos x}$ はそのままでは積分できません。
       三角関数の積分には決まった<b>パターン</b>があり、形を見てパターンを選べば、あとは5.3〜5.6節の方法で計算できます。
-      この節では、まずパターンごとに計算方法と例を見て、そのあと図で意味を確かめ、最後に電気・太陽光・地図への応用を紹介します。
+      この節では、まずパターンごとに計算方法と例を見て、そのあと図で意味を確かめ、最後に電気と地図への応用を紹介します。
       （この節でも $C$ は積分定数です。）
     </p>
 
@@ -135,6 +135,21 @@
     <p>$\tan x=\dfrac{\sin x}{\cos x}$ は、分子が分母の微分の $-1$ 倍なので $\dfrac{f'}{f}$ の形（<a href="5-4.html">5.4節</a>）です。</p>
     <div class="eq-box">$$\begin{aligned}\int\tan x\,dx&=-\int\frac{(\cos x)'}{\cos x}\,dx=-\log|\cos x|+C\\[6pt]\int\frac{dx}{\cos^2x}&=\tan x+C\qquad\bigl((\tan x)'=\tfrac{1}{\cos^2x}\ \text{を逆に読む}\bigr)\\[6pt]\int\tan^2x\,dx&=\int\left(\frac{1}{\cos^2x}-1\right)dx=\tan x-x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
     <p>（3つ目は $\tan^2x+1=\dfrac{1}{\cos^2x}$ を使いました。）</p>
+
+    <h3 class="h-mini" id="tan-n">$\tan^nx$ の積分：次数を2つずつ下げる</h3>
+    <p>
+      $\tan^3x,\ \tan^4x,\ \cdots$ も、同じ $\tan^2x=\dfrac{1}{\cos^2x}-1$ を使います。$\tan^nx$（$n\geqq2$）から $\tan^2x$ を1つ取り出すと
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\tan^nx\,dx&=\int\tan^{n-2}x\cdot\tan^2x\,dx=\int\tan^{n-2}x\left(\frac{1}{\cos^2x}-1\right)dx\\&=\int\tan^{n-2}x\cdot\frac{1}{\cos^2x}\,dx-\int\tan^{n-2}x\,dx\end{aligned}$$</div>
+    <p>
+      前の積分は、$\amber{t}=\tan x$（$d\amber{t}=\dfrac{1}{\cos^2x}\,dx$）とおくと $\displaystyle\int\amber{t}^{\,n-2}\,d\amber{t}=\frac{\amber{t}^{\,n-1}}{n-1}$ です。よって
+    </p>
+    <div class="eq-box eq-hero">$$\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx\qquad(n\geqq2)$$</div>
+    <p>
+      右辺の積分は次数が2つ低いので、これをくり返すと、最後は $\displaystyle\int\tan x\,dx$ か $\displaystyle\int dx$ にたどり着きます（このような式を<b>漸化式</b>といいます）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\tan^3x\,dx&=\frac{\tan^2x}{2}-\int\tan x\,dx\\&=\frac{\tan^2x}{2}+\log|\cos x|+C\\[8pt]\int\tan^4x\,dx&=\frac{\tan^3x}{3}-\int\tan^2x\,dx\\&=\frac{\tan^3x}{3}-\tan x+x+C\qquad(C\text{ は積分定数})\end{aligned}$$</div>
+    <p>（$n=2$ のときは $\tan x-\displaystyle\int dx=\tan x-x$ で、上の結果と一致します。）</p>
     <p>
       <b>例</b>　$\displaystyle\int\frac{dx}{\cos x}$。このままでは置換が見つからないので、<b>分母と分子に $\cos x$ をかけ</b>ます。分母は $\cos^2x=1-\sin^2x$ になり、分子に $\cos x\,dx$ ができるので $t=\sin x$ とおけます。
     </p>
@@ -243,32 +258,56 @@
       </div>
     </div>
 
-    <h2 class="h-sub"><span class="tag">(8)</span>現実の応用：交流・太陽光・地図</h2>
+    <h2 class="h-sub"><span class="tag">(8)</span>現実の応用：交流と地図</h2>
 
     <h3 class="h-mini">コンセントの「100 V」の本当の最大値は 141 V</h3>
     <p>
-      家のコンセントの電圧は、$V(t)=V_m\sin\omega t$ のように $+$ と $-$ を行き来する<b>交流</b>です。電球や電気ストーブの発熱は $V^2$ に比例するので、「平均してどれくらいの力があるか」は $V^2$ の平均で測ります。
-      その平方根を<b>実効値</b>といい、コンセントの「100 V」は実効値のことです。周期を $T$ として、$\sin^2$ の平均が $\dfrac12$ であることを使うと
+      家のコンセントの電気は、電圧が $+$ と $-$ を行き来する<b>交流</b>です。時刻 $t$（秒）の電圧は
     </p>
-    <div class="eq-box">$$\text{実効値}=\sqrt{\frac1T\int_0^TV_m^2\sin^2\omega t\,dt}=\sqrt{V_m^2\cdot\frac12}=\frac{V_m}{\sqrt2}$$</div>
+    <div class="eq-box">$$V(t)=V_m\sin\omega t\qquad(\omega=2\pi f)$$</div>
+    <ul>
+      <li>$V_m$ は電圧の<b>最大値</b>（波の山の高さ）。</li>
+      <li>$f$ は<b>周波数</b>：1秒間に波が何回くり返すか。東日本は $f=50$ Hz、西日本は $f=60$ Hz（Hz は「1秒あたりの回数」）。</li>
+      <li>$T=\dfrac1f$ は<b>周期</b>：波が1回振れるのにかかる時間。$50$ Hz なら $T=\dfrac{1}{50}=0.02$ 秒。</li>
+      <li>$\omega=2\pi f$ は<b>角速度</b>：$\sin$ の中の角が1秒に進む量。1回振れる（$t$ が $T$ 進む）と角はちょうど $\omega T=2\pi$ 進み、$\sin$ が1周します。</li>
+    </ul>
+    <div class="widget" id="w-ac">
+      <div class="widget-head">コンセントの電圧の波 $V(t)=V_m\sin\omega t$ <span class="hint">地域とコンセントを選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">地域</span><div class="chips" data-r="fs"></div></div>
+        <div class="btn-row"><span class="lbl-sm">表示</span><div class="chips" data-r="vs"></div></div>
+      </div>
+      <div class="stage"><span class="cap l">電圧 $V$（V）</span><canvas aria-label="時間に対する電圧の波。1周期 T と最大値、実効値の線"></canvas></div>
+      <div class="stage int-sub"><span class="cap l">電圧の2乗 $V^2$ とその平均</span><canvas aria-label="電圧の2乗のグラフと、その平均の高さの線"></canvas></div>
+      <div class="panel two">
+        <div class="readout">
+          <div class="row"><span class="k">波の数</span><span class="tex" data-r="f"></span></div>
+          <div class="row"><span class="k">最大値</span><span class="tex" data-r="vm"></span></div>
+          <div class="row"><span class="k">実効値</span><span class="tex big" data-r="ve"></span></div>
+        </div>
+      </div>
+    </div>
     <p>
+      では「100 V」とは何の値でしょう。電圧がたえず変わるので、<b>同じ電力（熱や光）を出す直流（一定の電圧）</b>で表します。抵抗 $R$ に電圧 $V$ をかけたときの電力は $\dfrac{V^2}{R}$ で、$V^2$ に比例します。
+      そこで $V^2$ の1周期の平均を求め、それと同じになる一定の電圧 $E$（$E^2=V^2$ の平均）を考えます。この $E$、つまり<b>「2乗の平均の平方根」を実効値</b>といい、コンセントの「100 V」は実効値のことです。
+      $\sin^2$ の平均が $\dfrac12$ であること（(7) の図）を使うと
+    </p>
+    <div class="eq-box">$$\begin{aligned}\text{実効値}&=\sqrt{\frac1T\int_0^TV_m^2\sin^2\omega t\,dt}=\sqrt{V_m^2\cdot\frac12}=\frac{V_m}{\sqrt2}\end{aligned}$$</div>
+    <p>
+      （$\sin^2\omega t=\dfrac{1-\cos2\omega t}{2}$ で、$\cos2\omega t$ は1周期の間にちょうど2回振れて積分が $0$ になるので、平均は $\dfrac12$ です。）
       実効値が $100$ V なら、最大値は $V_m=100\sqrt2\approx141$ V。コンセントの電圧は、1秒間に50回（東日本）や60回（西日本）、$+141$ V と $-141$ V の間をゆれているのです。
-    </p>
-
-    <h3 class="h-mini">太陽光パネルの1日の発電量</h3>
-    <p>
-      晴れた日の太陽光パネルの発電の強さ（電力）を、日の出 $t=0$ から日の入り $t=T$ までの山の形 $P(t)=P_0\sin\dfrac{\pi t}{T}$ とみなします（$P_0$ は正午の最大の電力）。1日の発電量は電力の積分です。
-    </p>
-    <div class="eq-box">$$\begin{aligned}\int_0^TP_0\sin\frac{\pi t}{T}\,dt&=P_0\left[-\frac{T}{\pi}\cos\frac{\pi t}{T}\right]_0^T\\&=P_0\cdot\frac{T}{\pi}\bigl(-\cos\pi+\cos0\bigr)=\frac{2P_0T}{\pi}\end{aligned}$$</div>
-    <p>
-      たとえば最大 $P_0=3$ kW、昼の長さ $T=12$ 時間なら、$\dfrac{2\times3\times12}{\pi}\approx22.9$ kWh。1日中ずっと最大の場合（$3\times12=36$ kWh）の $\dfrac2\pi\approx0.64$ 倍です。
     </p>
 
     <h3 class="h-mini">メルカトル図法：緯度が高いほど縦に伸びる</h3>
     <p>
-      学校の世界地図でおなじみの<b>メルカトル図法</b>は、経線（南北の線）をすべて平行な縦線にかいた地図です。地球儀では、緯度 $\varphi$ の緯線の長さは赤道の $\cos\varphi$ 倍しかないのに、地図では赤道と同じ長さにかくので、横に $\dfrac{1}{\cos\varphi}$ 倍に引き伸ばされています。
-      形をゆがめないために、縦も同じ $\dfrac{1}{\cos\varphi}$ 倍に伸ばします。緯度を少し $d\varphi$ 進むごとに縦に $\dfrac{d\varphi}{\cos\varphi}$ ずつ進むので、赤道から緯度 $\varphi$ までの地図上の高さは（地球の半径を $1$ として）
+      学校の世界地図でおなじみの<b>メルカトル図法</b>は、丸い地球を長方形の地図にかいたものです。どこがどれだけ引き伸ばされているかを、下の図の地球儀と地図を見比べながら順に考えます（地球の半径を $1$ とします）。
     </p>
+    <ol>
+      <li><b>地球儀の緯線は、北へ行くほど小さな円</b>：緯度 $\varphi$ の緯線は、半径 $\cos\varphi$ の円です（地球の中心から緯線上の点までの長さ $1$ を斜辺とする直角三角形で、横の辺が $\cos\varphi$）。長さは $2\pi\cos\varphi$ で、赤道の $\cos\varphi$ 倍です。</li>
+      <li><b>地図では、どの緯線も同じ長さの横線</b>：経線を平行な縦線にかくので、緯線はすべて赤道と同じ長さ $2\pi$ の横線になります。緯度 $\varphi$ では、横に $\dfrac{1}{\cos\varphi}$ 倍に引き伸ばされています。</li>
+      <li><b>形を保つため、縦も同じだけ伸ばす</b>：小さな島の形がつぶれないように、縦にも $\dfrac{1}{\cos\varphi}$ 倍に伸ばします。地球儀で緯度を少し $d\varphi$（経線にそった長さも $d\varphi$）進むと、地図では縦に $\dfrac{d\varphi}{\cos\varphi}$ 進みます。</li>
+      <li><b>縦の位置は足し合わせ（積分）</b>：赤道から緯度 $\varphi$ までの地図上の高さは、この小さな縦の長さを足し合わせたものです。</li>
+    </ol>
     <div class="eq-box">$$y(\varphi)=\int_0^{\varphi}\frac{d\varphi}{\cos\varphi}=\frac12\log\frac{1+\sin\varphi}{1-\sin\varphi}$$</div>
     <p>
       パターン④の積分そのものです。$\varphi\to90^\circ$ で $y\to\infty$ となるので、北極・南極は地図にかけません。グリーンランドがアフリカ並みに大きく見えるのはこのためです。
@@ -276,8 +315,11 @@
 
     <div class="widget" id="w-merc">
       <div class="widget-head">メルカトル図法の緯線の間隔 $y(\varphi)=\displaystyle\int_0^{\varphi}\frac{d\varphi}{\cos\varphi}$ <span class="hint">緯度 $\varphi$ を変える</span></div>
-      <div class="stage"><canvas aria-label="1/cos φ のグラフと、0 から φ までの面積"></canvas></div>
-      <div class="stage int-sub"><span class="cap l">地図の緯線（$10^\circ$ ごと）</span><canvas aria-label="メルカトル図法の地図の枠と、10度ごとの緯線。北へ行くほど間隔が広い"></canvas></div>
+      <div class="merc-duo">
+        <div class="stage"><span class="cap l">地球儀</span><canvas aria-label="地球儀。緯度 φ の緯線の円と、その半径 cos φ"></canvas></div>
+        <div class="stage"><span class="cap l">メルカトル図法の地図</span><canvas aria-label="メルカトル図法の地図の枠と、10度ごとの緯線。北へ行くほど間隔が広い"></canvas></div>
+      </div>
+      <div class="stage int-sub"><span class="cap l">地図の高さ ＝ $\blue{\dfrac{1}{\cos\varphi}}$ の下の面積</span><canvas aria-label="1/cos φ のグラフと、0 から φ までの面積"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
@@ -293,16 +335,16 @@
         <tr><th>①半角</th><td>$\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ で次数を下げる。$\displaystyle\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$</td></tr>
         <tr><th>②積を和に</th><td>$\sin\alpha\cos\beta=\frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ など。$\displaystyle\int_0^{2\pi}\sin mx\sin nx\,dx=0\ (m\neq n)$</td></tr>
         <tr><th>③奇数乗</th><td>奇数乗から1つ取り出し、$t=\sin x$ か $t=\cos x$ で置換。両方偶数なら半角</td></tr>
-        <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$</td></tr>
+        <tr><th>④$\tan$ など</th><td>$\displaystyle\int\tan x\,dx=-\log|\cos x|+C$、$\displaystyle\int\frac{dx}{\cos x}=\frac12\log\frac{1+\sin x}{1-\sin x}+C$、$\displaystyle\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx$</td></tr>
         <tr><th>⑤万能の置換</th><td>$t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2},\ \sin x=\dfrac{2t}{1+t^2},\ dx=\dfrac{2\,dt}{1+t^2}$（$C$ は積分定数）</td></tr>
-        <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、発電量 $\frac{2P_0T}{\pi}$、メルカトル図法</td></tr>
+        <tr><th>応用</th><td>$\sin^2$ の平均 $\frac12$ → 実効値 $\frac{V_m}{\sqrt2}$（100 V の最大値は 141 V）、メルカトル図法 $\int_0^\varphi\frac{d\varphi}{\cos\varphi}$</td></tr>
       </tbody></table></div>
     </div>
 
     <h2 class="h-sub"><span class="tag">(9)</span>チャレンジ：どのパターン？</h2>
 
     <p>
-      積分を見て、<b>いちばん楽な方法</b>を選びましょう。正しいボタンを押すと、解き方と原始関数のグラフ（紫）が出ます。
+      積分を見て、<b>いちばん楽な方法</b>を選びましょう。正しいボタンを押すと、解き方と原始関数のグラフ（オレンジ）が出ます。
       ワイエルシュトラス置換はいつでも使えますが、計算が重いので「ほかの方法で解けないとき」だけが正解です。
       1ステージは3問。まちがい $0$ で★3、$1$ 問で★2、$2$ 問以上で★1（記録はこのブラウザに保存されます）。
     </p>
@@ -313,7 +355,7 @@
       <div class="pat-q" data-r="q"></div>
       <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips ta-ans pat-ans" data-r="ans"></div></div>
       <div class="pat-sol" data-r="sol"></div>
-      <div class="stage"><canvas aria-label="積分する関数（青）と、求めた原始関数（紫）のグラフ"></canvas></div>
+      <div class="stage"><canvas aria-label="積分する関数（青）と、求めた原始関数（オレンジ）のグラフ"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
@@ -335,7 +377,7 @@
       <li>(1) ワイエルシュトラス置換 $t=\tan\dfrac x2$ を使って、不定積分 $\displaystyle\int\frac{dx}{1+\sin x}$ を求めよ。<br>
         (2) 定積分 $\displaystyle\int_0^{\pi/3}\tan x\,dx$ を求めよ。</li>
       <li>(1) エアコン用のコンセントの電圧は、実効値 $200$ V の交流である。電圧の最大値はおよそ何 V か。<br>
-        (2) 正午の最大の電力が $4$ kW、昼の長さが $12$ 時間の太陽光パネルの1日の発電量を、$P(t)=P_0\sin\dfrac{\pi t}{T}$ として求めよ（小数第1位まで）。</li>
+        (2) 西日本の交流（周波数 $f=60$ Hz）の周期 $T$ と角速度 $\omega$ を求めよ。</li>
     </ol>
     <details class="think">
       <summary>答え（クリックで表示）</summary>
@@ -361,9 +403,8 @@
           (2) $\displaystyle\int_0^{\pi/3}\tan x\,dx=\Bigl[-\log|\cos x|\Bigr]_0^{\pi/3}$<br>
           $=-\log\dfrac12+\log1=\log2$</li>
         <li>(1) 実効値 $=\dfrac{V_m}{\sqrt2}$ より $V_m=200\sqrt2\approx283$ V<br>
-          (2) $P_0=4$ kW、$T=12$ 時間。<br>
-          $\displaystyle\int_0^{12}4\sin\frac{\pi t}{12}\,dt=4\left[-\frac{12}{\pi}\cos\frac{\pi t}{12}\right]_0^{12}$<br>
-          $=4\cdot\dfrac{12}{\pi}(1+1)=\dfrac{96}{\pi}\approx30.6$ kWh</li>
+          (2) $T=\dfrac1f=\dfrac{1}{60}\approx0.0167$ 秒<br>
+          $\omega=2\pi f=120\pi\approx377$（1秒あたりのラジアン）</li>
       </ol>
     </details>
   </section>
@@ -377,11 +418,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020044"></script>
-<script src="../assets/plot.js?v=202612020044"></script>
-<script src="../assets/game.js?v=202612020044"></script>
-<script src="../diff/js/diff-common.js?v=202612020044"></script>
-<script src="js/int-common.js?v=202612020044"></script>
-<script src="js/5-7.js?v=202612020044"></script>
+<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/plot.js?v=202612020147"></script>
+<script src="../assets/game.js?v=202612020147"></script>
+<script src="../diff/js/diff-common.js?v=202612020147"></script>
+<script src="js/int-common.js?v=202612020147"></script>
+<script src="js/5-7.js?v=202612020147"></script>
 </body>
 </html>

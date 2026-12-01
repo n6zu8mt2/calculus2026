@@ -52,71 +52,235 @@
   const fG = (x) => Math.exp(-x * x), fP = (x) => 4 / (1 + x * x), fS = (x) => (Math.abs(x) < 1e-12 ? 1 : Math.sin(x) / x);
 
   /* ==========================================================
-     5.10(3) 数値積分の3つの方法
+     近似の形（左端・中点・台形・シンプソン）を描く共通部品
+       approxP(f, a, b, n, mode) … 上の端の形 P(x)（区間ごと：水平・線分・放物線）
+       gaps(f, P, a, b, n)       … はみ出し（P > f）と足りない（P < f）の面積
+       drawApprox(g, f, a, b, n, mode, o)
+         本当の面積（青のうす塗り）・近似した図形（赤）・すきま（はみ出し＝赤、足りない＝緑）・曲線
+     ========================================================== */
+  const MODES = [
+    { tex: '\\text{左端}', m: 'left' }, { tex: '\\text{中点}', m: 'mid' },
+    { tex: '\\text{台形}', m: 'trap' }, { tex: '\\text{シンプソン}', m: 'simp' },
+  ];
+  const evenN = (n, mode) => (mode === 'simp' && n % 2 ? n + 1 : n);
+  function approxP(f, a, b, n, mode) {
+    const h = (b - a) / n;
+    return function (x) {
+      if (mode === 'simp') {
+        let k = Math.floor((x - a) / (2 * h)); k = clamp(k, 0, n / 2 - 1);
+        const x0 = a + 2 * k * h, x1 = x0 + h, x2 = x1 + h, y0 = f(x0), y1 = f(x1), y2 = f(x2);
+        return y0 * (x - x1) * (x - x2) / (2 * h * h) - y1 * (x - x0) * (x - x2) / (h * h) + y2 * (x - x0) * (x - x1) / (2 * h * h);
+      }
+      let k = Math.floor((x - a) / h); k = clamp(k, 0, n - 1);
+      const x0 = a + k * h, x1 = x0 + h;
+      if (mode === 'left') return f(x0);
+      if (mode === 'right') return f(x1);
+      if (mode === 'mid') return f(x0 + h / 2);
+      return f(x0) + (f(x1) - f(x0)) * (x - x0) / h;
+    };
+  }
+  // 区間ごとに細かく分けて、はみ出し・足りない面積を数える
+  function gaps(f, P, a, b, n) {
+    const h = (b - a) / n, m = Math.max(40, Math.ceil(4000 / n));
+    let over = 0, under = 0;
+    for (let k = 0; k < n; k++) {
+      const x0 = a + k * h, dx = h / m;
+      for (let i = 0; i < m; i++) {
+        const xa = x0 + i * dx, xb = xa + dx, xm = xa + dx / 2;
+        const da = P(xa + 1e-12) - f(xa), db = P(xb - 1e-12) - f(xb), dm = P(xm) - f(xm);
+        const d = (da + 4 * dm + db) / 6 * dx;     // シンプソンで小区間の面積
+        if (d > 0) over += d; else under -= d;
+      }
+    }
+    return { over, under };
+  }
+  // 区間の境目を必ず含む x の列
+  function xsFor(a, b, n, per) {
+    const h = (b - a) / n, xs = [];
+    for (let k = 0; k < n; k++) for (let i = 0; i <= per; i++) xs.push(a + k * h + h * i / per + (i === 0 ? 1e-9 : i === per ? -1e-9 : 0));
+    return xs;
+  }
+  function band(g, xs, upper, lower, col, alpha) {
+    const ctx = g.ctx;
+    ctx.save(); ctx.beginPath();
+    xs.forEach((x, i) => { const px = g.X(x), py = g.Y(upper(x)); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+    for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(g.X(xs[i]), g.Y(lower(xs[i])));
+    ctx.closePath(); ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.fill(); ctx.restore();
+  }
+  function drawApprox(g, f, a, b, n, mode, o) {
+    o = o || {};
+    const c = g.c, h = (b - a) / n, P = approxP(f, a, b, n, mode);
+    const per = Math.max(6, Math.ceil(240 / n)), xs = xsFor(a, b, n, per);
+    I.fill(g, f, a, b, { alpha: 0.13 });
+    band(g, xs, P, () => 0, c.accent, 0.1);
+    if (o.gaps !== false) {
+      band(g, xs, P, (x) => Math.min(P(x), f(x)), c.accent, 0.55);      // はみ出し
+      band(g, xs, (x) => Math.max(P(x), f(x)), P, c.teal, 0.5);          // 足りない
+    }
+    // 近似した図形の線
+    const lw = n > 30 ? 1 : 1.8;
+    for (let k = 0; k <= n; k++) {
+      const x = a + k * h, e = 1e-9, top = k === 0 ? P(x + e) : k === n ? P(x - e) : Math.max(P(x - e), P(x + e));
+      const odd = mode === 'simp' && k % 2 === 1;
+      g.line(x, 0, x, top, { color: c.accent, width: odd ? 1 : lw, dash: odd ? [3, 3] : null });
+    }
+    g.poly(xs.map((x) => [x, P(x)]), { color: c.accent, width: 2 });
+    D.curve(g, f, { x0: a, x1: b, color: c.primary, width: 2.6 });
+    // 高さを決めた点
+    if (n <= 24) {
+      const pts = [];
+      if (mode === 'mid') for (let k = 0; k < n; k++) pts.push(a + (k + 0.5) * h);
+      else if (mode === 'left') for (let k = 0; k < n; k++) pts.push(a + k * h);
+      else for (let k = 0; k <= n; k++) pts.push(a + k * h);
+      pts.forEach((x) => g.dot(x, f(x), { r: n > 12 ? 2.5 : 3.5, color: c.accent, stroke: false }));
+    }
+    return P;
+  }
+
+  /* ==========================================================
+     5.10(2) 公式の図（n = 4、点の名前つき）
+     ========================================================== */
+  function initFormulaFigs() {
+    const f = (x) => 1.2 + 0.35 * x + 0.8 * Math.sin(1.1 * x), a = 0, b = 4, n = 4;
+    document.querySelectorAll('canvas[data-fig]').forEach(function (cv) {
+      const mode = cv.dataset.fig;
+      const plot = new Plot(cv, { xmin: -0.45, xmax: 4.55, ymin: -0.85, ymax: 3.35, height: (w) => clamp(w * 0.5, 190, 270) });
+      plot.draw = function (g) {
+        const c = g.c;
+        g.grid({ step: 1, labels: false });
+        drawApprox(g, f, a, b, n, mode, { gaps: false });
+        const lab = (s, x, y, o) => g.tex(s, x, y, Object.assign({ size: 13, align: 'center' }, o));
+        if (mode === 'mid') {
+          for (let k = 1; k <= n; k++) {
+            const m = a + (k - 0.5);
+            g.line(m, 0, m, f(m), { color: c.accent, width: 1, dash: [3, 3] });
+            lab('\\red{f(m_' + k + ')}', m, f(m), { dy: -14 });
+            lab('m_' + k, m, 0, { valign: 'top', dy: 6, color: c.muted });
+          }
+          lab('a', 0, 0, { valign: 'top', dy: 6, color: c.muted }); lab('b', 4, 0, { valign: 'top', dy: 6, color: c.muted });
+        } else {
+          for (let k = 0; k <= n; k++) {
+            lab('\\red{f_' + k + '}', k, f(k), { dy: -14, dx: k === 0 ? 10 : k === n ? -10 : 0 });
+            lab('x_' + k, k, 0, { valign: 'top', dy: 6, color: c.muted });
+          }
+        }
+        if (mode === 'simp') { lab('\\red{\\text{かたまり }1}', 1, 0.55); lab('\\red{\\text{かたまり }2}', 3, 0.55); }
+        // 幅 h
+        const yh = -0.62;
+        g.arrow(0.5, yh, 0.04, yh, { color: c.accent, width: 1.5, head: 8 });
+        g.arrow(0.5, yh, 0.96, yh, { color: c.accent, width: 1.5, head: 8 });
+        lab('\\red{h}', 0.5, yh, { dy: -10 });
+        const cap = mode === 'mid' ? '\\text{長方形の高さ}=\\text{真ん中の値}' : mode === 'trap' ? '\\text{となりの点を線分でつなぐ}' : '\\text{3点ずつ放物線でつなぐ}';
+        g.texPx(cap, g.w - 8, 6, { align: 'right', valign: 'top', size: 13, color: c.accent });
+        g.texPx('\\blue{y=f(x)}', 8, 6, { align: 'left', valign: 'top', size: 13 });
+      };
+      plot.invalidate();
+    });
+  }
+
+  /* ==========================================================
+     5.10(2) 例の図（使った点・高さ・すきま）
+     ========================================================== */
+  function readGap(root, f, a, b, n, mode, exact, exTeX, valTeX) {
+    const P = approxP(f, a, b, n, mode), gp = gaps(f, P, a, b, n), v = quad(f, a, b, n, mode);
+    tex(root, 'val', '\\red{' + (valTeX || fm(v, 5)) + '}\\quad(\\text{本当は }' + exTeX + ')');
+    const sg = (x) => (x < 0 ? '-' : '') + sciTeX(Math.abs(x));
+    tex(root, 'gap', '\\red{\\text{はみ出し }' + sciTeX(gp.over) + '}\\quad\\teal{\\text{足りない }' + sciTeX(gp.under) + '}');
+    tex(root, 'err', '\\text{はみ出し}-\\text{足りない}=' + sg(v - exact));
+  }
+  function initExample(id, o) {
+    const root = $id(id);
+    const st = { m: o.modes[0].m };
+    const plot = new Plot(root.querySelector('canvas'), Object.assign({ ratio: [0.7, 0.46] }, o.view));
+    chipRow(R(root, 'modes'), o.modes, 0, (it) => { st.m = it.m; update(); });
+    function update() { const md = o.modes.find((x) => x.m === st.m); readGap(root, o.f, o.a, o.b, o.n, st.m, o.exact, o.exTeX, md.val); plot.invalidate(); }
+    plot.draw = function (g) {
+      const c = g.c, n = o.n, h = (o.b - o.a) / n;
+      g.grid({ step: o.step, stepY: o.stepY, xlabel: 'x', ylabel: 'y' });
+      drawApprox(g, o.f, o.a, o.b, n, st.m);
+      const md = o.modes.find((x) => x.m === st.m);
+      md.pts.forEach(function (p) {
+        g.tex(p[1], p[0], o.f(p[0]), { color: c.accent, size: 15, align: p[2] || 'center', dx: p[2] === 'left' ? 8 : p[2] === 'right' ? -8 : 0, dy: -14 });
+      });
+      g.texPx('\\blue{' + o.lab + '}', g.w - 8, 6, { align: 'right', valign: 'top', size: 14 });
+    };
+    update();
+  }
+  function initExamples() {
+    const X2 = { f: (x) => x * x, a: 0, b: 1, n: 2, exact: 1 / 3, exTeX: '\\frac13', lab: 'y=x^2', step: 0.25, stepY: 0.25,
+      view: { xmin: -0.14, xmax: 1.14, ymin: -0.1, ymax: 1.18 },
+      modes: [
+        { tex: '\\text{中点}', m: 'mid', val: '\\frac{5}{16}=0.3125', pts: [[0.25, '\\frac1{16}'], [0.75, '\\frac9{16}', 'right']] },
+        { tex: '\\text{台形}', m: 'trap', val: '\\frac38=0.375', pts: [[0, '0', 'left'], [0.5, '\\frac14'], [1, '1', 'right']] },
+        { tex: '\\text{シンプソン}', m: 'simp', val: '\\frac13', pts: [[0, '0', 'left'], [0.5, '\\frac14'], [1, '1', 'right']] },
+      ] };
+    const PI4 = { f: fP, a: 0, b: 1, n: 4, exact: Math.PI, exTeX: '\\pi=3.14159', lab: 'y=\\dfrac{4}{1+x^2}', step: 0.25, stepY: 1,
+      view: { xmin: -0.14, xmax: 1.14, ymin: -0.35, ymax: 4.7 },
+      modes: [
+        { tex: '\\text{台形}', m: 'trap', val: '3.13118', pts: [[0, '4', 'left'], [0.25, '3.765'], [0.5, '3.2'], [0.75, '2.56'], [1, '2', 'right']] },
+        { tex: '\\text{シンプソン}', m: 'simp', val: '3.14157', pts: [[0, '4', 'left'], [0.25, '3.765'], [0.5, '3.2'], [0.75, '2.56'], [1, '2', 'right']] },
+      ] };
+    if ($id('w-ex1')) initExample('w-ex1', X2);
+    if ($id('w-ex2')) initExample('w-ex2', PI4);
+  }
+
+  /* ==========================================================
+     5.10(3) n を増やすと、すきまはどう減る？
      ========================================================== */
   function initNInt() {
-    const root = $id('w-nint');
+    const root = $id('w-nint'), cvs = root.querySelectorAll('canvas');
     const FNS = [
       { tex: 'e^{-x^2}', f: fG, a: 0, b: 1, exact: G, ex: '0.74682413', lab: 'y=e^{-x^2}', view: { xmin: -0.12, xmax: 1.12, ymin: -0.1, ymax: 1.12 }, st: 0.25, sy: 0.25 },
       { tex: '\\dfrac{4}{1+x^2}', f: fP, a: 0, b: 1, exact: Math.PI, ex: '\\pi=3.14159265', lab: 'y=\\dfrac{4}{1+x^2}', view: { xmin: -0.12, xmax: 1.12, ymin: -0.4, ymax: 4.5 }, st: 0.25, sy: 1 },
       { tex: '\\dfrac{\\sin x}{x}', f: fS, a: 0, b: Math.PI, exact: SI, ex: '1.85193705', lab: 'y=\\dfrac{\\sin x}{x}', view: { xmin: -0.35, xmax: 3.6, ymin: -0.16, ymax: 1.12 }, st: 0.5, sy: 0.25 },
     ];
-    const MODES = [
-      { tex: '\\text{左端}', m: 'left', rule: 'h\\bigl\\{f_0+f_1+\\cdots+f_{n-1}\\bigr\\}',
-        how: '左端の高さの長方形。グラフが下がっていく所では、いつも大きすぎます（すきまが三角形のように残る）。' },
-      { tex: '\\text{中点}', m: 'mid', rule: 'h\\bigl\\{f(m_1)+f(m_2)+\\cdots+f(m_n)\\bigr\\}',
-        how: '真ん中の高さの長方形。はみ出す部分と足りない部分が打ち消し合うので、左端よりずっと正確です。' },
-      { tex: '\\text{台形}', m: 'trap', rule: '\\dfrac{h}{2}\\bigl\\{f_0+2f_1+\\cdots+2f_{n-1}+f_n\\bigr\\}',
-        how: '上の端を線分でつないだ台形。残るのは曲線の「曲がり」によるすきまだけです。' },
-      { tex: '\\text{シンプソン}', m: 'simp', rule: '\\dfrac{h}{3}\\bigl\\{f_0+4f_1+2f_2+\\cdots+4f_{n-1}+f_n\\bigr\\}',
-        how: '2つの区間ごとに、3点を通る放物線（赤い曲線）でつなぎます。青いグラフとほとんど重なって見えます。' },
-    ];
-    const st = { k: 0, m: 0, n: 4 };
+    const st = { k: 0, m: 2, n: 2 };
     const F = () => FNS[st.k], M = () => MODES[st.m];
-    const plot = new Plot(root.querySelector('canvas'), Object.assign({ ratio: [0.8, 0.48] }, F().view));
-    const sn = slider(root.querySelector('.controls'), { tex: '\\red{n}', min: 1, max: 40, step: 1, value: st.n, color: 'accent', aria: '分ける数 n' });
+    const plot = new Plot(cvs[0], Object.assign({ ratio: [0.8, 0.46] }, F().view));
+    const pg = new Plot(cvs[1], { xmin: F().view.xmin, xmax: F().view.xmax, ymin: -1, ymax: 1, ratio: [0.6, 0.26] });
+    const sn = slider(root.querySelector('.controls'), { tex: '\\red{n}', min: 1, max: 32, step: 1, value: st.n, color: 'accent', aria: '分ける数 n' });
     sn.on((v) => { st.n = v; update(); });
-    chipRow(R(root, 'fns'), FNS, 0, (it, i) => { st.k = i; plot.setView(F().view); update(); });
-    chipRow(R(root, 'modes'), MODES, 0, (it, i) => { st.m = i; update(); });
-    const nEff = () => (M().m === 'simp' && st.n % 2 ? st.n + 1 : st.n);
+    chipRow(R(root, 'fns'), FNS, st.k, (it, i) => { st.k = i; plot.setView(F().view); update(); });
+    chipRow(R(root, 'modes'), MODES, st.m, (it, i) => { st.m = i; update(); });
+    let scale = 1;
     function update() {
-      const f = F(), m = M(), n = nEff(), h = (f.b - f.a) / n, v = quad(f.f, f.a, f.b, n, m.m);
-      const vs = v.toFixed(8), es = f.exact.toFixed(8);
-      tex(root, 'rule', m.rule + ',\\ \\ h=\\dfrac{' + (f.b === Math.PI ? '\\pi' : fm(f.b - f.a)) + '}{' + n + '}' + '=' + fm(h, 4));
-      tex(root, 'val', '\\red{' + digitsTeX(vs, es) + '}\\quad(n=' + n + ')');
+      const f = F(), m = M().m, n = evenN(st.n, m);
+      // 拡大図の縦の範囲は、n = 2 のときのすきまの大きさに合わせて固定（n を増やすと細くなるのが見える）
+      const P2 = approxP(f.f, f.a, f.b, 2, m);
+      scale = 0;
+      for (let i = 0; i <= 400; i++) { const x = f.a + (f.b - f.a) * i / 400; scale = Math.max(scale, Math.abs(P2(x) - f.f(x))); }
+      scale = scale || 1;
+      pg.setView({ xmin: f.view.xmin, xmax: f.view.xmax, ymin: -scale * 1.15, ymax: scale * 1.45 });
+      const P = approxP(f.f, f.a, f.b, n, m), gp = gaps(f.f, P, f.a, f.b, n), v = quad(f.f, f.a, f.b, n, m);
+      tex(root, 'val', '\\red{' + digitsTeX(v.toFixed(8), f.exact.toFixed(8)) + '}\\quad(n=' + n + ')');
       tex(root, 'exact', f.ex + '\\cdots');
-      tex(root, 'err', sciTeX(Math.abs(v - f.exact)));
-      setHTML(R(root, 'how'), m.how + (m.m === 'simp' && st.n % 2 ? '　シンプソンは $n$ が偶数なので、$n=' + n + '$ で計算しています。' : '') + '　緑：本当の値と合っている桁');
-      plot.invalidate();
+      tex(root, 'gap', '\\red{\\text{はみ出し }' + sciTeX(gp.over) + '}\\quad\\teal{\\text{足りない }' + sciTeX(gp.under) + '}');
+      tex(root, 'err', '\\text{はみ出し}-\\text{足りない}=' + (v - f.exact < 0 ? '-' : '') + sciTeX(Math.abs(v - f.exact)));
+      let s;
+      if (m === 'left') s = '左端の長方形は、グラフが下がる所でいつもはみ出します（赤）。$n$ を2倍にしても、すきまの合計は半分にしかなりません。';
+      else if (m === 'mid') s = '中点の長方形は、1本の中で「はみ出し」と「足りない」が打ち消し合います。$n$ を2倍にすると、すきまの幅も高さも半分で、誤差は約 $\\frac14$。';
+      else if (m === 'trap') s = '台形は、曲線の曲がりの分だけすきまができます。$n$ を2倍にすると、すきまの幅も高さも半分で、誤差は約 $\\frac14$。';
+      else s = '放物線は曲線にほとんど重なり、すきまは上の図では見えません。下の拡大図でも、$n$ を増やすとすぐに平らになります（$n$ を2倍で誤差は約 $\\frac1{16}$）。';
+      setHTML(R(root, 'how'), s + (m === 'simp' && st.n % 2 ? '　（シンプソンは $n$ が偶数なので $n=' + n + '$）' : ''));
+      plot.invalidate(); pg.invalidate();
     }
     plot.draw = function (g) {
-      const c = g.c, f = F(), m = M(), n = nEff();
+      const f = F();
       g.grid({ step: f.st, stepY: f.sy, xlabel: 'x', ylabel: 'y' });
-      if (m.m === 'simp') simpson(g, f.f, f.a, f.b, n);
-      else I.rects(g, f.f, f.a, f.b, n, m.m, { dots: true });
-      D.curve(g, f.f, { x0: f.a, x1: f.b, color: c.primary, width: 3 });
-      if (f.b === Math.PI) g.tex('x=\\pi', Math.PI, 0, { color: c.accent, size: 13, align: 'left', valign: 'top', dx: 4, dy: 18 });
+      drawApprox(g, f.f, f.a, f.b, evenN(st.n, M().m), M().m);
+      if (f.b === Math.PI) g.tex('x=\\pi', Math.PI, 0, { color: g.c.muted, size: 13, align: 'left', valign: 'top', dx: 4, dy: 18 });
       g.texPx('\\blue{' + f.lab + '}', g.w - 10, 8, { align: 'right', valign: 'top', size: 15 });
     };
-    // 2区間ごとに、3点を通る放物線で近似した図
-    function simpson(g, f, a, b, n) {
-      const c = g.c, ctx = g.ctx, h = (b - a) / n;
-      for (let k = 0; k < n; k += 2) {
-        const x0 = a + k * h, x1 = x0 + h, x2 = x1 + h, y0 = f(x0), y1 = f(x1), y2 = f(x2);
-        const P = (x) => y0 * (x - x1) * (x - x2) / (2 * h * h) - y1 * (x - x0) * (x - x2) / (h * h) + y2 * (x - x0) * (x - x1) / (2 * h * h);
-        const pts = [];
-        for (let i = 0; i <= 24; i++) { const x = x0 + 2 * h * i / 24; pts.push([x, P(x)]); }
-        ctx.save(); ctx.beginPath(); ctx.moveTo(g.X(x0), g.Y(0));
-        pts.forEach((p) => ctx.lineTo(g.X(p[0]), g.Y(p[1])));
-        ctx.lineTo(g.X(x2), g.Y(0)); ctx.closePath();
-        ctx.globalAlpha = 0.16; ctx.fillStyle = c.accent; ctx.fill(); ctx.restore();
-        g.line(x0, 0, x0, y0, { color: c.accent, width: n > 30 ? 1 : 1.5 });
-        g.line(x2, 0, x2, y2, { color: c.accent, width: n > 30 ? 1 : 1.5 });
-        g.line(x1, 0, x1, y1, { color: c.accent, width: 1, dash: [3, 3] });
-        g.poly(pts, { color: c.accent, width: 2 });
-        if (n <= 24) [[x0, y0], [x1, y1], [x2, y2]].forEach((p) => g.dot(p[0], p[1], { r: 3, color: c.accent, stroke: false }));
-      }
-    }
+    pg.draw = function (g) {
+      const c = g.c, f = F(), m = M().m, n = evenN(st.n, m), P = approxP(f.f, f.a, f.b, n, m);
+      const d = (x) => P(x) - f.f(x), xs = xsFor(f.a, f.b, n, Math.max(6, Math.ceil(300 / n)));
+      g.line(g.xmin, 0, g.xmax, 0, { color: c.axis, width: 1.2 });
+      band(g, xs, (x) => Math.max(0, d(x)), () => 0, c.accent, 0.55);
+      band(g, xs, () => 0, (x) => Math.min(0, d(x)), c.teal, 0.5);
+      g.poly(xs.map((x) => [x, d(x)]), { color: c.text, width: 1 });
+      g.texPx('\\text{すきまの拡大（}\\red{\\text{はみ出し}}\\text{ が上、}\\teal{\\text{足りない}}\\text{ が下）}', 6, 4, { align: 'left', valign: 'top', size: 12, color: c.muted });
+      g.texPx('\\text{縦の範囲 }\\pm' + sciTeX(scale), g.w - 6, g.h - 4, { align: 'right', valign: 'bottom', size: 12, color: c.muted });
+    };
     update();
   }
 
@@ -158,7 +322,7 @@
       });
     }
     const at = (P, x) => { let best = P[0]; P.forEach((q) => { if (Math.abs(q[0] - x) < Math.abs(best[0] - x)) best = q; }); return best[1]; };
-    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.32, xmax: 3.12, ymin: -17.2, ymax: 0.9, ratio: [0.85, 0.55] });
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.32, xmax: 3.12, ymin: -17.2, ymax: 0.9, ratio: [0.7, 0.44] });
     const sp = slider(root.querySelector('.controls'), { tex: '\\red{n}', min: 0, max: 3, step: 0.1, value: st.p, color: 'accent', aria: '分ける数 n（10 の何乗か）', fmt: (v) => String(Math.round(Math.pow(10, v))) });
     sp.on((v) => { st.p = v; update(); });
     chipRow(R(root, 'fns'), FNS, 0, (it, i) => { st.k = i; build(); update(); });
@@ -327,6 +491,8 @@
   }
 
   D.boot([
+    [initFormulaFigs, 'main'],
+    [initExamples, 'main'],
     [initNInt, 'w-nint'],
     [initErr, 'w-err'],
     [initPi, 'w-pi'],

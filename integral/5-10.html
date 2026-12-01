@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020044"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020044">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
-<link rel="stylesheet" href="css/int.css?v=202612020044">
-<link rel="stylesheet" href="css/5-10.css?v=202612020044">
+<script src="../assets/mathjax.js?v=202612020147"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020147">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
+<link rel="stylesheet" href="css/int.css?v=202612020147">
+<link rel="stylesheet" href="css/5-10.css?v=202612020147">
 </head>
 <body class="chapter ch1 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -48,7 +48,7 @@
       <li>中点の長方形・台形公式・シンプソンの公式で、定積分の近似値を計算できる。</li>
       <li>分ける数 $n$ を増やすと誤差がどう減るか（台形は $\frac{1}{n^2}$、シンプソンは $\frac{1}{n^4}$）を、表とグラフで説明できる。</li>
     </ol>
-    <div class="goal-meta">図 5つ ・ 確認問題 3問 ・ この節は試作です（目次には載っていません）</div>
+    <div class="goal-meta">図 10個 ・ 確認問題 3問 ・ この節は試作です（目次には載っていません）</div>
   </div>
 
   <p class="prereq">この節で使うこと：<a href="5-1.html">5.1節</a>の 長方形の和（区分求積）、<a href="5-2.html">5.2節</a>の 微分積分学の基本定理、<a href="../diff/4-9.html">4.9節</a>の 数値微分と誤差、<a href="../diff/4-1.html">4.1節</a>の ボールの落下 $x=5t^2$</p>
@@ -79,36 +79,71 @@
 
     <p>
       $a\leqq x\leqq b$ を $n$ 等分し、幅を $\red{h}=\dfrac{b-a}{n}$、分けた点を $x_0=a,\ x_1,\ x_2,\ \cdots,\ x_n=b$ とします。$f(x_k)$ を短く $f_k$ と書きます。
-      グラフの上の端を<b>何で近似するか</b>で、3つの方法があります。
+      グラフの上の端を<b>何で近似するか</b>で、3つの方法があります。下の図は、どれも $n=4$ に分けた例です（青い曲線が $y=f(x)$、赤が近似した図形）。
     </p>
+
     <h3 class="h-mini">中点の長方形：上の端を水平な線で近似</h3>
     <div class="eq-box">$$\int_a^bf(x)\,dx\approx\red{h}\Bigl\{f(m_1)+f(m_2)+\cdots+f(m_n)\Bigr\}\qquad(m_k\text{ は }k\text{ 番目の区間の真ん中})$$</div>
-    <h3 class="h-mini">台形公式：上の端を直線（線分）で近似</h3>
-    <p>$k$ 番目の台形の面積は $\dfrac{f_{k-1}+f_k}{2}\red{h}$ です。全部足すと、両端以外の $f_k$ は2回ずつ出てくるので</p>
-    <div class="eq-box">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{2}\Bigl\{f_0+2f_1+2f_2+\cdots+2f_{n-1}+f_n\Bigr\}$$</div>
-    <h3 class="h-mini">シンプソンの公式：上の端を放物線で近似</h3>
+    <div class="stage quiz-fig d510-fig"><canvas data-fig="mid" aria-label="中点の長方形。高さは各区間の真ん中 m_k での値 f(m_k)、幅は h"></canvas></div>
     <p>
-      区間を2つずつ組にして（$n$ は偶数）、3点 $(x_0,f_0),\ (x_1,f_1),\ (x_2,f_2)$ を通る放物線の下の面積を使います。真ん中の点を $x=0$ にずらして、放物線を $y=px^2+qx+r$ とすると、$f_1=r$、$f_0+f_2=2ph^2+2r$ なので
+      $k$ 番目の長方形は、幅 $\red{h}$、高さ $f(m_k)$（区間の真ん中での値）です。長方形の面積 $\red{h}\times f(m_k)$ を $n$ 本分足したのが上の式です。
+    </p>
+
+    <h3 class="h-mini">台形公式：上の端を直線（線分）で近似</h3>
+    <div class="eq-box">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{2}\Bigl\{f_0+2f_1+2f_2+\cdots+2f_{n-1}+f_n\Bigr\}$$</div>
+    <div class="stage quiz-fig d510-fig"><canvas data-fig="trap" aria-label="台形公式。となりの点 (x_k, f_k) を線分でつないだ台形"></canvas></div>
+    <p>
+      となりの点 $(x_{k-1},f_{k-1})$ と $(x_k,f_k)$ を線分でつなぐと、$k$ 番目は高さ $f_{k-1}$ と $f_k$、幅 $\red{h}$ の台形（横にたおした台形）で、面積は $\dfrac{f_{k-1}+f_k}{2}\red{h}$ です。
+      全部足すと、両端の $f_0,\ f_n$ 以外は、となりの2つの台形で2回ずつ使われるので、係数が $2$ になります。
+    </p>
+
+    <h3 class="h-mini">シンプソンの公式：上の端を放物線で近似</h3>
+    <div class="eq-box eq-hero">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{3}\Bigl\{f_0+4f_1+2f_2+4f_3+2f_4+\cdots+4f_{n-1}+f_n\Bigr\}\qquad(n\text{ は偶数})$$</div>
+    <div class="stage quiz-fig d510-fig"><canvas data-fig="simp" aria-label="シンプソンの公式。3点ずつ放物線でつないだ2つのかたまり"></canvas></div>
+    <p>
+      区間を2つずつ組にして、3点 $(x_0,f_0),\ (x_1,f_1),\ (x_2,f_2)$ を通る放物線（赤い曲線）の下の面積を使います。図では、$x_0\sim x_2$ と $x_2\sim x_4$ の2つのかたまりです。
+      1つのかたまりの面積は $\dfrac{\red{h}}{3}(f_0+4f_1+f_2)$ になります。真ん中の点を $x=0$ にずらして、放物線を $y=px^2+qx+r$ とすると、$f_1=r$、$f_0+f_2=2ph^2+2r$ なので
     </p>
     <div class="eq-box">$$\begin{aligned}\int_{-h}^{h}(px^2+qx+r)\,dx&=\frac{2ph^3}{3}+2rh=\frac{h}{3}\bigl(2ph^2+6r\bigr)\\&=\frac{h}{3}\bigl(f_0+f_2-2f_1+6f_1\bigr)=\frac{\red{h}}{3}\bigl(f_0+4f_1+f_2\bigr)\end{aligned}$$</div>
     <p>
-      これを全部の組について足すと
+      これを全部のかたまりについて足すと、上の式になります。かたまりの境目の点（$f_2,\ f_4,\ \cdots$）は2回使われるので係数 $2$、かたまりの真ん中の点は係数 $4$ です。係数は、両端が $1$、あとは $4,\,2,\,4,\,2,\,\cdots,\,4$ と交互に並びます。
     </p>
-    <div class="eq-box eq-hero">$$\int_a^bf(x)\,dx\approx\frac{\red{h}}{3}\Bigl\{f_0+4f_1+2f_2+4f_3+2f_4+\cdots+4f_{n-1}+f_n\Bigr\}$$</div>
-    <p>係数は、両端が $1$、あとは $4,\,2,\,4,\,2,\,\cdots,\,4$ と交互に並びます。</p>
 
     <h3 class="h-mini">例1：$\displaystyle\int_0^1x^2\,dx=\frac13$ を $n=2$ で</h3>
     <p>$h=\dfrac12$、$f_0=0,\ f_1=\dfrac14,\ f_2=1$（中点は $f\left(\frac14\right)=\frac{1}{16},\ f\left(\frac34\right)=\frac{9}{16}$）です。</p>
     <div class="eq-box">$$\begin{aligned}\text{中点}&=\frac12\left(\frac1{16}+\frac9{16}\right)=\frac{5}{16}=0.3125\\\text{台形}&=\frac14\left(0+2\cdot\frac14+1\right)=\frac14\cdot\frac32=\frac38=0.375\\\text{シンプソン}&=\frac16\left(0+4\cdot\frac14+1\right)=\frac16\cdot2=\frac13\end{aligned}$$</div>
+    <div class="widget d510-ex" id="w-ex1">
+      <div class="widget-head">例1の図：$\blue{y=x^2}$、$n=2$ <span class="hint">方法を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="modes"></div></div>
+      <div class="stage"><canvas aria-label="y = x² を n = 2 で近似した図。使った点の高さと、はみ出し・足りない部分"></canvas></div>
+      <div class="panel"><div class="readout">
+        <div class="row"><span class="k">近似値</span><span class="tex big" data-r="val"></span></div>
+        <div class="row"><span class="k">すきま</span><span class="tex" data-r="gap"></span></div>
+        <div class="row"><span class="k">誤差</span><span class="tex" data-r="err"></span></div>
+      </div></div>
+    </div>
     <p>
-      シンプソンの公式は、たった $n=2$ で<b>ぴったり</b> $\dfrac13$ になりました。$y=x^2$ はもともと放物線なので、放物線で近似しても<b>ずれがない</b>からです。
+      図の<b>濃い赤</b>は近似した図形が曲線から<b>はみ出した</b>部分（大きすぎる分）、<b>緑</b>は曲線の下なのに<b>足りない</b>部分です。誤差＝はみ出し－足りない、です。
+      台形は曲線の上にはみ出すので大きすぎ（$\frac38\gt\frac13$）、中点ははみ出しと足りないが打ち消し合って、台形より誤差が小さくなります。
+      シンプソンの公式は、たった $n=2$ で<b>ぴったり</b> $\dfrac13$ になりました。$y=x^2$ はもともと放物線なので、放物線で近似すると<b>すきまがない</b>からです。
     </p>
 
     <h3 class="h-mini">例2：$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx$ を $n=4$ で</h3>
     <p>$h=\dfrac14$ です。分けた点での値は</p>
     <div class="eq-box">$$f_0=4,\quad f_1=\frac{4}{1+\frac1{16}}=\frac{64}{17}\approx3.76471,\quad f_2=\frac{4}{1+\frac14}=\frac{16}{5}=3.2,\quad f_3=\frac{4}{1+\frac9{16}}=\frac{64}{25}=2.56,\quad f_4=2$$</div>
     <div class="eq-box">$$\begin{aligned}\text{台形}&=\frac18\bigl(4+2\times3.76471+2\times3.2+2\times2.56+2\bigr)\\&=\frac18\times25.04941=3.13118\\\text{シンプソン}&=\frac1{12}\bigl(4+4\times3.76471+2\times3.2+4\times2.56+2\bigr)\\&=\frac1{12}\times37.69882=3.14157\end{aligned}$$</div>
+    <div class="widget d510-ex" id="w-ex2">
+      <div class="widget-head">例2の図：$\blue{y=\dfrac{4}{1+x^2}}$、$n=4$ <span class="hint">方法を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="modes"></div></div>
+      <div class="stage"><canvas aria-label="y = 4/(1+x²) を n = 4 で近似した図。使った点の高さと、はみ出し・足りない部分"></canvas></div>
+      <div class="panel"><div class="readout">
+        <div class="row"><span class="k">近似値</span><span class="tex big" data-r="val"></span></div>
+        <div class="row"><span class="k">すきま</span><span class="tex" data-r="gap"></span></div>
+        <div class="row"><span class="k">誤差</span><span class="tex" data-r="err"></span></div>
+      </div></div>
+    </div>
     <p>
+      台形は、曲線が上にふくらんでいる所（左側）で<b>足りない</b>（緑）部分ができ、全体として少し小さくなります。シンプソンの放物線は曲線とほとんど重なり、すきまは図ではもう見えません。
       じつはこの定積分の本当の値は<b>円周率 $\pi=3.14159\cdots$</b> です。5.3節の公式 $\displaystyle\int\frac{dx}{1+x^2}=\tan^{-1}x+C$（$C$ は積分定数）を使うと
     </p>
     <div class="eq-box">$$\int_0^1\frac{4}{1+x^2}\,dx=\Bigl[4\tan^{-1}x\Bigr]_0^1=4\cdot\frac\pi4-0=\pi$$</div>
@@ -126,26 +161,27 @@
       <p class="key-note">例：$\displaystyle\int_0^1\frac{4}{1+x^2}\,dx=\pi$ を $n=4$ で計算すると、台形 $3.13118$、シンプソン $3.14157$。</p>
     </div>
 
-    <h2 class="h-sub"><span class="tag">(3)</span>図で見る：長方形・台形・放物線</h2>
+    <h2 class="h-sub"><span class="tag">(3)</span>$n$ を増やすと、すきまはどう減る？</h2>
 
     <p>
-      下の図で、3つの方法がグラフの上の端をどう近似しているか見てみましょう。赤い線が近似に使う形、赤のうす塗りが近似した面積です。
-      シンプソンを選ぶと、2つの区間ごとに放物線（赤い曲線）が描かれ、青いグラフとほとんど重なります。
+      例の図で見たように、<b>誤差は、近似した図形と曲線のすきまの面積</b>です（はみ出し－足りない）。分ける数 $n$ を増やすと、すきまはどう小さくなるでしょう。
+      下の図で方法を選び、$n$ のスライダーを動かしてみましょう。下の段は、すきま（近似した図形の高さ－曲線の高さ）を<b>縦に拡大</b>したグラフです。縦の範囲は $n=2$ のときに合わせて固定してあるので、$n$ を増やすとすきまが細く、低くなっていくのが見えます。
     </p>
 
     <div class="widget" id="w-nint">
-      <div class="widget-head">数値積分の3つの方法 <span class="hint">関数・方法を選ぶ／分ける数 $\red{n}$ を変える</span></div>
+      <div class="widget-head">すきま（誤差）が小さくなるようす <span class="hint">関数・方法を選ぶ／分ける数 $\red{n}$ を変える</span></div>
       <div class="panel" style="padding-bottom:0">
         <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
         <div class="btn-row"><span class="lbl-sm">方法</span><div class="chips" data-r="modes"></div></div>
       </div>
-      <div class="stage"><canvas aria-label="関数のグラフと、それを長方形・台形・放物線で近似した図"></canvas></div>
+      <div class="stage"><canvas aria-label="関数のグラフと近似した図形。はみ出し・足りない部分を色で塗る"></canvas></div>
+      <div class="stage int-sub"><canvas aria-label="すきま（近似した図形の高さ − 曲線の高さ）を縦に拡大したグラフ"></canvas></div>
       <div class="panel two">
         <div class="controls"></div>
         <div class="readout">
-          <div class="row"><span class="k">公式</span><span class="tex" data-r="rule"></span></div>
           <div class="row"><span class="k">近似値</span><span class="tex big" data-r="val"></span></div>
           <div class="row"><span class="k">本当の値</span><span class="tex" data-r="exact"></span></div>
+          <div class="row"><span class="k">すきま</span><span class="tex" data-r="gap"></span></div>
           <div class="row"><span class="k">誤差</span><span class="tex" data-r="err"></span></div>
           <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
         </div>
@@ -157,10 +193,8 @@
     </p>
     <div class="eq-box">$$\int_0^1e^{-x^2}\,dx=0.746824\cdots,\qquad\int_0^\pi\frac{\sin x}{x}\,dx=1.851937\cdots$$</div>
 
-    <h2 class="h-sub"><span class="tag">(4)</span>$n$ を増やすと、誤差はどう減る？</h2>
-
     <p>
-      $\displaystyle\int_0^1e^{-x^2}\,dx=0.7468241\cdots$ を、$n$ を2倍ずつにして計算した誤差（本当の値との差）です。
+      $\displaystyle\int_0^1e^{-x^2}\,dx$ を、$n$ を2倍ずつにして計算した誤差（すきまの面積）を表にすると、次のようになります。
     </p>
     <div class="table-wrap" style="margin:8px 0 14px"><table class="ratio-table int-tab">
       <thead><tr><th>$n$</th><th>$2$</th><th>$4$</th><th>$8$</th><th>$16$</th><th>$n$ を2倍にすると</th></tr></thead>
@@ -173,11 +207,34 @@
     <p>
       $n$ を2倍にすると、左端の長方形の誤差は $\frac12$、台形は $\frac14=\frac1{2^2}$、シンプソンは $\frac1{16}=\frac1{2^4}$ になっています。
       つまり、誤差はおよそ<b>左端の長方形は $\dfrac1n$、台形は $\dfrac{1}{n^2}$、シンプソンは $\dfrac{1}{n^4}$</b> に比例します。
-      4.9節の数値微分のときと同じように、横軸・縦軸とも10倍ごとの目盛り（両対数のグラフ）にすると、この違いが<b>直線の傾き</b>として見えます。
+      なぜこんなに差がつくのか、1本の区間（幅 $h$）のすきまで考えます。
+    </p>
+    <ul>
+      <li><b>左端の長方形</b>：曲線の傾きの分だけずれます。すきまは三角形のような形で、面積は「傾き×$h$×$h$」くらい、$h^2$ に比例。$n$ 本足すと $n\times h^2\propto\dfrac1n$。</li>
+      <li><b>台形</b>：線分でつなぐので、傾きのずれは消えます。残るのは曲線の<b>曲がり</b>による弓形のすきまで、幅 $h$・高さ $h^2$ くらい、面積は $h^3$ に比例。$n$ 本足すと $n\times h^3\propto\dfrac1{n^2}$。</li>
+      <li><b>シンプソン</b>：放物線は曲がりも表せるので、さらに小さい $h^5$ のすきましか残りません。$n$ 本足すと $\dfrac1{n^4}$。</li>
+    </ul>
+    <p>
+      また、中点の長方形の誤差は、台形の誤差のおよそ半分で、向きが反対（台形が大きすぎるときは中点が小さすぎる）です。そこで、同じ分け方の中点と台形で「$(\text{中点}\times2+\text{台形})\div3$」を計算すると、ずれが打ち消し合います。じつはこれが、分ける数を2倍にしたシンプソンの公式と同じ式になります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜誤差の減り方</div>
+      <p class="key-lead key-big">$n$ を2倍にすると、台形の誤差は $\frac14$、シンプソンの誤差は $\frac1{16}$ になる</p>
+      $$\text{誤差}\ \propto\ \frac1n\ (\text{左端・右端}),\qquad\frac1{n^2}\ (\text{中点・台形}),\qquad\frac1{n^4}\ (\text{シンプソン})$$
+      <ul>
+        <li>誤差は、近似した図形と曲線のすきまの面積（はみ出し－足りない）</li>
+        <li>同じ計算の手間（$f$ の値の数）なら、シンプソンがいちばん正確</li>
+      </ul>
+      <p class="key-note">例：台形で誤差 $0.001$ のとき、$n$ を10倍にすると誤差は約 $0.00001$（$\frac1{100}$）。</p>
+    </div>
+
+    <h3 class="h-mini">補足：両対数のグラフで見る</h3>
+    <p>
+      横軸を $n$、縦軸を誤差にして、どちらも10倍ごとの目盛り（両対数）にすると、誤差の減り方が<b>直線の傾き</b>（$-1,\,-2,\,-4$）として見えます（4.9節の数値微分と同じ見方です）。
     </p>
 
     <div class="widget" id="w-err">
-      <div class="widget-head">$\red{n}$ を増やすと、誤差はどうなる？ <span class="hint">関数を選ぶ／$n$ のスライダーを動かす（横軸・縦軸とも 10 倍ごとの目盛り）</span></div>
+      <div class="widget-head">$\red{n}$ と誤差（両対数） <span class="hint">関数を選ぶ／$n$ のスライダーを動かす</span></div>
       <div class="panel" style="padding-bottom:0">
         <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="fns"></div></div>
       </div>
@@ -192,28 +249,6 @@
           <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
         </div>
       </div>
-    </div>
-
-    <p>
-      なぜ、こんなに差がつくのでしょう。グラフを $n$ 個の区間に分けたとき、幅 $h$ の1つの区間の中で、曲線と近似の形の<b>すきま</b>を考えます。
-    </p>
-    <ul>
-      <li><b>左端の長方形</b>：曲線の傾きの分だけずれます。すきまは「傾き×$h$×$h$」くらいで $h^2$ に比例。$n$ 個足すと $n\times h^2\propto\dfrac1n$。</li>
-      <li><b>台形</b>：直線でつなぐので、傾きのずれは消えます。残るのは曲線の<b>曲がり</b>によるすきまで、$h^3$ に比例。$n$ 個足すと $n\times h^3\propto\dfrac1{n^2}$。</li>
-      <li><b>シンプソン</b>：放物線は曲がりも表せるので、さらに小さい $h^5$ のすきましか残りません。$n$ 個足すと $\dfrac1{n^4}$。</li>
-    </ul>
-    <p>
-      また、中点の長方形の誤差は、台形の誤差のおよそ半分で、向きが反対（台形が大きすぎるときは中点が小さすぎる）です。そこで、同じ分け方の中点と台形で「$(\text{中点}\times2+\text{台形})\div3$」を計算すると、ずれが打ち消し合います。じつはこれが、分ける数を2倍にしたシンプソンの公式と同じ式になります。
-    </p>
-
-    <div class="key"><div class="key-ttl">覚える｜誤差の減り方</div>
-      <p class="key-lead key-big">$n$ を2倍にすると、台形の誤差は $\frac14$、シンプソンの誤差は $\frac1{16}$ になる</p>
-      $$\text{誤差}\ \propto\ \frac1n\ (\text{左端・右端}),\qquad\frac1{n^2}\ (\text{中点・台形}),\qquad\frac1{n^4}\ (\text{シンプソン})$$
-      <ul>
-        <li>両対数のグラフでは、誤差が傾き $-1,\,-2,\,-4$ の直線になる</li>
-        <li>同じ計算の手間（$f$ の値の数）なら、シンプソンがいちばん正確</li>
-      </ul>
-      <p class="key-note">例：台形で誤差 $0.001$ のとき、$n$ を10倍にすると誤差は約 $0.00001$（$\frac1{100}$）。</p>
     </div>
 
     <h3 class="h-mini">円周率を計算する</h3>
@@ -240,7 +275,7 @@
       シンプソンの公式は、$n=128$ で小数第12位まで合います（この関数では、たまたまシンプソンの誤差が $\frac1{n^4}$ よりさらに速く、$\frac1{n^6}$ で減ります）。実際の計算ソフトは、このような方法を工夫して、ほとんど一瞬で何桁もの正しい値を出しています。
     </p>
 
-    <h2 class="h-sub"><span class="tag">(5)</span>現実の話</h2>
+    <h2 class="h-sub"><span class="tag">(4)</span>現実の話</h2>
 
     <h3 class="h-mini">ゲームの物理は「長方形の和」</h3>
     <p>
@@ -354,11 +389,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020044"></script>
-<script src="../assets/plot.js?v=202612020044"></script>
-<script src="../assets/game.js?v=202612020044"></script>
-<script src="../diff/js/diff-common.js?v=202612020044"></script>
-<script src="js/int-common.js?v=202612020044"></script>
-<script src="js/5-10.js?v=202612020044"></script>
+<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/plot.js?v=202612020147"></script>
+<script src="../assets/game.js?v=202612020147"></script>
+<script src="../diff/js/diff-common.js?v=202612020147"></script>
+<script src="js/int-common.js?v=202612020147"></script>
+<script src="js/5-10.js?v=202612020147"></script>
 </body>
 </html>

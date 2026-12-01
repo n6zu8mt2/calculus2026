@@ -119,7 +119,7 @@
       tex(root, 'sin', '\\sin x=' + fm(Math.sin(x), 4) + ',\\quad \\dfrac{2\\amber{t}}{1+\\amber{t}^2}=' + fm(2 * t / (1 + t2), 4));
       setHTML(R(root, 'how'), Math.abs(x) > 2.4
         ? '$x$ が $\\pi$ に近づくと、点 P は A に近づき、直線は縦に近づいて $t=\\tan\\frac x2$ はとても大きくなります（$x=\\pi$ では使えない）。'
-        : 'A での角（円周角）はいつも中心角 $x$ の半分。直線 AP が $Y$ 軸と交わる高さ（金色）が $t=\\tan\\frac x2$ です。');
+        : 'A での角（円周角）はいつも中心角 $x$ の半分。直線 AP が $Y$ 軸と交わる高さ（茶色）が $t=\\tan\\frac x2$ です。');
       plot.invalidate();
     }
     plot.draw = function (g) {
@@ -157,6 +157,59 @@
   }
 
   /* ==========================================================
+     5.7(8) コンセントの電圧の波と実効値
+     ========================================================== */
+  function initAC() {
+    const root = $id('w-ac');
+    const cvs = root.querySelectorAll('canvas');
+    const st = { f: 50, ve: 100 };
+    const pV = new Plot(cvs[0], { xmin: -16, xmax: 46, ymin: -330, ymax: 330, ratio: [0.8, 0.4] });
+    const pS = new Plot(cvs[1], { xmin: -16, xmax: 46, ymin: -8000, ymax: 92000, ratio: [0.5, 0.22] });
+    chipRow(R(root, 'fs'), [{ tex: '\\text{東日本 }50\\,\\mathrm{Hz}', f: 50 }, { tex: '\\text{西日本 }60\\,\\mathrm{Hz}', f: 60 }], 0, (it) => { st.f = it.f; update(); });
+    chipRow(R(root, 'vs'), [{ tex: '\\text{家庭用 }100\\,\\mathrm{V}', v: 100 }, { tex: '\\text{エアコン用 }200\\,\\mathrm{V}', v: 200 }], 0, (it) => { st.ve = it.v; update(); });
+    const Vm = () => st.ve * Math.SQRT2;
+    const V = (ms) => Vm() * Math.sin(2 * PI * st.f * ms / 1000);
+    function update() {
+      const f = st.f, T = 1000 / f;
+      tex(root, 'f', 'f=' + f + '\\ \\mathrm{Hz},\\quad T=\\dfrac{1}{' + f + '}\\approx' + fm(1 / f, 4) + '\\ \\text{秒},\\quad \\omega=2\\pi f=' + 2 * f + '\\pi\\approx' + fm(2 * PI * f, 0));
+      tex(root, 'vm', 'V_m=' + st.ve + '\\sqrt2\\approx' + fm(Vm(), 0) + '\\ \\mathrm{V}');
+      tex(root, 've', '\\sqrt{V^2\\text{ の平均}}=\\sqrt{\\dfrac{V_m^2}{2}}=\\dfrac{V_m}{\\sqrt2}=\\teal{' + st.ve + '\\ \\mathrm{V}}');
+      pV.invalidate(); pS.invalidate();
+    }
+    pV.draw = function (g) {
+      const c = g.c, vm = Vm(), T = 1000 / st.f;
+      g.grid({ step: 5, stepY: 100, labels: false, xlabel: 't\\ (ミリ秒)', ylabel: '' });
+      [10, 20, 30, 40].forEach((t) => g.texPx(String(t), g.X(t), g.Y(0) + 4, { align: 'center', valign: 'top', size: 11, color: c.muted }));
+      g.line(0, vm, g.xmax, vm, { color: c.muted, width: 1.2, dash: [5, 5] });
+      g.line(0, -vm, g.xmax, -vm, { color: c.muted, width: 1.2, dash: [5, 5] });
+      g.line(0, st.ve, g.xmax, st.ve, { color: c.teal, width: 2, dash: [7, 5] });
+      D.curve(g, V, { x0: 0, x1: g.xmax, color: c.primary, width: 3 });
+      g.texPx('V_m=' + fm(vm, 0), g.X(0) - 4, g.Y(vm), { align: 'right', size: 13, color: c.muted });
+      g.texPx('-' + fm(vm, 0), g.X(0) - 4, g.Y(-vm), { align: 'right', size: 13, color: c.muted });
+      g.texPx('0', g.X(0) - 4, g.Y(0), { align: 'right', size: 13, color: c.muted });
+      g.texPx('\\teal{\\text{実効値 }' + st.ve + '}', g.X(0) - 4, g.Y(st.ve), { align: 'right', size: 13 });
+      // 1周期
+      const yb = -vm - 12;
+      g.arrow(T / 2, yb, 0, yb, { color: c.accent, width: 1.8, head: 9 });
+      g.arrow(T / 2, yb, T, yb, { color: c.accent, width: 1.8, head: 9 });
+      g.line(T, -vm, T, vm, { color: c.accent, width: 1, dash: [3, 4] });
+      g.tex('\\red{T=' + fm(T, 1) + '\\,\\text{ms}}', T / 2, yb, { align: 'center', valign: 'top', dy: 4, size: 13 });
+    };
+    pS.draw = function (g) {
+      const c = g.c, vm = Vm(), m = vm * vm / 2;
+      g.grid({ step: 5, stepY: 1e9, labels: false, xlabel: 't', ylabel: '' });
+      const sc = 84000 / (vm * vm);
+      const f2 = (t) => V(t) ** 2 * sc;
+      I.fill(g, f2, 0, g.xmax, { alpha: 0.18 });
+      D.curve(g, f2, { x0: 0, x1: g.xmax, color: c.primary, width: 2.5 });
+      g.line(0, m * sc, g.xmax, m * sc, { color: c.teal, width: 2, dash: [7, 5] });
+      g.line(0, vm * vm * sc, g.xmax, vm * vm * sc, { color: c.muted, width: 1, dash: [4, 4] });
+      g.texPx('\\teal{\\text{平均 }\\tfrac{V_m^2}{2}}', g.X(0) - 4, g.Y(m * sc), { align: 'right', size: 13 });
+    };
+    update();
+  }
+
+  /* ==========================================================
      5.7(8) メルカトル図法の緯線の間隔
      ========================================================== */
   function initMerc() {
@@ -164,8 +217,9 @@
     const cvs = root.querySelectorAll('canvas');
     const yOf = (deg) => { const s = Math.sin(deg * PI / 180); return 0.5 * Math.log((1 + s) / (1 - s)); };
     const st = { p: 60 };
-    const pA = new Plot(cvs[0], { xmin: -6, xmax: 92, ymin: -0.6, ymax: 6.5, ratio: [0.6, 0.32] });
-    const pM = new Plot(cvs[1], { xmin: -PI - 1.1, xmax: PI + 1.3, ymin: -0.35, ymax: 3.3, ratio: [0.62, 0.4] });
+    const pG = new Plot(cvs[0], { xmin: -1.45, xmax: 1.45, equal: true, yc: 0.05, ratio: [0.9, 0.9] });
+    const pM = new Plot(cvs[1], { xmin: -PI - 1.1, xmax: PI + 1.3, ymin: -0.45, ymax: 3.3, ratio: [0.6, 0.9] });
+    const pA = new Plot(cvs[2], { xmin: -6, xmax: 92, ymin: -0.6, ymax: 6.5, ratio: [0.6, 0.32] });
     const sp = slider(root.querySelector('.controls'), { tex: '\\varphi', min: 0, max: 85, step: 1, value: st.p, color: 'primary', aria: '緯度 φ（度）', fmt: (v) => v + '°' });
     sp.on((v) => { st.p = v; update(); });
     function update() {
@@ -175,8 +229,45 @@
       setHTML(R(root, 'how'), p >= 60
         ? '緯度 $' + p + '^\\circ$ では、地図は $' + fm(1 / Math.cos(r), 1) + '$ 倍に拡大されています。$\\varphi\\to90^\\circ$ で面積も $y$ も限りなく大きくなるので、極は地図にかけません。'
         : '面積（= 地図の高さ $y$）は、低緯度ではほぼ $\\varphi$（ラジアン）と同じ。高緯度になるほど $\\frac{1}{\\cos\\varphi}$ が大きくなり、緯線の間隔が広がります。');
-      pA.invalidate(); pM.invalidate();
+      pA.invalidate(); pM.invalidate(); pG.invalidate();
     }
+    // 地球儀：少し上から見た球。緯度 φ の緯線（半径 cos φ の円）を青で
+    const AL = 22 * PI / 180;
+    const proj = (ph, la) => { const x = Math.cos(ph) * Math.sin(la), y = Math.sin(ph), z = Math.cos(ph) * Math.cos(la);
+      return { X: x, Y: y * Math.cos(AL) - z * Math.sin(AL), v: y * Math.sin(AL) + z * Math.cos(AL) >= -1e-9 }; };
+    function curve3(g, fn, o) {
+      const n = 120; let seg = [], vis = null;
+      const flush = () => { if (seg.length > 1) g.poly(seg, { color: o.color, width: vis ? o.width : Math.max(1, o.width * 0.6), alpha: vis ? 1 : 0.3, dash: vis ? null : [3, 4] }); };
+      for (let i = 0; i <= n; i++) {
+        const q = fn(i / n);
+        if (vis !== null && q.v !== vis) { seg.push([q.X, q.Y]); flush(); seg = []; }
+        vis = q.v; seg.push([q.X, q.Y]);
+      }
+      flush();
+    }
+    pG.draw = function (g) {
+      const c = g.c, ctx = g.ctx, ph = st.p * PI / 180;
+      ctx.save(); ctx.fillStyle = c.primary; ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.arc(g.X(0), g.Y(0), g.pxPerX, 0, 2 * PI); ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = c.text; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
+      for (let la = 0; la < 180; la += 30) curve3(g, (u) => proj(-PI / 2 + PI * u, la * PI / 180), { color: c.muted, width: 1 });
+      for (let la = 180; la < 360; la += 30) curve3(g, (u) => proj(-PI / 2 + PI * u, la * PI / 180), { color: c.muted, width: 1 });
+      [-60, -30, 30, 60].forEach((d) => curve3(g, (u) => proj(d * PI / 180, 2 * PI * u), { color: c.muted, width: 1 }));
+      curve3(g, (u) => proj(0, 2 * PI * u), { color: c.axis, width: 1.8 });
+      // 地軸
+      g.line(0, -Math.cos(AL) - 0.12, 0, Math.cos(AL) + 0.12, { color: c.muted, width: 1.2, dash: [4, 4] });
+      // 選んだ緯線
+      curve3(g, (u) => proj(ph, 2 * PI * u), { color: c.primary, width: 3 });
+      const cy = Math.sin(ph) * Math.cos(AL), cx = Math.cos(ph);
+      g.line(0, 0, cx, cy, { color: c.muted, width: 1.5 });
+      g.line(0, cy, cx, cy, { color: c.accent, width: 2.5 });
+      g.dot(cx, cy, { r: 4.5, color: c.accent });
+      const arcPts = []; for (let i = 0; i <= 30; i++) { const u = ph * i / 30; arcPts.push([0.28 * Math.cos(u), 0.28 * Math.sin(u) * Math.cos(AL)]); }
+      if (ph > 0.05) g.poly(arcPts, { color: c.text, width: 1.5 });
+      g.tex('\\varphi', 0.4 * Math.cos(ph / 2), 0.4 * Math.sin(ph / 2) * Math.cos(AL), { align: 'center', size: 14 });
+      g.tex('\\red{\\cos\\varphi}', cx / 2, cy, { align: 'center', valign: 'bottom', dy: -4, size: 14 });
+      g.tex('1', cx / 2, cy / 2, { align: 'left', valign: 'top', dx: 4, dy: 2, size: 13, color: c.muted });
+      g.texPx('\\blue{\\text{緯線の長さ }2\\pi\\cos\\varphi=' + fm(2 * PI * Math.cos(ph), 2) + '}', g.w / 2, g.h - 6, { align: 'center', valign: 'bottom', size: 13 });
+    };
     const f = (d) => 1 / Math.cos(d * PI / 180);
     pA.draw = function (g) {
       const c = g.c;
@@ -209,6 +300,7 @@
       const y = yOf(st.p);
       g.line(-PI, y, PI, y, { color: c.primary, width: 3 });
       g.texPx('\\blue{' + st.p + '^\\circ}', g.X(-PI) + 6, g.Y(y) - 4, { align: 'left', valign: 'bottom', size: 13 });
+      g.texPx('\\blue{\\text{長さ }2\\pi\\ (\\text{横に }\\tfrac{1}{\\cos\\varphi}\\text{ 倍})}', g.w / 2, g.h - 6, { align: 'center', valign: 'bottom', size: 13 });
     };
     update();
   }
@@ -318,7 +410,7 @@
       st.reveal = true;
       const ok = b._id === st.cur.ok;
       btns.forEach((x) => { x.disabled = true; if (x._id === st.cur.ok) x.classList.add('ok'); });
-      if (ok) game.result('○ 正解！ 解き方と原始関数（紫）を確かめよう', 'hit');
+      if (ok) game.result('○ 正解！ 解き方と原始関数（オレンジ）を確かめよう', 'hit');
       else { st.miss++; b.classList.add('ng'); game.result('× 正しいのは「' + NAME[st.cur.ok] + '」。解き方を確かめよう', 'miss'); }
       solBox.hidden = false;
       setTex(solBox, st.cur.sol + '\\quad(C\\text{ は積分定数})', true);
@@ -375,6 +467,7 @@
   D.boot([
     [initHalf, 'w-half'],
     [initWeier, 'w-weier'],
+    [initAC, 'w-ac'],
     [initMerc, 'w-merc'],
     [initGamePat, 'w-game-pat'],
     [initQuizFigs, 'check'],

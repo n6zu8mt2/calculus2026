@@ -7,3 +7,13 @@ table.int-tab th, table.int-tab td { padding: 6px 10px; white-space: nowrap; }
   #w-riemann .readout .row, #w-para .readout .row { flex-wrap: wrap; row-gap: 2px; }
   #w-riemann .readout .row > .tex, #w-para .readout .row > .tex { flex-basis: 100%; }
 }
+
+/* 第5章の色：原始関数 F（--violet の枠）をオレンジ、置換した変数 t（--amber の枠）を濃い茶色にする。
+   青い f とはっきり区別でき、明るい背景でも読めるように。 */
+:root { --violet: #e8590c; --amber: #9a5b13; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --violet: #ff922b; --amber: #e2b06a; } }
+:root[data-theme="dark"] { --violet: #ff922b; --amber: #e2b06a; }
+.widget.int-fig { padding: 0; }
+.int-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.int-duo > .stage + .stage { border-left: 1px solid var(--border); }
+@media (max-width: 560px) { .int-duo { grid-template-columns: minmax(0, 1fr); } .int-duo > .stage + .stage { border-left: 0; border-top: 1px solid var(--border); } }

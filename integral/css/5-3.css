@@ -7,3 +7,7 @@ table.int53-tab td:first-child { color: var(--muted); }
   #w-family .readout .row, #w-reverse .readout .row, #w-check .readout .row { flex-wrap: wrap; row-gap: 2px; }
   #w-family .readout .row > .tex, #w-reverse .readout .row > .tex, #w-check .readout .row > .tex { flex-basis: 100%; }
 }
+/* 公式の表を赤い枠で囲む（「覚える」の枠にそろえる） */
+.int53-box { margin: 18px 0 22px; padding: 12px 14px 8px; border: 2px solid var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.int53-box .ratio-table-wrap { padding: 10px 0 0; }
+@media (max-width: 480px) { .int53-box { padding: 10px 8px 6px; } }

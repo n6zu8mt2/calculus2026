@@ -8,11 +8,11 @@
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<script src="../assets/mathjax.js?v=202612020044"></script>
-<link rel="stylesheet" href="../assets/style.css?v=202612020044">
-<link rel="stylesheet" href="../assets/chapter.css?v=202612020044">
-<link rel="stylesheet" href="css/int.css?v=202612020044">
-<link rel="stylesheet" href="css/5-3.css?v=202612020044">
+<script src="../assets/mathjax.js?v=202612020147"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612020147">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612020147">
+<link rel="stylesheet" href="css/int.css?v=202612020147">
+<link rel="stylesheet" href="css/5-3.css?v=202612020147">
 </head>
 <body class="chapter ch3 calm">
 <header id="site-header" data-root="../" data-current="integral"></header>
@@ -117,6 +117,7 @@
       ほかの関数も同じように、第4章の微分の公式を右から左へ読むと、積分の公式が得られます。
     </p>
 
+    <div class="int53-box"><div class="key-ttl">公式の表｜微分の公式を逆に読む</div>
     <div class="table-wrap ratio-table-wrap" style="border:0;background:transparent"><table class="ratio-table int53-tab">
       <thead><tr><th>微分の公式（第4章）</th><th>積分の公式（$C$ は積分定数）</th></tr></thead>
       <tbody>
@@ -133,6 +134,7 @@
         <tr><td>$(\sinh x)'=\cosh x$</td><td>$\displaystyle\int\cosh x\,dx=\sinh x+C$</td></tr>
       </tbody>
     </table></div>
+    </div>
 
     <p>
       注意が2つあります。<b>$\sin x$ の積分にはマイナスがつきます</b>（微分では $\cos x$ の方にマイナスがついたので、逆に読むと $\sin x$ の方につく）。
@@ -221,6 +223,13 @@
     <h3 class="h-mini">例9：$\tan^2x$ は公式の形に直す</h3>
     <p>$1+\tan^2x=\dfrac{1}{\cos^2x}$（$\sin^2x+\cos^2x=1$ の両辺を $\cos^2x$ で割った式）より $\tan^2x=\dfrac{1}{\cos^2x}-1$ なので</p>
     <div class="eq-box">$$\begin{aligned}\int\tan^2x\,dx&=\int\left(\frac{1}{\cos^2x}-1\right)dx\\&=\tan x-x+C\end{aligned}$$</div>
+    <p>
+      この例のアイデアは、$\tan^2x=\dfrac{1}{\cos^2x}-1$ と書きかえると、<b>$\tan$ の次数が2つ下がる</b>ことです。同じことをくり返すと、一般に $\tan^nx$ の積分は次の式（漸化式）で次数を下げながら求められます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}&\int\tan^nx\,dx\qquad(n\geqq2)\\&\quad=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx\end{aligned}$$</div>
+    <p>
+      くわしい導き方と使い方は <a href="5-7.html#tan-n">5.7節</a>（三角関数の積分）で学びます。
+    </p>
 
     <h3 class="h-mini">例10：まとめて使う</h3>
     <div class="eq-box">$$\begin{aligned}\int\frac{(\sqrt x+1)^2}{x}\,dx&=\int\frac{x+2\sqrt x+1}{x}\,dx\\&=\int\left(1+2x^{-\frac12}+\frac1x\right)dx\\&=x+2\cdot\frac{x^{\frac12}}{\frac12}+\log|x|+C\\&=x+4\sqrt x+\log x+C\end{aligned}$$</div>
@@ -278,7 +287,7 @@
     <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：原始関数タイムアタック</h2>
 
     <p>
-      $f(x)$ が出たら、不定積分 $\displaystyle\int f(x)\,dx$ を4つの中から選びましょう。答えると、紫で原始関数のグラフが出ます。
+      $f(x)$ が出たら、不定積分 $\displaystyle\int f(x)\,dx$ を4つの中から選びましょう。答えると、オレンジで原始関数のグラフが出ます。
       ステージ1〜4は6問ずつ（まちがい $0$ で★3、$1$〜$2$ 問で★2、それ以上は★1）。ステージ5は全部まぜた $60$ 秒アタックです。迷ったら「どれを微分すると $f(x)$ に戻るか」を考えましょう。
     </p>
     <div class="widget" id="w-game-ta">
@@ -359,11 +368,11 @@
 
 <footer class="site-footer">解析学 2026 ／ 第5章 積分 ／ 図はすべてブラウザ上で計算・描画しています</footer>
 
-<script src="../assets/common.js?v=202612020044"></script>
-<script src="../assets/plot.js?v=202612020044"></script>
-<script src="../assets/game.js?v=202612020044"></script>
-<script src="../diff/js/diff-common.js?v=202612020044"></script>
-<script src="js/int-common.js?v=202612020044"></script>
-<script src="js/5-3.js?v=202612020044"></script>
+<script src="../assets/common.js?v=202612020147"></script>
+<script src="../assets/plot.js?v=202612020147"></script>
+<script src="../assets/game.js?v=202612020147"></script>
+<script src="../diff/js/diff-common.js?v=202612020147"></script>
+<script src="js/int-common.js?v=202612020147"></script>
+<script src="js/5-3.js?v=202612020147"></script>
 </body>
 </html>

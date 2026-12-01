@@ -10,3 +10,7 @@
   #w-compare .readout .row, #w-power .readout .row, #w-horn .readout .row { flex-wrap: wrap; row-gap: 2px; }
   #w-compare .readout .row > .tex, #w-power .readout .row > .tex, #w-horn .readout .row > .tex { flex-basis: 100%; }
 }
+.lim-w .panel.two { grid-template-columns: minmax(0, 1fr); }
+.lim-w .widget-head > span:first-child { font-weight: 700; }
+.lim-w .readout .row, #w-power .readout .row { flex-wrap: wrap; row-gap: 2px; }
+.lim-w .readout .row > .tex, #w-power .readout .row > .tex { flex-basis: 100%; overflow-x: auto; }

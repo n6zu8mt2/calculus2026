@@ -36,9 +36,9 @@
 | 積分する関数 $f$ のグラフ | 青 `\blue`（`c.primary`） |
 | 面積の塗り | 青のうす塗り（負の部分は赤のうす塗り） |
 | 細い長方形・幅 $\Delta x$ | 赤 `\red`（`c.accent`） |
-| 原始関数・面積関数 $F,\ S$ | 紫 `\violet`（`c.violet`） |
+| 原始関数・面積関数 $F,\ S$ | オレンジ `\violet`（`c.violet`。integral/css/int.css で --violet をオレンジに上書き） |
 | 接線・傾き（$F'=f$ を見せるとき） | 緑 `\teal` |
-| 置換した変数 $t$ | 金 `\amber` |
+| 置換した変数 $t$ | 濃い茶色 `\amber`（int.css で --amber を上書き） |
 
 ---
 

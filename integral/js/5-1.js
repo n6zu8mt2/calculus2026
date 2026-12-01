@@ -81,6 +81,46 @@
   }
 
   /* ==========================================================
+     5.1(1) 縦 8・横 3 の長方形 と、n=3 の左端・右端
+     ========================================================== */
+  function initRect() {
+    const root = $id('w-rect');
+    const plot = new Plot(root.querySelector('canvas'), { xmin: -0.45, xmax: 4.3, ymin: -1.4, ymax: 10.5, ratio: [0.62, 0.34] });
+    plot.draw = function (g) {
+      const c = g.c;
+      g.grid({ step: 1, stepY: 2, xlabel: 't\\ (秒)', ylabel: 'v\\ (\\mathrm{m}/秒)' });
+      I.fill(g, () => 8, 0, 3, { alpha: 0.25 });
+      g.line(0, 8, 3, 8, { color: c.primary, width: 3 });
+      g.line(3, 0, 3, 8, { color: c.primary, width: 1.5, dash: [4, 4] });
+      g.tex('v=8', 3, 8, { color: c.primary, size: 15, align: 'left', dx: 8, dy: -2 });
+      g.tex('\\text{面積}=8\\times3=24', 1.5, 4, { color: c.primary, size: 16, align: 'center' });
+      g.tex('\\text{縦 }8', 0, 6, { color: c.text, size: 13, align: 'left', dx: 6 });
+      g.tex('\\text{横 }3', 1.5, 0, { color: c.text, size: 13, align: 'center', valign: 'top', dy: 6 });
+    };
+    plot.invalidate();
+  }
+  function initFall3() {
+    const root = $id('w-fall3');
+    const f = (t) => 10 * t;
+    root.querySelectorAll('canvas').forEach(function (cv, i) {
+      const mode = i ? 'right' : 'left';
+      const plot = new Plot(cv, { xmin: -0.4, xmax: 3.4, ymin: -3, ymax: 39, ratio: [0.62, 0.62] });
+      plot.draw = function (g) {
+        const c = g.c;
+        g.grid({ step: 1, stepY: 10, xlabel: 't', ylabel: 'v' });
+        I.fill(g, f, 0, 3, { alpha: 0.15 });
+        I.rects(g, f, 0, 3, 3, mode, { dots: true, alpha: 0.22 });
+        D.curve(g, f, { x0: 0, x1: 3, color: c.primary, width: 3 });
+        for (let k = 0; k < 3; k++) {
+          const h = f(mode === 'right' ? k + 1 : k);
+          if (h > 0) g.tex(String(h), k + 0.5, h / 2, { color: c.accent, size: 14, align: 'center' });
+        }
+      };
+      plot.invalidate();
+    });
+  }
+
+  /* ==========================================================
      5.1(2) 放物線 y = x² の下の面積
      ========================================================== */
   function initPara() {
@@ -265,6 +305,8 @@
   }
 
   D.boot([
+    [initRect, 'w-rect'],
+    [initFall3, 'w-fall3'],
     [initRiemann, 'w-riemann'],
     [initPara, 'w-para'],
     [initGameTrain, 'w-game-train'],
