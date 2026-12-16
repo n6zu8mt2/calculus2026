@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式：変化のルール・指数的変化・変数分離・単振動・オイラーの公式・減衰振動・共振・相平面・数値解法">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+</head>
+<body class="chapter calm index-page">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html" class="active" aria-current="page"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <div class="page-hero">
+    <div class="eyebrow">第6章</div>
+    <h1>微分方程式</h1>
+    <p class="lead">
+      微分方程式は「変化のルール」を書いた式です。ルールと今の状態がわかれば、未来が決まります。
+      落下するボールから始めて、増える・減る量、ばねの揺れ、揺れが消える・大きくなるしくみ、影響しあう2つの量（生き物の数や感染症）を式で表し、解きます。
+      途中で、回転と波をつなぐ <b>オイラーの公式</b> $e^{i\theta}=\cos\theta+i\sin\theta$ に出会います。最後は、公式で解けない方程式をコンピュータで解きます。
+      10の節で学びます（順次公開）。各節で特に大事なことは <span class="key-mark">覚える</span> の枠にまとめてあります。
+    </p>
+  </div>
+
+  <section class="sec first" id="chapters">
+    <h2 class="h-sub"><span class="tag">節</span>第6章の節</h2>
+    <div class="cards">
+      <a class="card chap-card ch1" href="6-1.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 14 l8 4 M10 32 l9 0 M10 50 l8 -4 M28 12 l8 6 M28 32 l9 0 M28 52 l8 -6 M46 12 l8 8 M46 32 l9 0 M46 52 l8 -8" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M6 46 C 22 40, 30 30, 58 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="46" r="5" fill="currentColor"/></svg></div>
+        <div>
+          <span class="badge">6.1節</span>
+          <h3>微分方程式とは</h3>
+          <p>変化のルールと初期条件・代入して確かめる・一般解</p>
+        </div>
+      </a>
+      <a class="card chap-card ch2" href="6-2.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 50 C 30 49, 44 40, 56 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 14 C 20 38, 34 47, 58 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg></div>
+        <div>
+          <span class="badge">6.2節</span>
+          <h3>$y'=ky$：指数的な増加と減衰</h3>
+          <p>指数的な増加と減衰・半減期・冷却の法則</p>
+        </div>
+      </a>
+      <a class="card chap-card ch3" href="6-3.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 22 H58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" opacity=".6"/><path d="M8 50 C 18 30, 30 24, 58 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 8 C 18 18, 30 21, 58 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg></div>
+        <div>
+          <span class="badge">6.3節</span>
+          <h3>$y'=ky+g(x)$</h3>
+          <p>1階線形・$e^{-kx}$ をかけて積分する・冷却・RC 回路・終端速度</p>
+        </div>
+      </a>
+      <a class="card chap-card ch4" href="6-4.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 14 H58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" opacity=".6"/><path d="M8 50 C 26 50, 28 14, 58 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div>
+          <span class="badge">6.4節</span>
+          <h3>変数分離形</h3>
+          <p>ロジスティック曲線・雨粒の終端速度・カテナリー</p>
+        </div>
+      </a>
+      <a class="card chap-card ch5" href="6-5.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 6 H50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 6 V12 L24 16 L40 22 L24 28 L40 34 L32 38 V40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="40" width="20" height="16" rx="3" fill="currentColor"/></svg></div>
+        <div>
+          <span class="badge">6.5節</span>
+          <h3>ばねと単振動</h3>
+          <p>$y''=-\omega^2y$・エネルギー保存・振り子</p>
+        </div>
+      </a>
+      <a class="card chap-card ch6" href="6-6.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/><path d="M6 32 H58 M32 6 V58" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M32 32 L46 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="18" r="5" fill="currentColor"/><path d="M42 32 A10 10 0 0 0 39 25" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div>
+          <span class="badge">6.6節</span>
+          <h3>複素数とオイラーの公式</h3>
+          <p>$i$ は 90° の回転・$e^{i\theta}=\cos\theta+i\sin\theta$・$e^{i\pi}+1=0$</p>
+        </div>
+      </a>
+      <a class="card chap-card ch7" href="6-7.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32 H60" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M4 32 C 8 4, 12 4, 16 32 S 24 50, 28 32 S 34 22, 38 32 S 44 38, 48 32 S 54 30, 60 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M4 8 C 20 18, 36 26, 60 30 M4 56 C 20 46, 36 38, 60 34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/></svg></div>
+        <div>
+          <span class="badge">6.7節</span>
+          <h3>減衰振動</h3>
+          <p>2階線形 $y''+by'+cy=0$・特性方程式・過減衰・臨界減衰</p>
+        </div>
+      </a>
+      <a class="card chap-card ch8" href="6-8.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32 H60" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M4 32 C 7 29, 9 29, 12 32 S 17 37, 20 32 S 25 24, 28 32 S 33 42, 36 32 S 41 18, 44 32 S 49 48, 52 32 S 57 10, 60 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div>
+          <span class="badge">6.8節</span>
+          <h3>強制振動と共振</h3>
+          <p>一般解＝右辺 0 の一般解＋特殊解・共振・ブランコと建物の揺れ</p>
+        </div>
+      </a>
+      <a class="card chap-card ch9" href="6-9.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 56 V8 M8 56 H58" stroke="currentColor" stroke-width="2" opacity=".45"/><ellipse cx="32" cy="32" rx="18" ry="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M48 26 l4 6 l-7 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 14 l5 3 M24 12 l6 1 M40 12 l6 -1 M14 48 l5 -3 M46 50 l6 -3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></svg></div>
+        <div>
+          <span class="badge">6.9節</span>
+          <h3>連立微分方程式と相平面</h3>
+          <p>捕食者と被食者・SIR モデル・相平面</p>
+        </div>
+      </a>
+      <a class="card chap-card ch1" href="6-10.html">
+        <div class="chap-icon sm" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 58 H60 M6 58 V4" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M8 52 C 24 48, 40 36, 58 8" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/><path d="M8 52 L22 49 L36 42 L50 30 L60 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="8" cy="52" r="4" fill="currentColor"/><circle cx="22" cy="49" r="4" fill="currentColor"/><circle cx="36" cy="42" r="4" fill="currentColor"/><circle cx="50" cy="30" r="4" fill="currentColor"/></svg></div>
+        <div>
+          <span class="badge">6.10節</span>
+          <h3>数値解法</h3>
+          <p>傾きの場・オイラー法・ルンゲ＝クッタ法・ゲームの物理計算</p>
+        </div>
+      </a>
+    </div>
+    <a class="card island-card" href="game.html">
+      <span class="isl-ic" aria-hidden="true">☄</span>
+      <div>
+        <span class="badge">ミニゲーム</span>
+        <h3>軌道の宇宙</h3>
+        <p>各節のチャレンジの★で探査機を進め、総合ステージ「探査機を届けろ」で章のバッジ「微分方程式マスター」をとろう</p>
+      </div>
+      <span class="isl-meter-v" data-isl-total></span>
+    </a>
+  </section>
+
+  <section class="sec" id="summary">
+    <h2 class="h-sub"><span class="tag">まとめ</span>第6章のまとめ</h2>
+    <a class="card keys-card" href="keys.html">
+      <span class="keys-card-ttl">覚えることのまとめ <span aria-hidden="true">→</span></span>
+      <span class="keys-card-sub">各節の「覚える｜この節のまとめ」を1ページに集めました（印刷もできます）</span>
+    </a>
+    <div class="key summary"><div class="key-ttl">覚える｜第6章 微分方程式の全体像</div>
+      <p class="key-lead">変化のルール（微分方程式）と、はじめの状態（初期条件）から、未来が決まる</p>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>微分方程式</th><td>未知の関数とその導関数の関係。解は関数。一般解の定数は初期条件で決まる<span class="use">（<a href="6-1.html">6.1</a>）</span></td></tr>
+        <tr><th>指数的変化</th><td>$y'=ky\Rightarrow y=y_0e^{kt}$。倍になる時間・半減期 $\dfrac{\log2}{|k|}$<span class="use">（<a href="6-2.html">6.2</a>）</span></td></tr>
+        <tr><th>1階線形</th><td>$y'=ky+g(x)$ は $e^{-kx}$ をかけて積分。一般解＝特殊解＋$Ce^{kx}$<span class="use">（<a href="6-3.html">6.3</a>）</span></td></tr>
+        <tr><th>変数分離形</th><td>$\dfrac{dy}{h(y)}=g(t)\,dt$ と分けて両辺を積分。ロジスティック・カテナリー<span class="use">（<a href="6-4.html">6.4</a>）</span></td></tr>
+        <tr><th>単振動</th><td>$y''=-\omega^2y$ の解は $y=A\cos\omega t+B\sin\omega t$、周期 $2\pi\sqrt{\dfrac mk}$<span class="use">（<a href="6-5.html">6.5</a>）</span></td></tr>
+        <tr><th>オイラーの公式</th><td>$e^{i\theta}=\cos\theta+i\sin\theta$。$i$ をかけると 90° 回転<span class="use">（<a href="6-6.html">6.6</a>）</span></td></tr>
+        <tr><th>減衰振動</th><td>$y''+by'+cy=0$ は特性方程式 $\lambda^2+b\lambda+c=0$ の解で3つの場合<span class="use">（<a href="6-7.html">6.7</a>）</span></td></tr>
+        <tr><th>共振</th><td>$y''+\omega_0^2y=F\cos\omega t$。$\omega=\omega_0$ で揺れ幅が時間に比例<span class="use">（<a href="6-8.html">6.8</a>）</span></td></tr>
+        <tr><th>相平面</th><td>$x'=f(x,y),\ y'=g(x,y)$。捕食者と被食者・SIR モデル<span class="use">（<a href="6-9.html">6.9</a>）</span></td></tr>
+        <tr><th>数値解法</th><td>オイラー法 $y_{n+1}=y_n+hf$、ルンゲ＝クッタ法（誤差 $h^4$）<span class="use">（<a href="6-10.html">6.10</a>）</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="移動">
+    <a class="prev" href="../integral/index.html"><span class="dir">← 第5章</span><span class="nm">積分</span></a>
+    <a class="next" href="6-1.html"><span class="dir">最初の節 →</span><span class="nm">6.1 微分方程式とは</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script>
+  // ミニゲームのカードに、各節のチャレンジで集めた★の合計を表示
+  (function () {
+    var box = document.querySelector('[data-isl-total]');
+    if (!box || !window.Lab) return;
+    function show() {
+      var all = Lab.progress.all(), n = 0;
+      ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-8', '6-9', '6-10'].forEach(function (k) {
+        var v = all[k + ':game'] || {};
+        Object.keys(v).forEach(function (i) { n += +v[i] || 0; });
+      });
+      box.textContent = (all['6-badge'] && all['6-badge'].master ? '🏅 ' : '') + '★ ' + n + ' / 150';
+    }
+    show();
+    document.addEventListener('progress', show);
+  })();
+</script>
+</body>
+</html>

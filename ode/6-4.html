@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.4 変数分離形 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.4節：変数分離形の解き方・ロジスティック方程式・雨粒の終端速度（tanh）・カテナリーが cosh になる理由">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-4.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html" class="active" aria-current="page"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 14 H58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" opacity=".6"/><path d="M8 50 C 26 50, 28 14, 58 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.4節</div>
+      <h1><span class="chap-no">6.4</span>変数分離形：$x$ と $y$ を左右に分けて積分する</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>$\dfrac{dy}{dx}=f(x)\,g(y)$ の形の微分方程式を、$x$ と $y$ を分けて積分する方法で解ける。</li>
+      <li>ロジスティック方程式を部分分数分解で解き、S字カーブの意味（上限・増え方が最大になる点）を説明できる。</li>
+      <li>雨粒の終端速度が $\tanh$ に、垂れ下がる鎖が $\cosh$ になることを、微分方程式から説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 5つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-2.html">6.2節</a>の $y'=ky$、<a href="6-3.html">6.3節</a>の 終端速度、<a href="../integral/5-4.html">5.4節</a>の 置換積分（$\frac{f'}{f}$ の形の積分と、$\sinh^{-1}x$ が出てくる積分）、<a href="../integral/5-6.html">5.6節</a>の 部分分数分解、<a href="../diff/4-3.html">4.3節</a>の 双曲線関数</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      6.3節では、$y$ と $y'$ について1次式（線形）の微分方程式を解きました。この節では、右辺が「$x$ だけの式」と「$y$ だけの式」の<b>かけ算</b>になっている微分方程式
+    </p>
+    <div class="eq-box eq-hero">$$\frac{dy}{dx}=\teal{f(x)}\,\violet{g(y)}$$</div>
+    <p>
+      を解きます。これを<b>変数分離形</b>といいます。たとえば $y'=xy$、$y'=y^2$、$y'=-\dfrac xy$ は変数分離形です。
+      $y^2$ や $\dfrac1y$ が入ると線形ではありませんが、それでも解けます。(1) は一般の話なので $y=y(x)$、(2)(3) は時間の変化なので $y=y(t)$、(4) は形の問題なので $y=f(x)$ と書きます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>解き方：$x$ と $y$ を左右に分けて積分する</h2>
+
+    <p>
+      $\dfrac{dy}{dx}$ を分数のように扱って、$y$ の式を左辺に、$x$ の式を右辺に集めます（<b>変数を分離する</b>）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac{dy}{dx}&=f(x)\,g(y)\\\frac{1}{g(y)}\,dy&=f(x)\,dx\\\int\frac{dy}{g(y)}&=\int f(x)\,dx\end{aligned}$$</div>
+    <p>
+      あとは両辺を積分するだけです。$\dfrac{dy}{dx}$ は本当は分数ではないので、こう計算してよい理由を確かめておきます。
+    </p>
+    <details class="more"><summary>補足：$\dfrac{dy}{dx}$ を分数のように扱ってよい理由</summary>
+      <p>$y=y(x)$ が解なら、$\dfrac{y'(x)}{g(y(x))}=f(x)$ がどの $x$ でも成り立ちます。両辺を $x$ で積分すると</p>
+      <div class="eq-box">$$\int\frac{y'(x)}{g\bigl(y(x)\bigr)}\,dx=\int f(x)\,dx$$</div>
+      <p>
+        左辺は、5.4節の置換積分で $y=y(x)$ とおいたもの（$dy=y'(x)\,dx$）なので、$\displaystyle\int\frac{dy}{g(y)}$ に等しくなります。
+        つまり「$dy=y'\,dx$ と書きかえる」のは置換積分そのもので、$\dfrac{dy}{dx}$ を分数のように扱うのは、その計算を短く書いたものです。
+      </p>
+    </details>
+
+    <h3 class="h-mini ex">例1：$y'=ky$ を解き直す</h3>
+    <p>6.2節では代入して確かめただけでしたが、変数分離で解けます。$y\ne0$ として</p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dy}{y}&=\int k\,dx\\\log|y|&=kx+C_1\\|y|&=e^{C_1}e^{kx}\end{aligned}$$</div>
+    <p>
+      $\pm e^{C_1}$ をまとめて $C$ と書くと $y=Ce^{kx}$ です（$\displaystyle\int\frac{dy}{y}=\log|y|$ は 5.4節の $\displaystyle\int\frac{f'}{f}dx$）。
+      $y=0$ も解（$y'=0=k\cdot0$）で、これは $C=0$ にあたります。このように、<b>$g(y)=0$ となる $y$（定数）も解</b>になることに注意します。
+      6.3節の $y'=-k(y-a)$ も、$\dfrac{dy}{y-a}=-k\,dx$ と分けて同じように解けます。
+    </p>
+
+    <h3 class="h-mini ex">例2：$y'=-\dfrac xy$（解の曲線は円）</h3>
+    <div class="eq-box">$$\begin{aligned}y\,dy&=-x\,dx\\\frac{y^2}{2}&=-\frac{x^2}{2}+C_1\\x^2+y^2&=C\quad(C=2C_1)\end{aligned}$$</div>
+    <p>
+      解の曲線は原点を中心とする円です（$y\gt0$ なら $y=\sqrt{C-x^2}$）。$y'=-\dfrac xy$ は「傾きが、原点と結んだ線に垂直」という意味なので、円になるのは自然です。
+      このように、答えが $y=\cdots$ の形でなく、$x$ と $y$ の関係式で出てくることもあります。
+    </p>
+
+    <h3 class="h-mini ex">例3：$y'=y^2$、$y(0)=1$（有限の所で爆発する）</h3>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dy}{y^2}&=\int dx\\-\frac1y&=x+C\\y&=-\frac{1}{x+C}\end{aligned}$$</div>
+    <p>
+      $y(0)=-\dfrac1C=1$ より $C=-1$、$y=\dfrac{1}{1-x}$。6.1節で代入して確かめた解が、ここで求まりました。$x\to1$ で無限大になります。
+      $y'=ky$ では $y$ が大きいほど速く増えますが、$y'=y^2$ では増え方がもっと急なので、有限の所で無限大まで行ってしまうのです。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜変数分離形の解き方</div>
+      <p class="key-lead key-big">$y$ の式を左辺、$x$ の式を右辺に分けて、両辺を積分する</p>
+      $$\begin{aligned}&\frac{dy}{dx}=f(x)\,g(y)\\[4pt]&\Longrightarrow\quad\int\frac{dy}{g(y)}=\int f(x)\,dx\end{aligned}$$
+      <ul>
+        <li>積分定数は片方（右辺）にまとめて1つ書けばよい。最後に初期条件で決める</li>
+        <li>$g(y)=0$ となる定数 $y$ も解（例：$y'=ky$ の $y=0$）。答えが $x^2+y^2=C$ のような関係式になることもある</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>ロジスティック方程式：増え方がにぶる S字カーブ</h2>
+
+    <p>
+      6.2節の $y'=ry$ では、量はいつまでも指数関数的に増えます。けれども、生き物の数は食べ物や場所に限りがあるので、いつか増え方がにぶります。
+      そこで、上限（<b>環境収容力</b>）を $\red{K}$ として、増える速さに「残りの余裕の割合」$1-\dfrac yK$ をかけたのが
+    </p>
+    <div class="eq-box eq-hero">$$y'=\teal{r}\,y\left(1-\frac{y}{\red{K}}\right)$$</div>
+    <p>
+      です（<b>ロジスティック方程式</b>）。$y$ が小さいうちは $1-\dfrac yK\approx1$ で $y'\approx ry$（指数的に増える）、$y$ が $K$ に近づくと $y'\approx0$（増えなくなる）。
+      下のアニメーションでは、区画に入れる数の上限を $K=300$ として、どの生き物も「空いている割合 $1-\dfrac yK$」に比例した割合で子どもを産みます。混んでくると産まれにくくなるのが、ロジスティック方程式のしくみです。
+    </p>
+
+    <div class="widget ode-wide" id="w-logi-anim">
+      <div class="widget-head">限られた場所で増える生き物 <span class="hint">▶ で増やす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ スタート</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="限られた区画の中で増えていく生き物の点"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="生き物の数のグラフ"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">いま</span><span class="tex" data-r="now"></span></div>
+          <div class="row"><span class="k">増える速さ</span><span class="tex" data-r="rate"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      時間の変化なので $y=y(t)$ です。$\dfrac{dy}{dt}=ry\cdot\dfrac{K-y}{K}$ を分けると
+    </p>
+    <div class="eq-box">$$\int\frac{K}{y\,(K-y)}\,dy=\int r\,dt$$</div>
+    <p>左辺は、5.6節の部分分数分解 $\dfrac{K}{y(K-y)}=\dfrac1y+\dfrac{1}{K-y}$ で積分できます（$0\lt y\lt K$ とする）。</p>
+    <div class="eq-box">$$\begin{aligned}\log y-\log(K-y)&=rt+C_1\\\log\frac{y}{K-y}&=rt+C_1\\\frac{y}{K-y}&=Be^{rt}\end{aligned}$$</div>
+    <p>
+      ただし $B=e^{C_1}$ とおきました。これを $y$ について解き、$A=\dfrac1B$ とおくと
+    </p>
+    <div class="eq-box">$$y=\frac{K}{1+Ae^{-rt}}$$</div>
+    <p>
+      です。ただし $A=\dfrac{K-y_0}{y_0}$ です（$t=0$ を入れた $y_0=\dfrac{K}{1+A}$ を $A$ について解きました）。$t\to\infty$ で $e^{-rt}\to0$ なので $y\to K$。
+      たとえば $K=1000,\ y_0=10,\ r=1$ なら $A=99$ で、半分の $500$ に達するのは $Ae^{-t}=1$、つまり $t=\log99\approx4.6$ のときです。
+    </p>
+    <p>
+      $y'=ry\left(1-\dfrac yK\right)$ の右辺は $y$ の2次式で、$y=\dfrac K2$ のとき最大です。つまり<b>上限の半分のときに、いちばん速く増える</b>。
+      グラフはそこで曲がり方が変わる（変曲点）S字になります。新しいアプリの利用者数、感染症の広がり、商品の普及率などがこの形になります。
+    </p>
+
+    <div class="widget ode-wide" id="w-logistic">
+      <div class="widget-head">ロジスティック曲線と指数関数 <span class="hint">$\teal{r}$・$\red{K}$・$\blue{y_0}$ を変える</span></div>
+      <div class="stage"><canvas aria-label="ロジスティック曲線と、比べる指数関数のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">定数 A</span><span class="tex" data-r="A"></span></div>
+          <div class="row"><span class="k">半分になる時刻</span><span class="tex" data-r="half"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$\teal{r}$</span><div><b>増える速さ</b>：$y$ が小さいうちは $y'\approx ry$ なので、6.2節の $y'=ky$ の $k$ と同じ。<b>グラフでは、立ち上がりの急さ</b>。点線の指数関数 $y_0e^{rt}$ と同じ速さで増え始める。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\red{K}$</span><div><b>上限（環境収容力）</b>：食べ物や場所の限りで決まる、それ以上は増えない量。<b>グラフでは赤い水平線</b>で、曲線はこの高さに近づく。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\blue{y_0}$</span><div><b>はじめの量</b>（$t=0$ の量）。<b>グラフでは縦軸上の青い点</b>。小さいほど、S字が右にずれる（増え始めるまでに時間がかかる）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\amber{\tfrac K2}$</span><div><b>上限の半分</b>：ここでいちばん速く増える（<b>オレンジの点と、その点での接線</b>）。ここを過ぎると増え方がにぶる。</div></div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜ロジスティック方程式</div>
+      <p class="key-lead key-big">はじめは指数関数的に増え、上限 $K$ に近づくと増えなくなる。解は S字カーブ</p>
+      $$\begin{aligned}&y'=ry\left(1-\frac yK\right)\\[4pt]&\Longrightarrow\quad y=\frac{K}{1+Ae^{-rt}}\end{aligned}$$
+      <p class="key-note">ただし $A=\dfrac{K-y_0}{y_0}$（$y_0$ ははじめの量）。</p>
+      <ul>
+        <li>解き方：変数分離して、左辺を部分分数分解 $\dfrac{K}{y(K-y)}=\dfrac1y+\dfrac1{K-y}$</li>
+        <li>増える速さが最大なのは $y=\dfrac K2$ のとき（S字の変曲点）</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>雨粒の終端速度：空気抵抗が速さの2乗に比例するとき</h2>
+
+    <p>
+      6.3節では、空気抵抗が速さに比例する $v'=10-kv$ を扱いました。雨粒やスカイダイバーのように速く落ちる物では、空気抵抗は<b>速さの2乗に比例</b>するほうが実際に近くなります。
+      落ちる速さを $v$（m/秒、下向きを正）とすると
+    </p>
+    <div class="eq-box eq-hero">$$v'=10-kv^2$$</div>
+    <p>
+      です。$v^2$ があるので線形ではありませんが、変数分離形です。$v'=0$ となる速さ $V=\sqrt{\dfrac{10}{k}}$ が終端速度で、$10-kv^2=k(V^2-v^2)$ と書けます。
+      $\dfrac{dv}{V^2-v^2}=k\,dt$ と分け、部分分数分解 $\dfrac{1}{V^2-v^2}=\dfrac1{2V}\left(\dfrac1{V-v}+\dfrac1{V+v}\right)$ を使うと（$0\le v\lt V$。$v(0)=0$ なので積分定数は $0$）
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac{1}{2V}\log\frac{V+v}{V-v}&=kt\\\frac{V+v}{V-v}&=e^{2Vkt}\\v&=V\cdot\frac{e^{2Vkt}-1}{e^{2Vkt}+1}\end{aligned}$$</div>
+    <p>
+      最後の分数の分子と分母を $e^{Vkt}$ で割ると $\dfrac{e^{Vkt}-e^{-Vkt}}{e^{Vkt}+e^{-Vkt}}=\tanh(Vkt)$ です（4.3節の双曲線関数）。$Vk=\sqrt{10k}$ なので
+    </p>
+    <div class="eq-box">$$v=\sqrt{\frac{10}{k}}\,\tanh\left(\sqrt{10k}\;t\right)$$</div>
+    <p>
+      $\tanh$ は $1$ に近づく関数なので、$v$ は終端速度 $V=\sqrt{\dfrac{10}{k}}$ に近づきます。たとえば $k=0.1$ なら $V=10$ m/秒、$v=10\tanh t$ で、1秒後に約 $7.6$ m/秒、約 $1.5$ 秒後に $9$ m/秒です。
+      本物の雨粒の終端速度は、大きさによって秒速数 m〜9 m ほどです。もし空気抵抗がなければ、1000 m 上の雲から落ちた雨粒は秒速 140 m 以上になってしまいます。
+    </p>
+
+    <div class="widget ode-wide" id="w-rain">
+      <div class="widget-head">落ち方を比べる：$v'=10$（抵抗なし）・$\violet{v'=10-cv}$（速さに比例）・$\blue{v'=10-kv^2}$（速さの2乗に比例） <span class="hint">▶ で落とす／$k$ を変える</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 落とす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="3つのボールが並んで落ちるようす"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="3つの場合の、落ちる速さのグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">抵抗なし</span><span class="tex" data-r="free"></span></div>
+          <div class="row"><span class="k">速さに比例</span><span class="tex" data-r="lin"></span></div>
+          <div class="row"><span class="k">2乗に比例</span><span class="tex" data-r="sq"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>カテナリー：垂れ下がる鎖が $\cosh$ になる理由</h2>
+
+    <p>
+      4.3節で、電線や鎖の形は放物線ではなくカテナリー $y=a\cosh\dfrac xa$ だと紹介しました。ここでは、その理由を微分方程式で説明します。形の問題なので、鎖の形を $y=f(x)$ と書き、いちばん低い点を $x=0$ とします。
+    </p>
+    <p>
+      鎖の、いちばん低い点から点 $\mathrm{P}(x,\ y)$ までの部分（長さ $s$）にはたらく力を考えます。
+    </p>
+    <ul>
+      <li>左端（いちばん低い点）では、鎖は水平なので、張力 $\teal{T_0}$ は水平に左向き。</li>
+      <li>右端 P では、張力 $\blue{T}$ は鎖の接線の向き（水平から角 $\theta$、$\tan\theta=y'$）。</li>
+      <li>この部分の重さ $\violet{\rho g s}$ が下向き（$\rho$ は鎖 1 m あたりの質量、$g$ は重力加速度）。</li>
+    </ul>
+    <p>鎖は止まっているので、力はつりあっています。</p>
+    <div class="eq-box">$$\begin{aligned}\text{横：}\ T\cos\theta&=T_0\\\text{縦：}\ T\sin\theta&=\rho g s\end{aligned}$$</div>
+    <p>
+      2式を割ると $\tan\theta=\dfrac{\rho g s}{T_0}$。$a=\dfrac{T_0}{\rho g}$ とおくと
+    </p>
+    <div class="eq-box eq-hero">$$y'=\frac{s}{a}$$</div>
+    <p>
+      です。<b>傾きは、いちばん低い点からの鎖の長さに比例</b>します。$s$ を消すために $x$ で微分します。小さな区間で、鎖の長さ $ds$ は横 $dx$・縦 $dy$ の直角三角形の斜辺なので $ds=\sqrt{dx^2+dy^2}=\sqrt{1+(y')^2}\,dx$。よって
+    </p>
+    <div class="eq-box">$$y''=\frac1a\cdot\frac{ds}{dx}=\frac1a\sqrt{1+(y')^2}$$</div>
+    <p>
+      $p=y'$ とおくと $\dfrac{dp}{dx}=\dfrac1a\sqrt{1+p^2}$ で、これは $p$ についての変数分離形です。いちばん低い点では $p(0)=0$ なので（積分定数は $0$ になる）
+    </p>
+    <div class="eq-box">$$\begin{aligned}\int\frac{dp}{\sqrt{1+p^2}}&=\int\frac{dx}{a}\\\sinh^{-1}p&=\frac xa\\y'=p&=\sinh\frac xa\end{aligned}$$</div>
+    <p>
+      （左辺の積分は 5.4節の $\displaystyle\int\frac{dx}{\sqrt{x^2+1}}=\sinh^{-1}x$。）もう一度積分すると $(\cosh x)'=\sinh x$ より
+    </p>
+    <div class="eq-box">$$y=a\cosh\frac xa+C$$</div>
+    <p>
+      となり、カテナリーが出てきました（$C$ は高さの基準の取り方で決まる定数）。$a=\dfrac{T_0}{\rho g}$ なので、強く引っぱる（$T_0$ が大きい）ほど $a$ が大きく、ピンと張った形になります。
+    </p>
+
+    <div class="widget ode-wide" id="w-chain">
+      <div class="widget-head">鎖の一部にはたらく力 <span class="hint">点 P を左右に動かす／$a$ を変える</span></div>
+      <div class="stage"><canvas aria-label="カテナリーと、鎖の一部にはたらく3つの力"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">鎖の長さ</span><span class="tex" data-r="s"></span></div>
+          <div class="row"><span class="k">傾き</span><span class="tex" data-r="slope"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜カテナリーの微分方程式</div>
+      <p class="key-lead key-big">鎖の傾きは、いちばん低い点からの長さに比例する。微分して変数分離すると $\cosh$ が出る</p>
+      $$\begin{aligned}y'&=\frac sa\quad\left(a=\frac{T_0}{\rho g}\right)\\[4pt]y''&=\frac1a\sqrt{1+(y')^2}\\[4pt]y&=a\cosh\frac xa+C\end{aligned}$$
+      <ul>
+        <li>力のつりあい（横 $T\cos\theta=T_0$、縦 $T\sin\theta=\rho gs$）から $y'=\tan\theta=\dfrac sa$</li>
+        <li>$p=y'$ とおくと $\dfrac{dp}{\sqrt{1+p^2}}=\dfrac{dx}{a}$ の変数分離形</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>変数分離形</th><td>$\dfrac{dy}{dx}=f(x)g(y)$ は $\displaystyle\int\frac{dy}{g(y)}=\int f(x)\,dx$。$g(y)=0$ の定数解に注意</td></tr>
+        <tr><th>ロジスティック</th><td>$y'=ry\left(1-\dfrac yK\right)$ の解は $y=\dfrac{K}{1+Ae^{-rt}}$（ただし $A=\dfrac{K-y_0}{y_0}$）。S字で上限 $K$、$y=\dfrac K2$ で最も速く増える</td></tr>
+        <tr><th>終端速度</th><td>$v'=10-kv^2$ の解は $v=\sqrt{\dfrac{10}{k}}\tanh\left(\sqrt{10k}\,t\right)$。終端速度 $\sqrt{\dfrac{10}{k}}$</td></tr>
+        <tr><th>カテナリー</th><td>$y'=\dfrac sa$ から $y''=\dfrac1a\sqrt{1+(y')^2}$、解は $y=a\cosh\dfrac xa+C$</td></tr>
+        <tr><th>記号</th><td>一般論は $y=y(x)$、時間の変化は $y=y(t)$、形の問題は $y=f(x)$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：分けて積分せよ</h2>
+
+    <p>
+      変数分離形の微分方程式と初期条件に合う解を、4つの候補から選びましょう。候補を押すとグラフが描かれます。紙の上で<b>分けて積分</b>して答えを出してから選ぶのがおすすめです。
+      1回目で正解なら★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget ode-wide" id="w-game-sep">
+      <div class="widget-head">分けて積分せよ <span class="game-total" data-r="total"></span><span class="hint">候補を選んで「これに決める」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips" data-r="cands"></div></div>
+      <div class="stage"><canvas aria-label="初期条件の点と、選んだ候補のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">$C$ は任意の定数。数値は電卓を使ってよい（$e^{-5}\approx0.00674$、$\tanh1\approx0.762$）。</p>
+    <ol class="quiz">
+      <li>微分方程式 $y'=3x^2y$、初期条件 $y(0)=2$ の解を、変数分離で求めよ。</li>
+      <li>微分方程式 $y'=e^{x-y}$、初期条件 $y(0)=\log2$ の解を求めよ（$e^{x-y}=e^x\cdot e^{-y}$ と分けられる）。</li>
+      <li>ある町で新しいアプリの利用者数 $y$（人）が $y'=y\left(1-\dfrac{y}{1000}\right)$、$y(0)=10$ にしたがう（$t$ は週）。<br>
+        (1) $y$ を $t$ の式で表せ。　(2) 5 週後の利用者数を求めよ。　(3) 利用者が 900 人になるのは何週後か。</li>
+      <li>空気抵抗が速さの2乗に比例する物体が、$v'=10-0.1v^2$、$v(0)=0$ にしたがって落ちる（$v$ は下向きの速さ、m/秒）。<br>
+        (1) 終端速度を求めよ。　(2) 本文の式を使って $v$ を $t$ の式で表し、1 秒後の速さを求めよ。　(3) 速さが 9 m/秒 になるのは何秒後か（$\tanh t=0.9$ を解く）。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>$y\ne0$ として $\dfrac{dy}{y}=3x^2\,dx$。<br>
+          積分して $\log|y|=x^3+C_1$、$y=Ce^{x^3}$。<br>
+          $y(0)=C=2$ より $y=2e^{x^3}$<br>
+          確かめ：左辺 $y'=2\cdot3x^2e^{x^3}$ $=6x^2e^{x^3}$、右辺 $3x^2y$ $=6x^2e^{x^3}$ で等しい。</li>
+        <li>$\dfrac{dy}{dx}=e^x\cdot e^{-y}$ より $e^y\,dy=e^x\,dx$。<br>
+          積分して $e^y=e^x+C$。$y(0)=\log2$ より $2=1+C$、$C=1$。<br>
+          $e^y=e^x+1$ なので $y=\log\left(e^x+1\right)$<br>
+          確かめ：左辺 $y'=\dfrac{e^x}{e^x+1}$、右辺 $e^{x-y}=\dfrac{e^x}{e^y}$ $=\dfrac{e^x}{e^x+1}$ で等しい。</li>
+        <li>(1) $K=1000,\ r=1$、$A=\dfrac{1000-10}{10}=99$ なので $y=\dfrac{1000}{1+99e^{-t}}$<br>
+          (2) $y(5)=\dfrac{1000}{1+99e^{-5}}$ $\approx\dfrac{1000}{1+0.667}$ $\approx600$ 人<br>
+          (3) $\dfrac{1000}{1+99e^{-t}}=900$ より $1+99e^{-t}=\dfrac{10}9$、$99e^{-t}=\dfrac19$。<br>
+          $e^{t}=891$、$t=\log891\approx6.8$ 週後
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="ロジスティック曲線 y = 1000/(1 + 99e^(−t))"></canvas></div></li>
+        <li>(1) $v'=0$ となる速さなので $10-0.1v^2=0$、$v=10$ m/秒<br>
+          (2) $k=0.1$ なので $\sqrt{\dfrac{10}{k}}=10$、$\sqrt{10k}=1$。$v=10\tanh t$<br>
+          $v(1)=10\tanh1\approx7.6$ m/秒<br>
+          (3) $\tanh t=0.9$ より $\dfrac{e^{2t}-1}{e^{2t}+1}=0.9$、$e^{2t}=19$。<br>
+          $t=\dfrac12\log19\approx1.47$ 秒後</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-3.html"><span class="dir">← 前の節</span><span class="nm">6.3 $y'=ky+g(x)$</span></a>
+    <a class="next" href="6-5.html"><span class="dir">次の節 →</span><span class="nm">6.5 ばねと単振動</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-4.js?v=202612161000"></script>
+</body>
+</html>

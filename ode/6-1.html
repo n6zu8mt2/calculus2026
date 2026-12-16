@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1 微分方程式とは | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.1節：変化のルールと初期条件・解を代入して確かめる・一般解">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-1.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html" class="active" aria-current="page"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 14 l8 4 M10 32 l9 0 M10 50 l8 -4 M28 12 l8 6 M28 32 l9 0 M28 52 l8 -6 M46 12 l8 8 M46 32 l9 0 M46 52 l8 -8" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M6 46 C 22 40, 30 30, 58 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="46" r="5" fill="currentColor"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.1節</div>
+      <h1><span class="chap-no">6.1</span>微分方程式とは：変化のルールから未来を予測する</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>微分方程式・解・初期条件の意味を、落下の例で説明できる。</li>
+      <li>関数を微分方程式に代入して、解かどうかを確かめられる。</li>
+      <li>一般解と初期条件の関係を説明し、初期条件から任意の定数を決められる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="../diff/4-1.html">4.1節</a>の 自由落下（落ちる距離 $5t^2$）、<a href="../diff/4-3.html">4.3節</a>の $e^x,\ \sin x,\ \cos x$ の微分、<a href="../integral/5-2.html">5.2節</a>の 加速度 → 速度 → 位置、<a href="../integral/5-3.html">5.3節</a>の 積分定数 $C$</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      第4章では、関数を<b>微分</b>して変化の速さを求めました。第5章では、変化の速さを<b>積分</b>して、もとの量を求めました。
+      この章では、2つを合わせて使います。「量がどんなルールで変化するか」がわかっているとき、その量が<b>この先どうなるか</b>を求めるのです。
+      変化のルールを式で書いたものを<b>微分方程式</b>といいます。天気予報、ロケットの軌道、感染症の広がりの予測、ゲームの中のボールの動き。どれも微分方程式を解いて（コンピュータで計算して）います。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>変化のルールと、はじめの状態</h2>
+
+    <p>
+      4.1(4) のボールの落下を思い出しましょう。静かに手をはなしたボールが $t$ 秒間に落ちる距離は $5t^2$ (m) でした。
+      この章では、求める関数をいつも $y$ と書きます。時間の変化を考えるときは、これまでの横軸の $x$ を時間 $t$ にして $y=y(t)$ と書き、$y'=\dfrac{dy}{dt}$ です。落ちた距離を $y$ (m) とすると $y=5t^2$ で、これを2回微分すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}y&=5t^2\\y'&=10t&&(\text{速度})\\y''&=10&&(\text{加速度})\end{aligned}$$</div>
+    <p>
+      です。5.2節ではこれを逆にたどりました。「加速度はいつも $10$」というルール
+    </p>
+    <div class="eq-box eq-hero">$$y''=10$$</div>
+    <p>
+      から出発し、積分すると $y'=10t+C_1$、もう一度積分すると $y=5t^2+C_1t+C_2$ です（$C_1,\ C_2$ は任意の定数）。
+      はじめ（$t=0$）の速さが $0$、位置が $0$ という条件 $y'(0)=0,\ y(0)=0$ を入れると $C_1=0,\ C_2=0$ となり、$y=5t^2$ が決まります。
+    </p>
+    <p>
+      ここで大事なのは、<b>ルールが同じでも、はじめの状態が違えば動きは違う</b>ということです。
+      真上に投げたボールも、横に転がり落ちるボールも、空中では同じルール（重力による加速度）にしたがっています。違うのは、はじめの位置と速さだけです。
+      下の図では、上向きを正として、ボールの高さを $y$ (m) で表します。ルールは $y''=-10$（下向きに加速）です。はじめの高さ $\red{y_0}$ と、はじめの速さ $\violet{v_0}$（上向きが正）を変えてみましょう。
+    </p>
+
+    <div class="widget ode-wide" id="w-throw">
+      <div class="widget-head">同じルール $y''=-10$、違うはじめの状態 <span class="hint">$\red{y_0}$ と $\violet{v_0}$ を変える／▶ で投げる</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn" type="button" data-r="play">▶ 投げる</button></div></div>
+      <div class="stage"><canvas aria-label="高さ h のグラフと、投げたボール"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">ルール</span><span class="tex" data-r="rule"></span></div>
+          <div class="row"><span class="k">はじめ</span><span class="tex" data-r="init"></span></div>
+          <div class="row"><span class="k">決まる動き</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      $y''=-10$ を2回積分すると $y=-5t^2+C_1t+C_2$ で、$y(0)=y_0$、$y'(0)=v_0$ から $C_2=y_0$、$C_1=v_0$。つまり
+    </p>
+    <div class="eq-box">$$y=\red{y_0}+\violet{v_0}\,t-5t^2$$</div>
+    <p>
+      です。ルール（微分方程式）と、はじめの状態（初期条件）がそろえば、未来の動きが1つに決まります。
+    </p>
+
+    <p>言葉をまとめておきます。</p>
+    <ul>
+      <li><b>微分方程式</b>：わからない関数（$y(t)$ など）と、その導関数の関係を表す式。例 $y''=10$、$y'=2y$。</li>
+      <li><b>解</b>：微分方程式をみたす<b>関数</b>。解は「数」ではなく「関数」です。解を求めることを、微分方程式を<b>解く</b>といいます。</li>
+      <li><b>初期条件</b>：はじめ（$t=0$ など。一般には $x=x_0$）の値。$y(0)=0,\ y'(0)=0$ など。</li>
+      <li><b>階数</b>：式に出てくる微分の最高の回数。$y'=2y$ は1階、$y''=10$ は2階の微分方程式です。</li>
+    </ul>
+
+    <div class="key"><div class="key-ttl">覚える｜微分方程式と初期条件</div>
+      <p class="key-lead key-big">変化のルール（微分方程式）と、はじめの状態（初期条件）がそろうと、未来が決まる</p>
+      $$\begin{aligned}&\left\{\begin{aligned}&\text{微分方程式：}\ y''=-10\\&\text{初期条件：}\ y(0)=y_0,\ \ y'(0)=v_0\end{aligned}\right.\\[4pt]&\Longrightarrow\quad y=y_0+v_0t-5t^2\end{aligned}$$
+      <p class="key-note">上の微分方程式と初期条件から、下の関数（この問題の解）が1つに決まる。</p>
+      <ul>
+        <li>微分方程式は、わからない関数とその導関数の関係を表す式。解は数ではなく関数</li>
+        <li>ルールが同じでも、初期条件が違えば解（動き）は違う</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>解かどうかは、代入して確かめる</h2>
+
+    <p>
+      ここからは、時間に限らない一般の話です。これまでの $y=f(x)$ と同じように、横軸の変数を $x$、求める関数を $y=y(x)$ と書き、$y'=\dfrac{dy}{dx}$ です。
+      (1) の $y=y(t)$ は、この $x$ を時間 $t$ にしたものです。
+    </p>
+    <p>
+      微分方程式の解き方は、次の節から少しずつ学びます。その前に、もっと大事なことがあります。
+      ある関数が解かどうかは、<b>微分方程式に代入して、両辺が等しくなるか</b>を調べればわかる、ということです。解き方を知らなくても確かめられます。
+    </p>
+
+    <h3 class="h-mini ex">例1：$y=e^{2x}$ は $y'=2y$ の解か</h3>
+    <div class="eq-box">$$\begin{aligned}\text{左辺}\quad y'&=(e^{2x})'=2e^{2x}\\\text{右辺}\quad 2y&=2e^{2x}\end{aligned}$$</div>
+    <p>
+      すべての $x$ で左辺と右辺が等しいので、$y=e^{2x}$ は解です（$e^{2x}$ の微分は 4.4節の合成関数の微分）。
+      同じように $y=3e^{2x}$ も、$y=-e^{2x}$ も解です。一方、$y=x^2$ は $y'=2x$、$2y=2x^2$ で、たとえば $x=2$ のとき $4\neq8$ なので解ではありません。
+    </p>
+
+    <h3 class="h-mini ex">例2：$y=\cos3x$ は $y''=-9y$ の解か</h3>
+    <div class="eq-box">$$\begin{aligned}y'&=-3\sin3x\\y''&=-9\cos3x=-9y\end{aligned}$$</div>
+    <p>
+      両辺が等しいので解です。$y=\sin3x$ も同じように解になります。この形の式は、横軸を時間 $t$ にすると（$y=\cos3t$）、6.5節でばねの揺れを表します。
+    </p>
+
+    <h3 class="h-mini ex">例3：$y=\dfrac{1}{1-x}$ は $y'=y^2$ の解か</h3>
+    <div class="eq-box">$$\begin{aligned}y&=(1-x)^{-1}\\y'&=-(1-x)^{-2}\cdot(-1)\\&=\frac{1}{(1-x)^2}=y^2\end{aligned}$$</div>
+    <p>
+      解です。ただし $x=1$ で分母が $0$ になり、グラフは $x\to1$ で無限大に飛んでいきます。微分方程式の解は、このように<b>有限の所で無限大になる</b>こともあります（時間の変化なら「有限の時間で爆発する」。6.4節）。
+    </p>
+
+    <p>
+      下の図で、式と関数を選んでみましょう。代入したときの<b>左辺</b>（オレンジ）と<b>右辺</b>（緑）のグラフを描きます。2本が<b>ぴったり重なれば解</b>、ずれていれば解ではありません。
+    </p>
+
+    <div class="widget ode-wide" id="w-check">
+      <div class="widget-head">代入して確かめる <span class="hint">式を選ぶ／関数を選ぶ</span></div>
+      <div class="panel" style="padding-bottom:0">
+        <div class="btn-row"><span class="lbl-sm">式</span><div class="chips" data-r="eqs"></div></div>
+        <div class="btn-row"><span class="lbl-sm">関数</span><div class="chips" data-r="cands"></div></div>
+      </div>
+      <div class="stage"><canvas aria-label="代入したときの左辺と右辺のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">左辺</span><span class="tex" data-r="lhs"></span></div>
+          <div class="row"><span class="k">右辺</span><span class="tex" data-r="rhs"></span></div>
+          <div class="row"><span class="k">判定</span><span class="note-txt" data-r="judge"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜解は代入して確かめる</div>
+      <p class="key-lead key-big">関数を微分方程式に代入して、すべての $x$ で両辺が等しければ解</p>
+      <p>例：$y=e^{2x}$ を $y'=2y$ の左辺と右辺に代入する。</p>
+      $$\begin{aligned}\text{左辺}\quad y'&=\left(e^{2x}\right)'=2e^{2x}\\\text{右辺}\quad 2y&=2e^{2x}\end{aligned}$$
+      <p>どの $x$ でも 左辺 ＝ 右辺 なので、$y=e^{2x}$ は $y'=2y$ の解である。</p>
+      <ul>
+        <li>1つの $x$ で両辺が違えば、解ではない（例：$y=x^2$ は $y'=2y$ の解ではない）</li>
+        <li>解き方を知らなくても、解かどうかは確かめられる。答えを出したら、代入して検算する</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>一般解と、初期条件で決まる解</h2>
+
+    <p>
+      例1で見たように、$y'=2y$ の解は $e^{2x}$ だけではありません。$C$ をどんな数にしても、$y=Ce^{2x}$ は解です（$y'=2Ce^{2x}=2y$）。
+      このように、任意の定数を含んだ形で「解を全部」表したものを<b>一般解</b>といいます。
+    </p>
+    <p>
+      一般解の $C$ は、初期条件で決まります。たとえば $y(0)=3$ なら、$Ce^{0}=C=3$ より $y=3e^{2x}$ です。
+      これは 5.3節の不定積分の $+C$ と同じしくみです。実際、$y'=2x$ のように右辺に $y$ が入っていない微分方程式なら、両辺を積分するだけで一般解 $y=x^2+C$ が求まります。
+    </p>
+
+    <div class="widget ode-wide" id="w-family">
+      <div class="widget-head">一般解の曲線の仲間 <span class="hint">式を選ぶ／赤い点（初期条件）を上下に動かす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><span class="lbl-sm">式</span><div class="chips" data-r="eqs"></div></div></div>
+      <div class="stage"><canvas aria-label="一般解の曲線の仲間と、初期条件で選ばれた1本"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">一般解</span><span class="tex" data-r="gen"></span></div>
+          <div class="row"><span class="k">初期条件</span><span class="tex" data-r="init"></span></div>
+          <div class="row"><span class="k">選ばれた解</span><span class="tex big" data-r="sol"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      灰色の曲線が一般解の仲間（$C$ をいろいろ変えたもの）、青が初期条件で選ばれた1本です。
+      1階の微分方程式の一般解には任意の定数が1つ、(1) の $y''=-10$ のような2階の微分方程式には2つ（はじめの位置と速さ）あります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜一般解と初期条件</div>
+      <p class="key-lead key-big">一般解は任意の定数を含む「解の仲間」。初期条件で定数が決まり、解が1つに決まる</p>
+      <p>例：$y'=2y$ の一般解は $y=Ce^{2x}$（$C$ は任意の定数）。初期条件 $y(0)=3$ を入れると $Ce^0=C=3$ なので、解は $y=3e^{2x}$。</p>
+      <ul>
+        <li>1階なら定数は1つ（はじめの値）、2階なら2つ（はじめの値と、はじめの傾き）</li>
+        <li>右辺に $y$ がない $y'=f(x)$ は、積分するだけ：$y=\displaystyle\int f(x)\,dx$（$C$ は積分定数）</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">小話：ニュートンの運動方程式も微分方程式</div>
+      <p>
+        物理の運動方程式「力 ＝ 質量 × 加速度」$F=ma$ は、位置を $y$ として加速度 $a=y''$ を使うと $my''=F$ という2階の微分方程式です。
+        ニュートンは、惑星にはたらく太陽の引力からこの微分方程式を作り、解くことで「惑星の軌道は楕円になる」ことを示しました。
+        今でも、人工衛星や探査機の軌道は、この微分方程式を（コンピュータで）解いて決めています。
+      </p>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>微分方程式</th><td>わからない関数とその導関数の関係式。解は関数。例 $y''=10$、$y'=2y$</td></tr>
+        <tr><th>初期条件</th><td>はじめの値。微分方程式と初期条件で解が1つに決まる。例 $y''=-10$、$y(0)=y_0$、$y'(0)=v_0$ の解は $y=y_0+v_0t-5t^2$</td></tr>
+        <tr><th>確かめ方</th><td>代入して、すべての $x$ で両辺が等しいか。例 $y=e^{2x}$ は $y'=2y$ の解</td></tr>
+        <tr><th>記号</th><td>求める関数はいつも $y$。一般には $y=y(x)$、$y'=\dfrac{dy}{dx}$。時間の変化では横軸を時間 $t$ にして $y=y(t)$、$y'=\dfrac{dy}{dt}$</td></tr>
+        <tr><th>一般解</th><td>任意の定数を含む解の仲間。$y'=2y$ なら $y=Ce^{2x}$。1階は定数1つ、2階は2つ</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：解はどれ？</h2>
+
+    <p>
+      微分方程式と初期条件に合う解を、4つの候補から選びましょう。候補を押すと、そのグラフが描かれます。<b>赤い初期条件の点を通るか</b>をグラフで見て、<b>微分方程式に代入して</b>確かめてから「これに決める」を押します。
+      1回目で正解なら★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget ode-wide" id="w-game-which">
+      <div class="widget-head">解はどれ？ <span class="game-total" data-r="total"></span><span class="hint">候補を選んで「これに決める」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="panel" style="padding-top:4px;padding-bottom:4px"><div class="chips" data-r="cands"></div></div>
+      <div class="stage"><canvas aria-label="初期条件の点と、選んだ候補のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">$C$ は任意の定数とする。</p>
+    <ol class="quiz">
+      <li>(1) $y=Ce^{-3x}$ が $y'=-3y$ の解であることを、代入して確かめよ。　(2) 初期条件 $y(0)=5$ をみたす解を求めよ。</li>
+      <li>次の関数のうち、$y''=-4y$ の解であるものをすべて選べ。<br>
+        (a) $y=\sin2x$　(b) $y=\cos4x$　(c) $y=3\cos2x+\sin2x$　(d) $y=e^{2x}$</li>
+      <li>高さ $20$ m の所から、ボールを真上に秒速 $15$ m で投げる。上向きを正として、ボールの高さ $y$ (m) は $y''=-10$ にしたがう。<br>
+        (1) $y(0)$ と $y'(0)$ を答え、$y$ を $t$ の式で表せ。　(2) 最も高くなるときの高さを求めよ。　(3) 地面（$y=0$）に落ちるのは何秒後か。</li>
+      <li>微分方程式 $y'=x-y$ について答えよ。<br>
+        (1) $y=x-1$ が解であることを確かめよ。　(2) $y=x^2$ は解ではないことを示せ。<br>
+        (3) $y=x-1+Ce^{-x}$ も解であることを確かめ、$y(0)=1$ をみたす解を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $y'=C\cdot(-3)e^{-3x}$ $=-3Ce^{-3x}$ $=-3y$。左辺と右辺が等しいので解である。<br>
+          (2) $y(0)=Ce^0=C=5$ より $y=5e^{-3x}$</li>
+        <li>(a) $y'=2\cos2x$、$y''=-4\sin2x=-4y$　→ 解である<br>
+          (b) $y'=-4\sin4x$、$y''=-16\cos4x$。$-4y=-4\cos4x$ と等しくない（$x=0$ で $-16\neq-4$）　→ 解ではない<br>
+          (c) $y'=-6\sin2x+2\cos2x$、$y''=-12\cos2x-4\sin2x$ $=-4(3\cos2x+\sin2x)$ $=-4y$　→ 解である<br>
+          (d) $y''=4e^{2x}$。$-4y=-4e^{2x}$ と等しくない　→ 解ではない<br>
+          答え：(a) と (c)</li>
+        <li>(1) $y(0)=20$、$y'(0)=15$。<br>
+          $y''=-10$ を積分して $y'=-10t+C_1$、$y'(0)=15$ より $C_1=15$。<br>
+          もう一度積分して $y=-5t^2+15t+C_2$、$y(0)=20$ より $C_2=20$。<br>
+          よって $y=20+15t-5t^2$<br>
+          (2) $y'=15-10t=0$ より $t=1.5$ 秒。<br>
+          $y(1.5)=20+22.5-11.25$ $=31.25$ m<br>
+          (3) $20+15t-5t^2=0$ を整理して $t^2-3t-4=0$、$(t-4)(t+1)=0$。<br>
+          $t\gt0$ より $t=4$ 秒後
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="y = 20 + 15t − 5t² のグラフ"></canvas></div></li>
+        <li>(1) $y=x-1$ のとき 左辺 $y'=1$、右辺 $x-y=x-(x-1)=1$。等しいので解である。<br>
+          (2) $y=x^2$ のとき 左辺 $y'=2x$、右辺 $x-y=x-x^2$。たとえば $x=1$ で 左辺 $=2$、右辺 $=0$ と違うので、解ではない。<br>
+          (3) $y=x-1+Ce^{-x}$ のとき<br>
+          左辺 $y'=1-Ce^{-x}$<br>
+          右辺 $x-y=x-(x-1+Ce^{-x})$ $=1-Ce^{-x}$<br>
+          等しいので解である。<br>
+          $y(0)=-1+C=1$ より $C=2$、$y=x-1+2e^{-x}$
+          <div class="stage quiz-fig"><canvas data-q="4" aria-label="y' = x − y の解 y = x − 1 と y = x − 1 + 2e^(−x)"></canvas></div></li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="index.html"><span class="dir">← 目次</span><span class="nm">第6章 微分方程式</span></a>
+    <a class="next" href="6-2.html"><span class="dir">次の節 →</span><span class="nm">6.2 $y'=ky$：指数的な増加と減衰</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-1.js?v=202612161000"></script>
+</body>
+</html>

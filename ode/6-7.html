@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.7 減衰振動 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.7節：抵抗のあるばね y''+by'+cy=0・特性方程式・減衰振動・臨界減衰・過減衰・ドアクローザー">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-7.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html" class="active" aria-current="page"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32 H60" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M4 32 C 8 4, 12 4, 16 32 S 24 50, 28 32 S 34 22, 38 32 S 44 38, 48 32 S 54 30, 60 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M4 8 C 20 18, 36 26, 60 30 M4 56 C 20 46, 36 38, 60 34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.7節</div>
+      <h1><span class="chap-no">6.7</span>減衰振動：抵抗があると、揺れはどう消える？</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>抵抗のあるばねを $y''+by'+cy=0$ で表し、$y=e^{\lambda t}$ を代入して特性方程式 $\lambda^2+b\lambda+c=0$ を作れる。</li>
+      <li>特性方程式の解の3つの場合（異なる2つの実数・重解・複素数）に応じて、一般解を書き、初期条件から定数を決められる。</li>
+      <li>減衰振動・臨界減衰・過減衰の違いを、グラフと身のまわりの例（ドアクローザーなど）で説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-5.html">6.5節</a>の ばねの運動方程式、<a href="6-6.html">6.6節</a>の オイラーの公式 $e^{i\theta}=\cos\theta+i\sin\theta$、<a href="6-3.html">6.3節</a>の 速さに比例する抵抗、<a href="6-2.html">6.2節</a>の 指数関数の減衰、2次方程式の解の公式と判別式</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      6.5節のばねは、いつまでも同じ幅で揺れ続けました。けれども本物のばねは、空気や油の抵抗で揺れがだんだん小さくなり、やがて止まります。
+      車のサスペンション、ドアが静かに閉まるしくみ（ドアクローザー）、体重計の針。この節では、<b>抵抗のあるばね</b>の微分方程式を解き、揺れがどう消えるかを調べます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>抵抗のあるばねの運動方程式</h2>
+
+    <p>
+      6.5節と同じく、つりあいの位置を $y=0$、上向きを正として、おもりの位置を $y=y(t)$ とします。ばねの力 $-ky$ に加えて、<b>速さに比例する抵抗</b> $-\gamma y'$ がはたらくとします（$\gamma$ は抵抗の強さを表す正の定数。6.3節の空気抵抗と同じ形で、マイナスは「動く向きと反対」の意味）。運動方程式は
+    </p>
+    <div class="eq-box">$$my''=-ky-\gamma y'$$</div>
+    <p>
+      です。両辺を $m$ で割って移項し、$b=\dfrac{\gamma}{m}$、$c=\dfrac km$ とおくと
+    </p>
+    <div class="eq-box eq-hero">$$y''+by'+cy=0$$</div>
+    <p>
+      となります。$b$ は<b>抵抗の強さ</b>、$c$ は<b>ばねの強さ</b>（6.5節の $\omega^2$）です。$y,\ y',\ y''$ に定数をかけて足した形なので、<b>定数係数の2階線形微分方程式</b>とよびます。$b=0$ なら 6.5節の単振動です。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>解き方：$e^{\lambda t}$ を代入して特性方程式</h2>
+
+    <p>
+      6.2節で $y'=ky$ の解は $e^{kt}$ でした。そこで $y=e^{\lambda t}$（$\lambda$ は定数）の形の解をさがします。$y'=\lambda e^{\lambda t}$、$y''=\lambda^2e^{\lambda t}$ を代入すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}\lambda^2e^{\lambda t}+b\lambda e^{\lambda t}+ce^{\lambda t}&=0\\(\lambda^2+b\lambda+c)\,e^{\lambda t}&=0\end{aligned}$$</div>
+    <p>
+      $e^{\lambda t}$ は $0$ にならないので、$\lambda$ は次の2次方程式の解です。これを<b>特性方程式</b>といいます。
+    </p>
+    <div class="eq-box eq-hero">$$\lambda^2+b\lambda+c=0$$</div>
+    <p>
+      微分方程式が、ただの2次方程式になりました。もう1つ大事な性質が<b>重ね合わせ</b>です。$y_1,\ y_2$ が解なら、$Ay_1+By_2$ も解です（代入すると $A(y_1''+by_1'+cy_1)$ $+B(y_2''+by_2'+cy_2)=0$）。
+      2階なので任意の定数は2つ。<b>2つの解を見つけて組み合わせれば、一般解</b>になります。
+      特性方程式の判別式 $D=b^2-4c$ の符号で、3つの場合に分かれます。
+    </p>
+
+    <h3 class="h-mini ex">例1：$D&gt;0$（異なる2つの実数解）　$y''+3y'+2y=0$</h3>
+    <p>
+      特性方程式 $\lambda^2+3\lambda+2=0$ は $(\lambda+1)(\lambda+2)=0$ で、$\lambda=-1,\ -2$。$e^{-t}$ と $e^{-2t}$ が解なので、一般解は
+    </p>
+    <div class="eq-box">$$y=Ae^{-t}+Be^{-2t}$$</div>
+    <p>
+      初期条件 $y(0)=1$、$y'(0)=0$（持ち上げて静かにはなす）なら、$A+B=1$、$-A-2B=0$ より $A=2$、$B=-1$。
+    </p>
+    <div class="eq-box">$$y=2e^{-t}-e^{-2t}$$</div>
+    <p>揺れずに、ゆっくり $0$ に近づきます。抵抗が強すぎる場合で、<b>過減衰</b>とよびます。</p>
+
+    <h3 class="h-mini ex">例2：$D=0$（重解）　$y''+2y'+y=0$</h3>
+    <p>
+      $\lambda^2+2\lambda+1=(\lambda+1)^2=0$ で、$\lambda=-1$ だけ（重解）。$e^{-t}$ のほかにもう1つ解が必要です。実は <b>$te^{-t}$ も解</b>です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}(te^{-t})'&=(1-t)e^{-t}\\(te^{-t})''&=(t-2)e^{-t}\end{aligned}$$</div>
+    <p>
+      を代入すると $(t-2)+2(1-t)+t=0$ で、確かに解です。一般解は
+    </p>
+    <div class="eq-box">$$y=(A+Bt)e^{-t}$$</div>
+    <p>
+      $y(0)=1$、$y'(0)=0$ なら、$A=1$、$y'(0)=B-A=0$ より $B=1$ で、$y=(1+t)e^{-t}$。揺れずに $0$ に近づく場合のうち、<b>いちばん早く止まる</b>ぎりぎりの場合で、<b>臨界減衰</b>とよびます。
+    </p>
+    <details class="more"><summary>補足：重解のとき $te^{\lambda t}$ が解になる理由（一般の場合）</summary>
+      <p>重解 $\lambda$ では $\lambda^2+b\lambda+c=0$ と、解と係数の関係から $2\lambda+b=0$（$\lambda=-\frac b2$）が成り立ちます。$y=te^{\lambda t}$ を微分すると</p>
+      <div class="eq-box">$$\begin{aligned}y'&=(1+\lambda t)e^{\lambda t}\\y''&=(2\lambda+\lambda^2t)e^{\lambda t}\end{aligned}$$</div>
+      <p>なので</p>
+      <div class="eq-box">$$\begin{aligned}&y''+by'+cy\\&=\big\{t(\lambda^2+b\lambda+c)+(2\lambda+b)\big\}e^{\lambda t}\\&=0\end{aligned}$$</div>
+    </details>
+
+    <h3 class="h-mini ex">例3：$D&lt;0$（複素数の解）　$y''+2y'+5y=0$</h3>
+    <p>
+      $\lambda^2+2\lambda+5=0$ を解の公式で解くと、$\lambda=\dfrac{-2\pm\sqrt{4-20}}{2}=-1\pm2i$。6.6節のオイラーの公式で
+    </p>
+    <div class="eq-box">$$\begin{aligned}e^{(-1+2i)t}&=e^{-t}e^{2it}\\&=e^{-t}(\cos2t+i\sin2t)\end{aligned}$$</div>
+    <p>
+      6.6節(5) と同じ理由で、実部 $e^{-t}\cos2t$ と虚部 $e^{-t}\sin2t$ がそれぞれ解です。一般解は
+    </p>
+    <div class="eq-box">$$y=e^{-t}(A\cos2t+B\sin2t)$$</div>
+    <p>
+      $y(0)=1$、$y'(0)=0$ なら、$A=1$、$y'(0)=-A+2B=0$ より $B=\dfrac12$。
+    </p>
+    <div class="eq-box">$$y=e^{-t}\left(\cos2t+\frac12\sin2t\right)$$</div>
+    <p>
+      かっこの中は 6.5節の単振動（揺れ）、前の $e^{-t}$ は<b>揺れの幅を縮める「包み」</b>です。揺れながら小さくなっていく、これが<b>減衰振動</b>です。
+      一般に $\lambda=-p\pm iq$ なら $y=e^{-pt}(A\cos qt+B\sin qt)$ で、$p$ が縮む速さ、$q$ が揺れの角振動数（周期 $\dfrac{2\pi}{q}$）です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜$y''+by'+cy=0$ の解き方</div>
+      <p class="key-lead key-big">$e^{\lambda t}$ を代入して特性方程式。解の種類で一般解の形が決まる</p>
+      $$\lambda^2+b\lambda+c=0$$
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>$D&gt;0$<br>異なる実数 $\lambda_1,\ \lambda_2$</th><td>$y=Ae^{\lambda_1t}+Be^{\lambda_2t}$（過減衰）</td></tr>
+        <tr><th>$D=0$<br>重解 $\lambda$</th><td>$y=(A+Bt)e^{\lambda t}$（臨界減衰）</td></tr>
+        <tr><th>$D&lt;0$<br>$\lambda=-p\pm iq$</th><td>$y=e^{-pt}(A\cos qt+B\sin qt)$（減衰振動）</td></tr>
+      </tbody></table></div>
+      <p class="key-note">ただし $D=b^2-4c$。定数 $A,\ B$ は初期条件 $y(0),\ y'(0)$ から決める。</p>
+    </div>
+
+    <div class="widget ode-wide" id="w-damp">
+      <div class="widget-head">抵抗のあるばね $y''+by'+cy=0$ <span class="hint">抵抗 $b$ を動かして ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ はなす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="ばねと抵抗の筒につるしたおもり"></canvas></div>
+        <div class="stage"><canvas class="roots" aria-label="特性方程式の解を複素数平面に表した図"></canvas></div>
+      </div>
+      <div class="stage ode-sub"><canvas class="graph" aria-label="おもりの位置 y のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">特性方程式</span><span class="tex" data-r="eq"></span></div>
+          <div class="row"><span class="k">判別式</span><span class="tex" data-r="D"></span></div>
+          <div class="row"><span class="k">解 $\lambda$</span><span class="tex" data-r="lam"></span></div>
+          <div class="row"><span class="k">一般解</span><span class="tex" data-r="sol"></span></div>
+          <div class="row"><span class="k">定数</span><span class="tex" data-r="AB"></span></div>
+          <div class="row"><span class="k">定数を入れると</span><span class="tex big" data-r="num"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$\violet{b}$</span><div><b>抵抗の強さ</b>（$b=\dfrac{\gamma}{m}$）。おもりの横の筒（油の入ったダンパー）の効き。<b>大きいほど揺れが早く消える</b>が、大きすぎると戻るのが遅くなる。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\teal{c}$</span><div><b>ばねの強さ</b>（$c=\dfrac km$、6.5節の $\omega^2$）。大きいほど速く揺れる。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\lambda$</span><div><b>特性方程式の解</b>（右上の図の点）。実部がマイナスなら減衰する。<b>$b$ を大きくすると、2つの点が半径 $\sqrt c$ の円の上を動いて実軸で出会い（重解）、そこから左右に分かれる</b>。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\amber{p}$</span><div><b>縮む速さ</b>（$p=\dfrac b2$、$\lambda$ の実部のマイナス）。<b>グラフの黄色い点線が包み $\pm re^{-pt}$</b>（減衰振動のとき）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$q$</span><div><b>揺れの角振動数</b>（$\lambda$ の虚部。$q=\sqrt{c-\frac{b^2}4}$）。周期は $\dfrac{2\pi}{q}$。抵抗があると、6.5節の $\omega=\sqrt c$ より少し遅く揺れる。</div></div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>3つの場合を比べる：いちばん早く止まるのは？</h2>
+
+    <p>
+      ばねの強さ $c=4$ を決めて、抵抗 $b$ だけを変えてみます。$D=b^2-16$ なので、
+    </p>
+    <ul>
+      <li>$b&lt;4$：<b>減衰振動</b>。行きすぎては戻り、揺れながら止まる。$b$ が小さいほど長く揺れる。</li>
+      <li>$b=4$：<b>臨界減衰</b>。行きすぎずに、いちばん早く $0$ に落ち着く。</li>
+      <li>$b&gt;4$：<b>過減衰</b>。行きすぎないが、抵抗が強すぎて、ゆっくりしか戻れない（はちみつの中のばね）。</li>
+    </ul>
+    <p>
+      臨界減衰になる抵抗は $b=2\sqrt c$ です。過減衰で遅くなるのは、2つの解のうち $\lambda_1=\dfrac{-b+\sqrt{b^2-4c}}{2}$ が $0$ に近くなり、$e^{\lambda_1t}$ がなかなか減らないからです。
+    </p>
+
+    <div class="widget ode-wide" id="w-three">
+      <div class="widget-head">3つのばねを並べて比べる <span class="hint">$c=4$、$y(0)=1$、$y'(0)=0$ ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 同時にはなす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="抵抗の違う3つのばね"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="3つのばねの位置のグラフ"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">止まるまで</span><span class="note-txt" data-r="settle"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜減衰振動・臨界減衰・過減衰</div>
+      <p class="key-lead key-big">抵抗が弱いと揺れながら、ちょうどだといちばん早く、強すぎるとゆっくり止まる</p>
+      $$\begin{aligned}&b\lt 2\sqrt c\ :\ \text{減衰振動}\\&b=2\sqrt c\ :\ \text{臨界減衰}\\&b\gt 2\sqrt c\ :\ \text{過減衰}\end{aligned}$$
+      <ul>
+        <li>減衰振動 $y=e^{-pt}(A\cos qt+B\sin qt)$：$e^{-pt}$ が包み、かっこの中が揺れ</li>
+        <li>臨界減衰は「行きすぎずに、いちばん早く止まる」</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">身のまわりの減衰</div>
+      <ul>
+        <li><b>車のサスペンション</b>：ばねで段差の衝撃を受け、ショックアブソーバー（油の抵抗）で揺れをすぐ消す。抵抗が弱いと車がふわふわ揺れ続け、強すぎると乗り心地が硬くなる。</li>
+        <li><b>ドアクローザー</b>：ばねでドアを閉め、油の抵抗でバタンと閉まらないようにする。臨界減衰に近づけると、はね返らずに早く閉まる（下のチャレンジ）。</li>
+        <li><b>計器の針</b>：体重計やアナログメーターの針は、臨界減衰に近いと揺れずにすぐ目盛りを指す。</li>
+        <li><b>建物の制振装置</b>：高いビルにダンパーを入れて、地震や風の揺れを早く消す。</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>運動方程式</th><td>$my''=-ky-\gamma y'$ → $y''+by'+cy=0$（$b=\dfrac\gamma m$、$c=\dfrac km$）</td></tr>
+        <tr><th>解き方</th><td>$y=e^{\lambda t}$ を代入して特性方程式 $\lambda^2+b\lambda+c=0$。重ね合わせで一般解</td></tr>
+        <tr><th>過減衰</th><td>$D&gt;0$：$y=Ae^{\lambda_1t}+Be^{\lambda_2t}$</td></tr>
+        <tr><th>臨界減衰</th><td>$D=0$：$y=(A+Bt)e^{\lambda t}$（$b=2\sqrt c$）</td></tr>
+        <tr><th>減衰振動</th><td>$D&lt;0$、$\lambda=-p\pm iq$：$y=e^{-pt}(A\cos qt+B\sin qt)$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：ドアを静かに閉めろ</h2>
+
+    <p>
+      開いたドアをドアクローザー（ばね $c$ と油の抵抗 $b$）で閉めます。ドアの開き具合を $y$（$y=1$ が全開の 90°、$y=0$ が閉まった状態）とすると、$y''+by'+cy=0$ に従います。
+      抵抗 $b$ を決めて「閉める」を押しましょう。<b>行きすぎて $y&lt;0$ になる（バタンとはね返る）と失敗</b>、はね返らずに<b>目標の時間内に閉まれば成功</b>です（$y\le0.05$ で「閉まった」とします）。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-door">
+      <div class="widget-head">ドアを静かに閉めろ <span class="game-total" data-r="total"></span><span class="hint">抵抗 $b$ を決めて「閉める」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="上から見たドア"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="ドアの開き具合 y のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$y''+5y'+6y=0$、$y(0)=1$、$y'(0)=0$ の解を求めよ。過減衰・臨界減衰・減衰振動のどれか。</li>
+      <li>$y''+4y'+4y=0$、$y(0)=2$、$y'(0)=0$ の解を求めよ。</li>
+      <li>$y''+2y'+10y=0$、$y(0)=1$、$y'(0)=-1$ について答えよ。<br>
+        (1) 解を求めよ。　(2) 揺れの周期と、包みの式を答えよ。</li>
+      <li>$y''+by'+9y=0$（$b\ge0$）について答えよ。<br>
+        (1) 臨界減衰になる $b$ を求めよ。　(2) $b=2$ のとき、揺れの周期と、揺れの幅（包み）が半分になる時間を求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>$\lambda^2+5\lambda+6=(\lambda+2)(\lambda+3)=0$ より $\lambda=-2,\ -3$。<br>
+          $y=Ae^{-2t}+Be^{-3t}$。$A+B=1$、$-2A-3B=0$ より $A=3$、$B=-2$。<br>
+          $y=3e^{-2t}-2e^{-3t}$（異なる2つの実数解なので<b>過減衰</b>）</li>
+        <li>$\lambda^2+4\lambda+4=(\lambda+2)^2=0$ より $\lambda=-2$（重解）。<br>
+          $y=(A+Bt)e^{-2t}$。$A=2$、$y'(0)=B-2A=0$ より $B=4$。<br>
+          $y=(2+4t)e^{-2t}$（臨界減衰）</li>
+        <li>(1) $\lambda=\dfrac{-2\pm\sqrt{4-40}}{2}=-1\pm3i$。<br>
+          $y=e^{-t}(A\cos3t+B\sin3t)$。$A=1$、$y'(0)=-A+3B=-1$ より $B=0$。<br>
+          $y=e^{-t}\cos3t$<br>
+          (2) 周期 $\dfrac{2\pi}{3}\approx2.09$、包みは $\pm e^{-t}$（下の図）
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="y = e^{-t} cos 3t と包み ±e^{-t} のグラフ"></canvas></div></li>
+        <li>(1) $D=b^2-36=0$ より $b=6$（$=2\sqrt9$）<br>
+          (2) $\lambda^2+2\lambda+9=0$ より $\lambda=-1\pm\sqrt8\,i$ $=-1\pm2\sqrt2\,i$。<br>
+          周期 $\dfrac{2\pi}{2\sqrt2}=\dfrac{\pi}{\sqrt2}\approx2.22$。<br>
+          包みは $e^{-t}$ に比例するので、$e^{-t}=\dfrac12$ より $t=\log2\approx0.69$</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-6.html"><span class="dir">← 前の節</span><span class="nm">6.6 複素数とオイラーの公式</span></a>
+    <a class="next" href="6-8.html"><span class="dir">次の節 →</span><span class="nm">6.8 強制振動と共振</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-7.js?v=202612161000"></script>
+</body>
+</html>

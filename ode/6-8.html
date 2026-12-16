@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.8 強制振動と共振 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.8節：外から揺らすばね y''+ω0²y=F cos ωt・特殊解（未定係数法）・共振・共振曲線・ブランコ">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-8.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html" class="active" aria-current="page"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32 H60" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M4 32 C 7 29, 9 29, 12 32 S 17 37, 20 32 S 25 24, 28 32 S 33 42, 36 32 S 41 18, 44 32 S 49 48, 52 32 S 57 10, 60 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.8節</div>
+      <h1><span class="chap-no">6.8</span>強制振動と共振：外から揺らし続けると？</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>外から揺らすばねを $y''+\omega_0^2y=F\cos\omega t$ で表し、一般解＝（右辺が $0$ のときの一般解）＋（特殊解）で解ける。</li>
+      <li>特殊解を「右辺と同じ形」$y=K\cos\omega t$ とおいて求められ、$\omega=\omega_0$ のときの共振の解 $\dfrac{F}{2\omega_0}t\sin\omega_0t$ を確かめられる。</li>
+      <li>共振曲線を読んで、ブランコ・建物・ラジオなどの共振を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-5.html">6.5節</a>の 単振動、<a href="6-7.html">6.7節</a>の 減衰振動、<a href="6-3.html">6.3節</a>の 一般解＝特殊解＋（右辺が $0$ の解）、<a href="../diff/4-3.html">4.3節</a>の 積の微分</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      ブランコは、こぐタイミングが合うとどんどん高く上がります。高層ビルは、地震のゆっくりした揺れに合わせて大きく揺れることがあります。ラジオは、聞きたい放送局の電波だけに「反応」します。
+      どれも<b>外から揺らし続けるばね</b>の話です。この節では、6.5節・6.7節のばねの右辺に「外からの力」を加えて解きます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>外から揺らすばねと、解の形</h2>
+
+    <p>
+      ばね（6.5節）に、外から $F\cos\omega t$ の力（周期 $\dfrac{2\pi}{\omega}$ で向きが入れかわる力）を加え続けます。$m$ で割った形で書くと
+    </p>
+    <div class="eq-box eq-hero">$$y''+\omega_0^2y=F\cos\omega t$$</div>
+    <p>
+      です。$\omega_0=\sqrt{\dfrac km}$ は<b>ばねが自分で揺れるときの角振動数</b>（固有角振動数）、$\omega$ は<b>外から揺らす角振動数</b>です。2つは別のものなので、記号を分けています。
+    </p>
+    <p>
+      6.3節の1階の場合と同じく、右辺に関数があるときは
+    </p>
+    <div class="eq-box">$$\begin{aligned}\text{一般解}&=\text{特殊解 }y_p\\&\quad+\text{（右辺が }0\text{ のときの一般解）}\end{aligned}$$</div>
+    <p>
+      です。$y_1,\ y_2$ がどちらも解なら、差 $w=y_1-y_2$ は $w''+\omega_0^2w=0$（右辺が消える）をみたすからです。右辺が $0$ のときの一般解は 6.5節の $A\cos\omega_0t+B\sin\omega_0t$ なので、あとは特殊解を<b>1つ</b>見つければ解けます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>特殊解は「右辺と同じ形」でさがす</h2>
+
+    <p>
+      右辺が $\cos\omega t$ なので、特殊解も $y_p=K\cos\omega t$（$K$ は定数）の形でさがします（<b>未定係数法</b>）。$y_p''=-K\omega^2\cos\omega t$ なので、代入すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}-K\omega^2\cos\omega t+\omega_0^2K\cos\omega t&=F\cos\omega t\\K(\omega_0^2-\omega^2)&=F\end{aligned}$$</div>
+    <p>したがって、$\omega\ne\omega_0$ なら</p>
+    <div class="eq-box eq-hero">$$y_p=K\cos\omega t\quad\left(K=\frac{F}{\omega_0^2-\omega^2}\right)$$</div>
+    <p>
+      です。$\omega$ が $\omega_0$ に近いほど分母が小さくなり、揺れ幅 $|K|$ が大きくなります。また $\omega&gt;\omega_0$（速く揺らす）では $K&lt;0$ で、おもりは力と<b>反対向き</b>に揺れます。
+    </p>
+
+    <h3 class="h-mini ex">例1：$y''+4y=3\cos t$、$y(0)=0$、$y'(0)=0$</h3>
+    <p>
+      $\omega_0=2$、$\omega=1$ なので $K=\dfrac{3}{4-1}=1$、特殊解は $y_p=\cos t$。一般解は
+    </p>
+    <div class="eq-box">$$y=\cos t+A\cos2t+B\sin2t$$</div>
+    <p>
+      $y(0)=1+A=0$ より $A=-1$、$y'(0)=2B=0$ より $B=0$。
+    </p>
+    <div class="eq-box">$$y=\cos t-\cos2t$$</div>
+    <p>
+      外からの揺れ（$\cos t$）と、ばね自身の揺れ（$\cos2t$）が重なった動きです。抵抗があると、ばね自身の揺れは 6.7節のように消えていき、<b>外からの揺れと同じリズムの特殊解だけが残ります</b>。
+    </p>
+
+    <div class="widget ode-wide" id="w-forced">
+      <div class="widget-head">外から揺らすばね <span class="hint">揺らす角振動数 $\omega$ を変えて ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 揺らす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="上の板を上下に動かして、ばねとおもりを揺らす図"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="おもりの位置 y と外からの力のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">比べる</span><span class="tex" data-r="ratio"></span></div>
+          <div class="row"><span class="k">揺れ幅</span><span class="tex" data-r="amp"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$\teal{\omega_0}$</span><div><b>ばねの固有角振動数</b>（ここでは $\omega_0=2$、周期 $\pi\approx3.14$）。ばねを1回はじいたときに、自分で揺れるリズム。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\violet{\omega}$</span><div><b>外から揺らす角振動数</b>。左の図の<b>上の板</b>の動き、グラフの<b>オレンジの線</b>（外からの力 $F\cos\omega t$）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\amber{b}$</span><div><b>抵抗の強さ</b>（6.7節）。$b&gt;0$ だと、はじめのばね自身の揺れが消えて、揺れ幅が一定になる（グラフの黄色い点線）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\blue{y}$</span><div><b>おもりの位置</b>（青い曲線）。$\omega$ を $\omega_0=2$ に近づけると、揺れ幅がとても大きくなる。</div></div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>共振：$\omega=\omega_0$ のとき</h2>
+
+    <p>
+      $\omega=\omega_0$（ばね自身のリズムで揺らす）だと $K$ の分母が $0$ になり、$K\cos\omega t$ の形の特殊解はありません。このときは $y_p=Ct\sin\omega_0t$ の形になります。$C=\dfrac{F}{2\omega_0}$ として確かめます。積の微分で
+    </p>
+    <div class="eq-box">$$\begin{aligned}y_p'&=C\sin\omega_0t+C\omega_0t\cos\omega_0t\\y_p''&=2C\omega_0\cos\omega_0t-C\omega_0^2t\sin\omega_0t\end{aligned}$$</div>
+    <p>なので</p>
+    <div class="eq-box">$$\begin{aligned}y_p''+\omega_0^2y_p&=2C\omega_0\cos\omega_0t\\&=F\cos\omega_0t\end{aligned}$$</div>
+    <p>確かに解です。</p>
+    <div class="eq-box eq-hero">$$y_p=\frac{F}{2\omega_0}\,t\sin\omega_0t$$</div>
+    <p>
+      揺れ幅 $\dfrac{F}{2\omega_0}t$ が<b>時間に比例して、どこまでも大きくなります</b>。これが<b>共振</b>（共鳴）です。ブランコを、ちょうど揺れのリズムに合わせて押すと、小さな力でもどんどん高く上がるのと同じです。
+    </p>
+
+    <h3 class="h-mini ex">例2：$y''+4y=\cos2t$</h3>
+    <p>
+      $\omega=\omega_0=2$ で共振。特殊解は $y_p=\dfrac{1}{4}t\sin2t$（$\dfrac{F}{2\omega_0}=\dfrac{1}{4}$）。$y(0)=0$、$y'(0)=0$ なら、$y=\dfrac t4\sin2t$ がそのまま答えです（$y_p(0)=0$、$y_p'(0)=0$ だから）。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜強制振動の解き方と共振</div>
+      <p class="key-lead key-big">特殊解は右辺と同じ形でさがす。リズムが合うと揺れ幅が時間に比例して大きくなる</p>
+      $$\begin{aligned}&y''+\omega_0^2y=F\cos\omega t\\[4pt]&\Longrightarrow\quad y=K\cos\omega t\\&\qquad\quad+A\cos\omega_0t+B\sin\omega_0t\end{aligned}$$
+      <p class="key-note">ただし $K=\dfrac{F}{\omega_0^2-\omega^2}$（$\omega\ne\omega_0$）。$K\cos\omega t$ が特殊解 $y_p$。$\omega=\omega_0$ のときは $y_p=\dfrac{F}{2\omega_0}t\sin\omega_0t$（共振）。</p>
+      <ul>
+        <li>一般解＝特殊解＋（右辺が $0$ のときの一般解）</li>
+        <li>$\omega$ が $\omega_0$ に近いほど揺れ幅 $|K|$ が大きい</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>抵抗があるとき：共振曲線</h2>
+
+    <p>
+      本物のばねには抵抗があります。6.7節の抵抗 $by'$ を加えた $y''+by'+\omega_0^2y=F\cos\omega t$ では、ばね自身の揺れはやがて消え、外からと同じリズムの揺れだけが残ります。その揺れ幅は（計算は省きますが）
+    </p>
+    <div class="eq-box">$$\text{揺れ幅}=\frac{F}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega)^2}}$$</div>
+    <p>
+      です。$b&gt;0$ なら分母は $0$ にならず、揺れ幅は有限です。けれども $\omega\approx\omega_0$ で分母が小さくなり、<b>鋭い山</b>ができます。横軸に $\omega$、縦軸に揺れ幅をとったグラフを<b>共振曲線</b>といいます。抵抗 $b$ が小さいほど、山は高く鋭くなります。
+    </p>
+
+    <div class="widget ode-wide" id="w-curve">
+      <div class="widget-head">共振曲線 <span class="hint">抵抗 $b$ を変える・点を動かす</span></div>
+      <div class="stage"><canvas aria-label="揺らす角振動数 ω と揺れ幅のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">この $\omega$ で</span><span class="tex" data-r="val"></span></div>
+          <div class="row"><span class="k">山の高さ</span><span class="tex" data-r="peak"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜共振曲線</div>
+      <p class="key-lead key-big">抵抗があると揺れ幅は有限。固有のリズム $\omega_0$ の近くで鋭い山</p>
+      $$\text{揺れ幅}=\frac{F}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega)^2}}$$
+      <ul>
+        <li>$\omega=\omega_0$ で揺れ幅はほぼ最大の $\dfrac{F}{b\omega_0}$。抵抗が小さいほど山が高く鋭い</li>
+        <li>はじめのばね自身の揺れは、抵抗で消える（6.7節）</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">身のまわりの共振</div>
+      <ul>
+        <li><b>ブランコ</b>：揺れの周期（ひもの長さで決まる。6.5節の振り子）に合わせてこぐと高く上がる。</li>
+        <li><b>建物と地震</b>：高層ビルの固有周期は数秒。周期の長いゆっくりした地震の揺れ（長周期地震動）と合うと大きく揺れる。制振ダンパー（6.7節）で抵抗 $b$ を大きくして山を低くする。</li>
+        <li><b>ラジオの選局</b>：コイルとコンデンサの回路は $\omega_0=\dfrac{1}{\sqrt{LC}}$ の固有のリズムをもつ。つまみで $\omega_0$ を変え、放送局の電波の $\omega$ に合わせると、その局だけが大きく「共振」して聞こえる。</li>
+        <li><b>ワイングラスと声</b>：グラスをたたいたときの音と同じ高さの大きな声を当て続けると、共振で割れることがある。</li>
+      </ul>
+    </div>
+
+    <details class="more"><summary>小話：ラプラス変換（5.6節の予告の回収）</summary>
+      <p>
+        工学では、微分方程式を<b>ラプラス変換</b> $\displaystyle F(s)=\int_0^\infty f(t)e^{-st}\,dt$ で「$s$ の分数の式」に直して解くことがよくあります。
+        微分が「$s$ をかける」に変わるので、$y''+\omega_0^2y=F\cos\omega t$ は $s$ の分数の式の計算になり、5.6節の<b>部分分数分解</b>で分けてから元に戻すと、この節と同じ答えが出ます。
+        初期条件も最初から式に入るので、回路や制御の計算に便利です。くわしくは大学の「応用数学」で学びます。
+      </p>
+    </details>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>強制振動</th><td>$y''+\omega_0^2y=F\cos\omega t$。$\omega_0$ はばね自身、$\omega$ は外からのリズム</td></tr>
+        <tr><th>解き方</th><td>一般解＝特殊解＋$(A\cos\omega_0t+B\sin\omega_0t)$</td></tr>
+        <tr><th>特殊解</th><td>$y_p=K\cos\omega t$（ただし $K=\dfrac{F}{\omega_0^2-\omega^2}$）</td></tr>
+        <tr><th>共振</th><td>$\omega=\omega_0$ で $y_p=\dfrac{F}{2\omega_0}t\sin\omega_0t$。揺れ幅が時間に比例</td></tr>
+        <tr><th>共振曲線</th><td>抵抗があると揺れ幅 $\dfrac{F}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega)^2}}$。$\omega_0$ の近くで山</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：ブランコをこげ</h2>
+
+    <p>
+      ブランコを一定のリズムで押して、決められた時間（ブランコが20往復する時間）のうちに目標の高さまで揺らしましょう。決めるのは<b>押す周期</b>（何秒ごとに押すか）です。
+      ブランコの周期は振り子と同じ $T_0=2\pi\sqrt{\dfrac Lg}$（$g=9.8$）。押すリズムを合わせれば、少しの力でも高く上がります。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-swing">
+      <div class="widget-head">ブランコをこげ <span class="game-total" data-r="total"></span><span class="hint">押す周期を決めて「押しはじめる」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="ブランコ"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="ブランコの揺れのグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$y''+9y=8\cos t$ について答えよ。<br>
+        (1) 特殊解を $y_p=K\cos t$ とおいて $K$ を求め、一般解を書け。　(2) $y(0)=0$、$y'(0)=0$ をみたす解を求めよ。</li>
+      <li>$y''+y=2\cos2t$ の特殊解を求めよ。おもりは外からの力と同じ向き・反対向きのどちらに揺れるか。</li>
+      <li>$y''+16y=\cos4t$ について、$y_p=\dfrac t8\sin4t$ が特殊解であることを代入して確かめよ。何とよばれる現象か。</li>
+      <li>$y''+0.2y'+4y=\cos\omega t$ の揺れ幅 $\dfrac{1}{\sqrt{(4-\omega^2)^2+(0.2\omega)^2}}$ について、$\omega=2$ と $\omega=1$ のときの揺れ幅を求め、比べよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $-K+9K=8$ より $K=1$。$y_p=\cos t$。<br>
+          一般解 $y=\cos t+A\cos3t+B\sin3t$<br>
+          (2) $y(0)=1+A=0$ より $A=-1$。$y'(0)=3B=0$ より $B=0$。<br>
+          $y=\cos t-\cos3t$</li>
+        <li>$y_p=K\cos2t$ とおくと $-4K+K=2$、$K=-\dfrac23$。<br>
+          $y_p=-\dfrac23\cos2t$。$K&lt;0$ なので<b>反対向き</b>（$\omega=2&gt;\omega_0=1$、速く揺らしすぎ）</li>
+        <li>$y_p'=\dfrac18\sin4t+\dfrac t2\cos4t$<br>
+          $y_p''=\dfrac12\cos4t+\dfrac12\cos4t$ $-2t\sin4t$ $=\cos4t-2t\sin4t$<br>
+          $y_p''+16y_p$ $=\cos4t-2t\sin4t+2t\sin4t$ $=\cos4t$。<br>
+          $\omega=\omega_0=4$ なので<b>共振</b>。揺れ幅 $\dfrac t8$ が時間に比例して大きくなる
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="y = t/8 sin 4t のグラフ"></canvas></div></li>
+        <li>$\omega=2$：$\dfrac{1}{\sqrt{0+0.4^2}}=\dfrac1{0.4}=2.5$<br>
+          $\omega=1$：$\dfrac{1}{\sqrt{9+0.04}}\approx0.333$<br>
+          約 $7.5$ 倍。固有角振動数 $\omega_0=2$ で揺らすと、ずっと大きく揺れる</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-7.html"><span class="dir">← 前の節</span><span class="nm">6.7 減衰振動</span></a>
+    <a class="next" href="6-9.html"><span class="dir">次の節 →</span><span class="nm">6.9 連立微分方程式と相平面</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-8.js?v=202612161000"></script>
+</body>
+</html>

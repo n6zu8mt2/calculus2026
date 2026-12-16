@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.10 数値解法 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.10節：傾きの場・オイラー法・ホイン法・ルンゲ＝クッタ法・誤差と刻み幅・ゲームの物理と半陰的オイラー法">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-10.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html" class="active" aria-current="page"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 58 H60 M6 58 V4" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M8 52 C 24 48, 40 36, 58 8" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/><path d="M8 52 L22 49 L36 42 L50 30 L60 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="8" cy="52" r="4" fill="currentColor"/><circle cx="22" cy="49" r="4" fill="currentColor"/><circle cx="36" cy="42" r="4" fill="currentColor"/><circle cx="50" cy="30" r="4" fill="currentColor"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.10節</div>
+      <h1><span class="chap-no">6.10</span>数値解法：公式で解けない方程式は？</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>傾きの場を読み、解の曲線が矢印に沿って流れることを説明できる。</li>
+      <li>オイラー法 $y_{n+1}=y_n+h\,f(t_n,\ y_n)$ で手計算でき、ホイン法・ルンゲ＝クッタ法との誤差の違い（$h,\ h^2,\ h^4$ に比例）を説明できる。</li>
+      <li>ばねの計算でオイラー法のエネルギーが増える理由と、半陰的オイラー法の工夫を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-1.html">6.1節</a>の 微分方程式と初期条件、<a href="../integral/5-10.html">5.10節</a>の 長方形・台形・シンプソンとオイラー法、<a href="../diff/4-7.html">4.7節</a>の 1次近似、<a href="6-9.html">6.9節</a>の 相平面</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      ここまで、式で解ける微分方程式を学んできました。けれども、6.5節の大きく揺れる振り子、6.9節のウサギとキツネや SIR モデルのように、<b>式では解けない方程式</b>のほうがずっと多いのです。
+      天気予報、探査機の軌道、ゲームの物理。どれもコンピュータが「少しずつ」計算しています。この節では、その方法（<b>数値解法</b>）を学びます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>傾きの場：解の曲線は矢印に沿って流れる</h2>
+
+    <p>
+      1階の微分方程式 $y'=f(t,\ y)$ は、「点 $(t,\ y)$ を通る解の曲線の<b>傾き</b>は $f(t,\ y)$」と言っています。そこで、平面のあちこちの点に、傾き $f(t,\ y)$ の短い線を描いておきます。これを<b>傾きの場</b>といいます。
+      解の曲線は、いつも線の向きに沿って流れます（6.9節の相平面の矢印の、1つの量の版です）。
+    </p>
+    <p>
+      たとえば $y'=t-y$ では、直線 $y=t$ の上で傾きが $0$、その上では右下がり、下では右上がり。どこから始めても、解は直線 $y=t-1$ に近づいていきます（実際、一般解は $y=t-1+Ce^{-t}$。6.3節）。
+    </p>
+
+    <div class="widget ode-wide" id="w-field">
+      <div class="widget-head">傾きの場と解の曲線 <span class="hint">図をクリック（タップ）すると、その点を通る解が流れ出す</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row" data-r="eqs"><button class="btn primary" type="button" data-e="0">$y'=t$</button><button class="btn" type="button" data-e="1">$y'=y$</button><button class="btn" type="button" data-e="2">$y'=t-y$</button><button class="btn" type="button" data-e="3">$y'=y(1-y)$</button><button class="btn" type="button" data-r="clear">消す</button></div></div>
+      <div class="stage"><canvas aria-label="傾きの場と、クリックした点を通る解の曲線"></canvas></div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>オイラー法：矢印に沿って少しずつ進む</h2>
+
+    <p>
+      傾きの場の矢印に沿って、小さな一歩ずつ進めば、解の曲線を近似できます。4.7節の1次近似 $y(t+h)\approx y(t)+y'(t)\,h$ に、$y'=f(t,\ y)$ を入れると
+    </p>
+    <div class="eq-box eq-hero">$$y_{n+1}=y_n+h\,f(t_n,\ y_n)$$</div>
+    <p>
+      です（$h$ は一歩の時間の幅＝<b>刻み幅</b>、$t_n=t_0+nh$）。これを<b>オイラー法</b>といいます。5.10節で見た「$x\leftarrow x+v\Delta t$」と同じ計算で、積分の<b>長方形</b>の考えにあたります。
+    </p>
+
+    <h3 class="h-mini ex">例1：$y'=y$、$y(0)=1$ を $t=1$ まで</h3>
+    <p>
+      本当の解は $y=e^t$ で、$y(1)=e\approx2.71828$。オイラー法では $y_{n+1}=y_n+hy_n=(1+h)y_n$ なので、$n$ 歩で $(1+h)^n$ 倍です。
+    </p>
+    <ul>
+      <li>$h=0.1$（10歩）：$1.1^{10}\approx2.59374$。誤差は約 $0.125$。</li>
+      <li>$h=0.01$（100歩）：$1.01^{100}\approx2.70481$。誤差は約 $0.0135$。</li>
+    </ul>
+    <p>
+      刻み幅を $\dfrac1{10}$ にすると、誤差もほぼ $\dfrac1{10}$。<b>オイラー法の誤差は $h$ に比例</b>します（2.6節の $\left(1+\frac1n\right)^n\to e$ そのものです）。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜オイラー法</div>
+      <p class="key-lead key-big">いまの傾きで、刻み幅 $h$ だけまっすぐ進む</p>
+      $$\begin{aligned}y_{n+1}&=y_n+h\,f(t_n,\ y_n)\\t_{n+1}&=t_n+h\end{aligned}$$
+      <ul>
+        <li>1次近似 $y(t+h)\approx y(t)+y'(t)h$ をくり返したもの</li>
+        <li>誤差は $h$ に比例。正確にするには、たくさんの歩数が必要</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>もっと正確に：ホイン法とルンゲ＝クッタ法</h2>
+
+    <p>
+      オイラー法は、一歩の<b>はじめの傾き</b>だけを使うので、曲線が曲がっているとずれます。5.10節で長方形より台形やシンプソンが正確だったように、傾きをいくつか調べて平均すると、ずっと正確になります。
+    </p>
+    <h3 class="h-mini ex">ホイン法（台形の考え）</h3>
+    <p>はじめの傾き $k_1$ で仮に一歩進み、そこでの傾き $k_2$ を調べて、2つの平均で進みます。</p>
+    <div class="eq-box">$$\begin{aligned}k_1&=f(t_n,\ y_n)\\k_2&=f(t_n+h,\ y_n+hk_1)\\y_{n+1}&=y_n+\frac h2(k_1+k_2)\end{aligned}$$</div>
+    <h3 class="h-mini ex">ルンゲ＝クッタ法（シンプソンの考え）</h3>
+    <p>はじめ・まん中（2回）・終わりの4つの傾きを、$1:2:2:1$ の重みで平均します。</p>
+    <div class="eq-box">$$\begin{aligned}k_1&=f(t_n,\ y_n)\\k_2&=f\left(t_n+\tfrac h2,\ y_n+\tfrac h2k_1\right)\\k_3&=f\left(t_n+\tfrac h2,\ y_n+\tfrac h2k_2\right)\\k_4&=f(t_n+h,\ y_n+hk_3)\\y_{n+1}&=y_n+\frac h6(k_1+2k_2+2k_3+k_4)\end{aligned}$$</div>
+    <p>例1 の $y'=y$、$y(0)=1$、$h=0.1$ で $t=1$ まで計算すると：</p>
+    <div class="table-wrap"><table class="ode-tab wrap"><thead><tr><th>方法</th><th>$y(1)$ の近似</th><th>誤差</th><th>誤差は</th></tr></thead><tbody>
+      <tr><td>オイラー法</td><td>$2.59374$</td><td>約 $0.125$</td><td>$h$ に比例</td></tr>
+      <tr><td>ホイン法</td><td>$2.71408$</td><td>約 $0.0042$</td><td>$h^2$ に比例</td></tr>
+      <tr><td>ルンゲ＝クッタ法</td><td>$2.718280$</td><td>約 $2\times10^{-6}$</td><td>$h^4$ に比例</td></tr>
+    </tbody></table></div>
+    <p>
+      $h$ を半分にすると、誤差はオイラー法で $\dfrac12$、ホイン法で $\dfrac14$、ルンゲ＝クッタ法で $\dfrac1{16}$ になります。1歩あたりの計算は4倍ですが、それ以上に正確なので、ルンゲ＝クッタ法がよく使われます（この章の図の多くも、ルンゲ＝クッタ法で描いています）。
+    </p>
+
+    <div class="widget ode-wide" id="w-methods">
+      <div class="widget-head">3つの方法を比べる（$y'=y$、$y(0)=1$） <span class="hint">刻み幅 $h$ を動かす</span></div>
+      <div class="stage"><canvas aria-label="本当の解 e^t と、3つの方法の折れ線"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">本当の値</span><span class="tex" data-r="ex"></span></div>
+          <div class="row"><span class="k">オイラー法</span><span class="tex" data-r="m0"></span></div>
+          <div class="row"><span class="k">ホイン法</span><span class="tex" data-r="m1"></span></div>
+          <div class="row"><span class="k">ルンゲ＝クッタ法</span><span class="tex" data-r="m2"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget ode-wide" id="w-err">
+      <div class="widget-head">誤差と刻み幅（両対数グラフ） <span class="hint">$y'=y$、$t=1$ での誤差</span></div>
+      <div class="stage"><canvas aria-label="刻み幅 h と誤差の両対数グラフ"></canvas></div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">見方</span><span class="note-txt">横軸も縦軸も目盛りが10倍ずつ（両対数）。$h^p$ に比例する誤差は、<b>傾き $p$ の直線</b>になる。オイラー法（赤）は傾き1、ホイン法（オレンジ）は傾き2、ルンゲ＝クッタ法（青）は傾き4。$h$ がとても小さいと、ルンゲ＝クッタ法の誤差はコンピュータの数の桁の限界（$10^{-15}$ くらい）に近づく。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜数値解法の精度</div>
+      <p class="key-lead key-big">傾きを何か所かで調べて平均すると、ずっと正確になる</p>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>オイラー法</th><td>はじめの傾きだけ（長方形）。誤差は $h$ に比例</td></tr>
+        <tr><th>ホイン法</th><td>はじめと終わりの傾きの平均（台形）。誤差は $h^2$ に比例</td></tr>
+        <tr><th>ルンゲ＝クッタ法</th><td>4つの傾きを $1:2:2:1$ で平均（シンプソン）。誤差は $h^4$ に比例</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>ゲームの物理：ばねが爆発する？</h2>
+
+    <p>
+      ばね $x''=-x$（6.5節、$\omega=1$）を、6.9節のように $x'=v,\ v'=-x$ にしてオイラー法で計算すると
+    </p>
+    <div class="eq-box">$$\begin{aligned}x_{n+1}&=x_n+h\,v_n\\v_{n+1}&=v_n-h\,x_n\end{aligned}$$</div>
+    <p>
+      です。エネルギー $E=\dfrac12(x^2+v^2)$ を計算すると $E_{n+1}=(1+h^2)E_n$ となり、<b>1歩ごとに必ず増えます</b>。相平面では円ではなく外向きのらせんになり、ゲームならばねが勝手に大きく揺れ出して「爆発」します。
+    </p>
+    <p>
+      そこで、ゲームでは順番を入れかえて、<b>先に速度を更新し、新しい速度で位置を動かします</b>（5.10節の $v\leftarrow v+a\Delta t,\ x\leftarrow x+v\Delta t$ の順）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}v_{n+1}&=v_n-h\,x_n\\x_{n+1}&=x_n+h\,v_{n+1}\end{aligned}$$</div>
+    <p>
+      これを<b>半陰的オイラー法</b>（シンプレクティック・オイラー法）といいます。計算の手間はオイラー法と同じなのに、エネルギーが増え続けず、何万歩計算しても軌道が安定します。惑星の軌道やゲームの物理エンジンで使われています。
+    </p>
+
+    <div class="widget ode-wide" id="w-phys">
+      <div class="widget-head">ばねのシミュレーション <span class="hint">方法を切り替えて ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-m="0">オイラー法</button><button class="btn" type="button" data-m="1">半陰的オイラー法</button><button class="btn" type="button" data-m="2">ルンゲ＝クッタ法</button><button class="btn" type="button" data-r="play">▶ 動かす</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="相平面の軌跡"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="エネルギーのグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">エネルギー</span><span class="tex" data-r="E"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜ゲームの物理と半陰的オイラー法</div>
+      <p class="key-lead key-big">速度を先に更新し、新しい速度で位置を動かすと、エネルギーが増え続けない</p>
+      $$\begin{aligned}v&\leftarrow v+a\,h\\x&\leftarrow x+v\,h\end{aligned}$$
+      <ul>
+        <li>ふつうのオイラー法では、ばねのエネルギーが1歩ごとに $(1+h^2)$ 倍に増える</li>
+        <li>計算の手間は同じ。ゲームや惑星の計算で使われる</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">数値解法はどこで使われている？</div>
+      <ul>
+        <li><b>天気予報</b>：地球を細かいます目に分け、気温・気圧・風の微分方程式を、何百万もの点で少しずつ進めて計算する。</li>
+        <li><b>探査機の軌道</b>：太陽や惑星の引力を受けて飛ぶ探査機の軌道を、高い精度の方法で計算し、何年も先の到着を予測する。</li>
+        <li><b>感染症の予測</b>：6.9節の SIR モデルのような方程式を数値で解いて、対策の効果を比べる。</li>
+        <li><b>ゲームとアニメーション</b>：1秒に60回、半陰的オイラー法などで位置と速度を更新して、物の動きを作る。</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>傾きの場</th><td>$y'=f(t,y)$ の各点に傾き $f$ の線。解の曲線は線に沿って流れる</td></tr>
+        <tr><th>オイラー法</th><td>$y_{n+1}=y_n+hf(t_n,y_n)$。誤差は $h$ に比例</td></tr>
+        <tr><th>よりよい方法</th><td>ホイン法（$h^2$）、ルンゲ＝クッタ法（$h^4$）。傾きを平均する</td></tr>
+        <tr><th>ゲームの物理</th><td>半陰的オイラー法：$v\leftarrow v+ah$ のあと $x\leftarrow x+vh$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：探査機を基地に帰せ</h2>
+
+    <p>
+      惑星のまわりを回る探査機の軌道 $x''=-\dfrac{x}{r^3},\ y''=-\dfrac{y}{r^3}$（$r=\sqrt{x^2+y^2}$）を数値解法で計算し、ちょうど1周して<b>出発した基地（赤い点）に戻る</b>ことを確かめます。
+      コンピュータの計算には<b>予算</b>があります。傾きを1回調べるのを「1回の計算」と数えると、1歩あたりオイラー法は1回、ホイン法は2回、ルンゲ＝クッタ法は4回です。
+      方法と歩数を決めて、予算のうちで、基地から <b>0.05 以内</b>に戻しましょう。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-orbit">
+      <div class="widget-head">探査機を基地に帰せ <span class="game-total" data-r="total"></span><span class="hint">方法と歩数を決めて「計算する」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row" data-r="meth"><button class="btn" type="button" data-m="0">オイラー法（1回/歩）</button><button class="btn" type="button" data-m="1">ホイン法（2回/歩）</button><button class="btn primary" type="button" data-m="2">ルンゲ＝クッタ法（4回/歩）</button></div></div>
+      <div class="stage"><canvas aria-label="惑星と探査機の軌道"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$y'=t+y$、$y(0)=1$ を、オイラー法（$h=0.1$）で2歩計算し、$y(0.2)$ の近似値を求めよ。</li>
+      <li>$y'=-2y$、$y(0)=1$ について答えよ。<br>
+        (1) オイラー法で $y_{n+1}$ を $y_n$ で表せ。　(2) $h=0.1$ で $y(0.3)$ の近似値を求め、本当の値 $e^{-0.6}\approx0.5488$ と比べよ。</li>
+      <li>ある方法で $h=0.1$ のとき誤差が $0.008$ だった。$h=0.05$ にすると誤差はおよそいくつか。方法がオイラー法・ホイン法・ルンゲ＝クッタ法のそれぞれの場合で答えよ。</li>
+      <li>ばね $x'=v,\ v'=-x$ をオイラー法で計算する。<br>
+        (1) $x_0=1,\ v_0=0,\ h=0.1$ で1歩計算し、エネルギー $E=\dfrac12(x^2+v^2)$ が何倍になるか求めよ。　(2) 半陰的オイラー法で同じく1歩計算せよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>$f(t,y)=t+y$。<br>
+          1歩目：$y_1=1+0.1\times(0+1)=1.1$<br>
+          2歩目：$y_2=1.1+0.1\times(0.1+1.1)$ $=1.22$<br>
+          $y(0.2)\approx1.22$（本当の解 $y=2e^t-t-1$ では $y(0.2)\approx1.2428$）</li>
+        <li>(1) $y_{n+1}=y_n+h(-2y_n)$ $=(1-2h)y_n$<br>
+          (2) $h=0.1$ で $y_{n+1}=0.8y_n$。$y(0.3)\approx0.8^3=0.512$。<br>
+          本当の値 $0.5488$ との誤差は約 $0.037$</li>
+        <li>オイラー法：$\dfrac12$ 倍で約 $0.004$<br>
+          ホイン法：$\dfrac14$ 倍で約 $0.002$<br>
+          ルンゲ＝クッタ法：$\dfrac1{16}$ 倍で約 $0.0005$</li>
+        <li>(1) $x_1=1+0.1\times0=1$、$v_1=0-0.1\times1=-0.1$。<br>
+          $E_0=\dfrac12$、$E_1=\dfrac12(1+0.01)=0.505$。$1.01$ 倍（$=1+h^2$）<br>
+          (2) $v_1=0-0.1\times1=-0.1$、$x_1=1+0.1\times(-0.1)=0.99$。<br>
+          $E_1=\dfrac12(0.9801+0.01)$ $=0.49505$（少し減るが、何歩進めても増え続けない）</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-9.html"><span class="dir">← 前の節</span><span class="nm">6.9 連立微分方程式と相平面</span></a>
+    <a class="next" href="game.html"><span class="dir">章のミニゲーム →</span><span class="nm">軌道の宇宙</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-10.js?v=202612161000"></script>
+</body>
+</html>

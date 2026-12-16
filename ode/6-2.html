@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 y'=ky（指数的な増加と減衰） | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.2節：y'=ky の解・倍になる時間と半減期・ニュートンの冷却の法則">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-2.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html" class="active" aria-current="page"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 50 C 30 49, 44 40, 56 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 14 C 20 38, 34 47, 58 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.2節</div>
+      <h1><span class="chap-no">6.2</span>$y'=ky$：指数的な増加と減衰</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>$y'=ky$ の解が $y=y_0e^{kt}$ であることを、代入して確かめられる（補足：解がこれ1つだけであることの証明）。</li>
+      <li>倍になる時間・半減期を $\dfrac{\log2}{k}$ で求め、年代測定や薬の量の計算に使える。</li>
+      <li>ニュートンの冷却の法則 $y'=-k(y-a)$ を、ずらして $y'=ky$ の形にして解ける。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-1.html">6.1節</a>の 代入して確かめる・初期条件、<a href="../explog/2-6.html">2.6節</a>の 複利とネイピア数 $e$、<a href="../diff/4-3.html">4.3節</a>の $(e^x)'=e^x$、<a href="../diff/4-4.html">4.4節</a>の 合成関数の微分、対数 $\log$（自然対数）の計算</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      細菌は、数が多いほど、1時間に増える数も多くなります。100 匹から増えるより、1 万匹から増えるほうが、増える数はずっと多いはずです。
+      お金も同じで、預けた金額が多いほど、つく利息も多くなります。逆に、放射性物質は、残っている原子が多いほど、1年に崩壊する（別の原子に変わる）数も多くなります。
+      どれも「<b>変化の速さが、今の量に比例する</b>」というルールです。この節では、このいちばん基本の微分方程式を調べます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>増える速さが、今の量に比例する</h2>
+
+    <p>
+      この節はすべて時間の変化なので、6.1節の約束どおり、量を $y=y(t)$、変化の速さを $y'=\dfrac{dy}{dt}$ と書きます。
+      「変化の速さ $y'$ が、今の量 $y$ に比例する」は、比例定数を $\teal{k}$ として
+    </p>
+    <div class="eq-box eq-hero">$$y'=\teal{k}\,y$$</div>
+    <p>
+      です。$\teal{k}\gt0$ なら増え、$\teal{k}\lt0$ なら減ります。たとえば年 5% の連続複利（2.6節）は $y'=0.05y$、1年に原子の $0.01\%$ が崩壊する物質なら $y'=-0.0001y$ です。
+    </p>
+    <p>
+      まず、1つ1つの粒の動きで見てみましょう。細菌は、どの1匹も同じ割合で分裂します。だから<b>数が多いほど、1時間に分裂する数も多い</b>。放射性原子は、どの1個も同じ割合で崩壊するので、<b>残りが多いほど、1年に崩壊する数も多い</b>。粒の動きを足し合わせると、右のグラフ（点線が $y=y_0e^{kt}$）に沿って増えたり減ったりします。
+    </p>
+
+    <div class="widget ode-wide" id="w-cells">
+      <div class="widget-head">粒で見る：増える細菌・減る原子 <span class="hint">例を選んで ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><div class="chips" data-r="mode"></div><button class="btn primary" type="button" data-r="play">▶ スタート</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="分裂する細菌、または崩壊する原子の粒"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="粒の数のグラフ"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">時間</span><span class="tex" data-r="t"></span></div>
+          <div class="row"><span class="k">数</span><span class="tex" data-r="n"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      解は、はじめの量を $\red{y_0}$ として $y=\red{y_0}e^{\teal{k}t}$ です。解き方は 6.3節・6.4節で学ぶので、ここでは 6.1節のように<b>代入して確かめます</b>。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\text{左辺}\quad y'&=\left(y_0e^{kt}\right)'\\&=y_0\cdot ke^{kt}=k\,y_0e^{kt}\\\text{右辺}\quad ky&=k\,y_0e^{kt}\\\text{初期条件}\quad y(0)&=y_0e^{0}=y_0\end{aligned}$$</div>
+    <p>
+      左辺と右辺が等しく、初期条件もみたしています（$e^{kt}$ の微分は 4.4節の合成関数の微分）。
+      $e$ が出てくるのは、$e^t$ が「微分しても変わらない関数」（4.3節）だからです。$y'=y$ の解が $e^t$ で、$y'=ky$ ではそれが $k$ 倍の速さで進みます。
+    </p>
+    <details class="more"><summary>補足：解は $y=y_0e^{kt}$ のほかにない（解の一意性の証明）</summary>
+      <p>
+        代入して確かめただけでは「$y_0e^{kt}$ は解である」ことしかわかりません。ほかにも解があるかもしれません。
+        6.1節で「微分方程式と初期条件で解が1つに決まる」と言ったことを、$y'=ky$ について証明します。
+      </p>
+      <p>$y(t)$ を、$y'=ky$ と $y(0)=y_0$ をみたす<b>どんな関数でもよい</b>とします。$z(t)=y(t)\,e^{-kt}$ とおいて、積の微分（4.4節）をすると</p>
+      <div class="eq-box">$$\begin{aligned}z'&=y'e^{-kt}+y\cdot(-k)e^{-kt}\\&=(y'-ky)\,e^{-kt}\\&=0\cdot e^{-kt}=0\end{aligned}$$</div>
+      <p>
+        導関数がいつも $0$ の関数は、グラフの傾きがどこでも $0$ なので定数です。$z(0)=y(0)e^{0}=y_0$ だから、いつでも $z(t)=y_0$。
+        つまり $y(t)e^{-kt}=y_0$ で、両辺に $e^{kt}$ をかけて
+      </p>
+      <div class="eq-box">$$y(t)=y_0e^{kt}$$</div>
+      <p>
+        どんな解から出発しても $y_0e^{kt}$ になったので、<b>解はこれ1つだけ</b>です。
+        「$e^{-kt}$ をかけて、変化しない量 $z$ を作る」のが工夫です。$y$ が $e^{kt}$ と同じ割合で変化するので、$e^{kt}$ で割ると変化が打ち消されます。
+      </p>
+    </details>
+
+    <p>
+      下の図で $\teal{k}$ と $\red{y_0}$ を変えてみましょう。青い点を動かすと、その点での接線（傾き $=y'$）が見えます。<b>$y$ が大きい所ほど、接線が急</b>になっていることを確かめてください。
+    </p>
+
+    <div class="widget ode-wide" id="w-grow">
+      <div class="widget-head">$y'=ky$ の解 $y=y_0e^{kt}$ <span class="hint">$\teal{k}$ と $\red{y_0}$ を変える／青い点を左右に動かす</span></div>
+      <div class="stage"><canvas aria-label="y = y0 e^(kt) のグラフと接線"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">点の値</span><span class="tex" data-r="pt"></span></div>
+          <div class="row"><span class="k">傾き</span><span class="tex" data-r="slope"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜$y'=ky$ の解</div>
+      <p class="key-lead key-big">変化の速さが今の量に比例するとき、量は指数関数 $e^{kt}$ で増える・減る</p>
+      $$\begin{aligned}&\left\{\begin{aligned}&\text{微分方程式：}\ y'=ky\\&\text{初期条件：}\ y(0)=y_0\end{aligned}\right.\\[4pt]&\Longrightarrow\quad y=y_0e^{kt}\end{aligned}$$
+      <ul>
+        <li>$k\gt0$ なら増加（指数的な増加）、$k\lt0$ なら減少（指数的な減衰）</li>
+        <li>一般解は $y=Ce^{kt}$（$C$ は任意の定数）。$t=0$ を入れると $C=y_0$</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>倍になる時間・半減期</h2>
+
+    <p>
+      $k\gt0$ のとき、量が2倍になるまでの時間 $T$ を求めます。$y_0e^{kT}=2y_0$ より $e^{kT}=2$、両辺の対数をとって
+    </p>
+    <div class="eq-box">$$\begin{aligned}kT&=\log2\\T&=\frac{\log2}{k}\approx\frac{0.693}{k}\end{aligned}$$</div>
+    <p>
+      $T$ には $y_0$ が入っていません。つまり、<b>いつから数えても、$T$ たつごとに2倍</b>になります（$T$ で2倍、$2T$ で4倍、$3T$ で8倍）。
+      たとえば年 5% の連続複利 $y'=0.05y$ では、$T=\dfrac{0.693}{0.05}\approx13.9$ 年でお金が2倍になります。
+    </p>
+    <p>
+      $k\lt0$ のときは、半分になるまでの時間を<b>半減期</b>といいます。$k=-\lambda$（$\lambda\gt0$）と書くと、$e^{-\lambda T}=\dfrac12$ より同じように $T=\dfrac{\log2}{\lambda}$ です。
+      さらに $e^{-\lambda t}=\left(e^{-\lambda T}\right)^{t/T}=\left(\dfrac12\right)^{t/T}$ なので、解は半減期 $T$ を使って
+    </p>
+    <div class="eq-box">$$y=y_0\left(\frac12\right)^{t/T}$$</div>
+    <p>
+      とも書けます。$T$ たつごとに $\dfrac12,\ \dfrac14,\ \dfrac18,\ \cdots$ と減っていきます。
+    </p>
+    <ul>
+      <li><b>炭素14</b>：半減期 $5730$ 年。$\dfrac18$ になるのは $3\times5730=17190$ 年後。</li>
+      <li><b>薬の血中濃度</b>：半減期 4 時間の薬なら、12 時間後に $\dfrac18$。だから「1日3回、8時間おきに飲む」のように量と間隔が決められています。</li>
+    </ul>
+
+    <div class="widget ode-wide" id="w-half">
+      <div class="widget-head">倍になる時間・半減期 <span class="hint">例を選ぶ／$t$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="ex"></div></div></div>
+      <div class="stage"><canvas aria-label="倍になる時間・半減期ごとの目盛りと、量のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">微分方程式</span><span class="tex" data-r="eq"></span></div>
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">いまの量</span><span class="tex" data-r="now"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜倍になる時間・半減期</div>
+      <p class="key-lead key-big">$y'=ky$ では、量が2倍（または半分）になる時間はいつも同じで $T=\dfrac{\log2}{|k|}$</p>
+      $$\begin{gathered}T=\frac{\log2}{|k|}\approx\frac{0.693}{|k|}\\[4pt]y=y_0\left(\frac12\right)^{t/T}\quad(\text{半減期 }T\text{ のとき})\end{gathered}$$
+      <ul>
+        <li>$e^{kT}=2$（減るときは $e^{kT}=\dfrac12$）の両辺の対数をとって求める</li>
+        <li>$T$ ごとに $2,\ 4,\ 8,\ \cdots$ 倍（減るときは $\dfrac12,\ \dfrac14,\ \dfrac18,\ \cdots$）</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">小話：「72の法則」</div>
+      <p>
+        お金の世界には「$72\div$ 年利（%）＝ お金が2倍になる年数」という目安があります。年 5% なら $72\div5=14.4$ 年です。
+        上で求めた連続複利の $13.9$ 年（$=69.3\div5$）と近い値です。72 を使うのは、1年ごとの複利だと少し時間がかかって 69.3 より大きめになることと、72 が 2, 3, 4, 6, 8, 9, 12 で割り切れて暗算しやすいからです。
+      </p>
+    </div>
+
+    <h3 class="h-mini">炭素14で年代を測る</h3>
+    <p>
+      生き物は、生きている間は呼吸や食べ物で炭素を取り入れるので、体の中の炭素14の割合は大気と同じに保たれます。死ぬと取り入れが止まり、炭素14は半減期 $5730$ 年で減るだけになります。
+      そこで、化石や木片に残っている炭素14の割合 $p$ を測れば、$\left(\dfrac12\right)^{t/5730}=p$ から死んでからの年数 $t$ がわかります。両辺の対数をとって
+    </p>
+    <div class="eq-box">$$\begin{aligned}\frac{t}{5730}\log\frac12&=\log p\\t&=5730\times\frac{\log(1/p)}{\log2}\end{aligned}$$</div>
+    <p>
+      たとえば $p=0.7$（70% 残っている）なら $t=5730\times\dfrac{0.357}{0.693}\approx2950$ 年です。(4) のチャレンジで練習します。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>ずらすと $y'=ky$：ニュートンの冷却の法則</h2>
+
+    <p>
+      熱いコーヒーは、はじめは速く冷め、室温に近づくとゆっくり冷めます。ニュートンは「<b>冷める速さは、室温との温度差に比例する</b>」と考えました。
+      コーヒーの温度を $y$ (℃)、室温を $\teal{a}$ (℃) とすると
+    </p>
+    <div class="eq-box eq-hero">$$y'=-k\,(y-\teal{a})\qquad(k\gt0)$$</div>
+    <p>
+      です。これは $y'=ky$ の形ではありませんが、<b>温度差 $u=y-\teal{a}$ に注目</b>すると、$\teal{a}$ は定数なので $u'=y'$ で、
+    </p>
+    <div class="eq-box">$$\begin{aligned}u'&=-k\,u\\u&=u_0e^{-kt}\\y&=\teal{a}+(\red{y_0}-\teal{a})\,e^{-kt}\end{aligned}$$</div>
+    <p>
+      となります。温度そのものではなく、<b>温度差が半減期 $\dfrac{\log2}{k}$ で減っていく</b>のです。$t$ が大きくなると $e^{-kt}\to0$ で、温度は室温 $\teal{a}$ に近づきます。
+    </p>
+
+    <h3 class="h-mini ex">例：90℃ のコーヒーが、10分で 60℃ になった（室温 20℃）</h3>
+    <p>
+      温度差ははじめ $70$、10分後に $40$ なので $70e^{-10k}=40$、$e^{-10k}=\dfrac47$ より $k=\dfrac1{10}\log\dfrac74\approx0.0560$。
+    </p>
+    <ul>
+      <li>20分後：温度差は $70\left(\dfrac47\right)^2=\dfrac{160}{7}\approx22.9$ なので、約 $42.9$℃。</li>
+      <li>40℃ になるのは：$70e^{-kt}=20$、$e^{-kt}=\dfrac27$ より $t=\dfrac{\log(7/2)}{k}\approx22.4$ 分後。</li>
+    </ul>
+
+    <div class="widget ode-wide" id="w-cool">
+      <div class="widget-head">冷めるコーヒー $y'=-k(y-a)$ <span class="hint">▶ で時間を進める／$\red{y_0}$・$\teal{a}$・$k$ を変える</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 時間を進める</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="温度で色が変わるコーヒーカップと温度計"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="コーヒーの温度のグラフと室温の線"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">点の値</span><span class="tex" data-r="pt"></span></div>
+          <div class="row"><span class="k">差の半減期</span><span class="tex" data-r="half"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜ずらして $y'=ky$ にする（冷却の法則）</div>
+      <p class="key-lead key-big">一定の値 $a$ に近づく変化は、差 $y-a$ が指数関数で減る</p>
+      $$\begin{aligned}&y'=-k(y-a)\\&\Longrightarrow\quad y=a+(y_0-a)\,e^{-kt}\end{aligned}$$
+      <ul>
+        <li>$u=y-a$ とおくと $u'=y'=-ku$。$y'=ky$ の形になる</li>
+        <li>差の半減期は $\dfrac{\log2}{k}$。半減期ごとに差が $\dfrac12$ になる</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">5.9節の回収：崩壊する総数</div>
+      <p>
+        5.9節では、放射性物質の原子の数を $N(t)=N_0e^{-\lambda t}$ として、崩壊する総数 $\displaystyle\int_0^\infty\lambda N_0e^{-\lambda t}\,dt=N_0$ を計算しました。
+        この式は、「崩壊する速さ $-N'$ が、残っている数 $N$ に比例する」という微分方程式 $N'=-\lambda N$ の解だったのです。
+        同じように、ウイルスや細菌の増え始め、新しい商品の口コミの広がり始めも $y'=ky$ で表せます。ただし、本当に指数的に増え続けることはなく、やがて増え方がにぶります（6.4節のロジスティック方程式）。
+      </p>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>$y'=ky$</th><td>変化の速さが今の量に比例。解は $y=y_0e^{kt}$。$k\gt0$ で増加、$k\lt0$ で減衰</td></tr>
+        <tr><th>確かめ方</th><td>$(y_0e^{kt})'=ky_0e^{kt}=ky$、$y(0)=y_0$</td></tr>
+        <tr><th>倍になる時間・半減期</th><td>$T=\dfrac{\log2}{|k|}$。$y_0$ によらず、$T$ ごとに2倍（半分）。半減期 $T$ なら $y=y_0\left(\dfrac12\right)^{t/T}$</td></tr>
+        <tr><th>年代測定</th><td>残りの割合 $p$ から $t=T\times\dfrac{\log(1/p)}{\log2}$（炭素14 は $T=5730$ 年）</td></tr>
+        <tr><th>冷却の法則</th><td>$y'=-k(y-a)$。差 $y-a$ が $y'=ky$ にしたがい、$y=a+(y_0-a)e^{-kt}$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：何年前の化石？</h2>
+
+    <p>
+      化石に残っている炭素14の割合から、生き物が死んでから何年たったかを答えましょう（炭素14の半減期は $5730$ 年）。年数を入力して「これで答える」を押します。答えとの差が 2% 以内なら正解です。
+      ステージ4・5はグラフが隠れているので、$\log$ を使って計算します（電卓を使ってよい。$\log2\approx0.693$）。
+      1回目で正解なら★3、2回目なら★2、3回目なら★1（記録はこのブラウザに保存されます）。
+    </p>
+    <div class="widget ode-wide" id="w-game-fossil">
+      <div class="widget-head">何年前の化石？ <span class="game-total" data-r="total"></span><span class="hint">年数を入力して「これで答える」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="炭素14の残りの割合のグラフと、答えた年数"></canvas></div>
+      <div class="panel two">
+        <div class="controls">
+          <label class="num-answer">答え：<input type="number" inputmode="numeric" min="0" max="40000" step="10" data-r="input" aria-label="死んでからの年数"> 年前</label>
+        </div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">$\log$ は自然対数。数値は電卓を使ってよい（$\log2\approx0.693$、$\log3\approx1.099$、$e^{-1}\approx0.368$）。</p>
+    <ol class="quiz">
+      <li>微分方程式 $y'=-0.2y$、初期条件 $y(0)=50$ について答えよ。<br>
+        (1) 解 $y$ を求め、代入して確かめよ。　(2) $t=5$ のときの $y$ を求めよ。　(3) $y$ が半分になる時間（半減期）を求めよ。</li>
+      <li>100 万円を年 5% の連続複利で預ける。$t$ 年後の金額を $y$ 万円とすると $y'=0.05y$ である。<br>
+        (1) $y$ を $t$ の式で表せ。　(2) 10 年後の金額を求めよ（$e^{0.5}\approx1.649$）。　(3) 2倍の 200 万円になるのは約何年後か。</li>
+      <li>ヨウ素131 の半減期は 8 日である。<br>
+        (1) 24 日後には、はじめの何分の1になるか。　(2) はじめの 1% になるのは約何日後か（$\log100\approx4.605$）。</li>
+      <li>室温 20℃ の部屋で、80℃ のお湯が 5 分後に 50℃ になった。温度 $y$ (℃) は $y'=-k(y-20)$ にしたがうとする。<br>
+        (1) 室温との差の半減期を答え、$y$ を $t$（分）の式で表せ。　(2) 10 分後の温度を求めよ。　(3) 25℃ になるのは約何分後か（$\log12\approx2.485$）。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $y=50e^{-0.2t}$。<br>
+          確かめ：左辺 $y'=50\cdot(-0.2)e^{-0.2t}$ $=-10e^{-0.2t}$、右辺 $-0.2y=-0.2\cdot50e^{-0.2t}$ $=-10e^{-0.2t}$ で等しい。$y(0)=50e^0=50$。<br>
+          (2) $y(5)=50e^{-1}$ $\approx50\times0.368$ $=18.4$<br>
+          (3) $e^{-0.2T}=\dfrac12$ より $0.2T=\log2$、$T=\dfrac{0.693}{0.2}\approx3.47$</li>
+        <li>(1) $y=100e^{0.05t}$<br>
+          (2) $y(10)=100e^{0.5}\approx164.9$ 万円<br>
+          (3) $e^{0.05T}=2$ より $T=\dfrac{\log2}{0.05}=\dfrac{0.693}{0.05}\approx13.9$ 年後</li>
+        <li>(1) $24=3\times8$ なので、半減期3回分。$\left(\dfrac12\right)^3=\dfrac18$<br>
+          (2) $\left(\dfrac12\right)^{t/8}=\dfrac1{100}$。両辺の対数をとって $\dfrac t8\log2=\log100$。<br>
+          $t=8\times\dfrac{\log100}{\log2}$ $=8\times\dfrac{4.605}{0.693}$ $\approx53.2$ 日後</li>
+        <li>(1) 差ははじめ $80-20=60$、5分後に $50-20=30$ で半分。よって差の半減期は 5 分。<br>
+          $y=20+60\left(\dfrac12\right)^{t/5}$（$=20+60e^{-kt}$、$k=\dfrac{\log2}{5}\approx0.139$）<br>
+          (2) 10 分は半減期2回分なので、差は $60\times\dfrac14=15$。温度は $20+15=35$℃<br>
+          (3) 差が $5$ になればよい。$60\left(\dfrac12\right)^{t/5}=5$ より $2^{t/5}=12$。<br>
+          $\dfrac t5\log2=\log12$、$t=5\times\dfrac{2.485}{0.693}\approx17.9$ 分後
+          <div class="stage quiz-fig"><canvas data-q="4" aria-label="お湯の温度 y = 20 + 60(1/2)^(t/5) のグラフ"></canvas></div></li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-1.html"><span class="dir">← 前の節</span><span class="nm">6.1 微分方程式とは</span></a>
+    <a class="next" href="6-3.html"><span class="dir">次の節 →</span><span class="nm">6.3 $y'=ky+g(x)$</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-2.js?v=202612161000"></script>
+</body>
+</html>

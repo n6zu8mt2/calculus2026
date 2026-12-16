@@ -1,0 +1,4 @@
+/* 6.10節だけのスタイル */
+/* 誤差の表は狭い画面で折り返す */
+.chapter .table-wrap table.ode-tab.wrap { min-width: 0; width: 100%; }
+.chapter table.ode-tab.wrap th, .chapter table.ode-tab.wrap td { white-space: normal; padding: 6px 6px; }

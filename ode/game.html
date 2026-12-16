@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>軌道の宇宙 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 ミニゲーム「軌道の宇宙」：各節のチャレンジの★を集めて探査機を進め、総合ステージ「探査機を届けろ」で章のバッジをとろう">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/game.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="8" fill="currentColor"/><ellipse cx="32" cy="32" rx="26" ry="14" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5" transform="rotate(-20 32 32)"/><circle cx="55" cy="22" r="4.5" fill="currentColor"/><path d="M8 10 l2 0 M50 54 l2 0 M14 50 l1 0 M44 8 l1 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ ミニゲーム</div>
+      <h1>軌道の宇宙</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この宇宙の遊び方</div>
+    <ol>
+      <li>宇宙の地図には、各節のチャレンジの星が並んでいます。星をクリックすると、その節のチャレンジに行けます。取った★の数だけ、探査機が航路を進みます。</li>
+      <li>最後に、総合ステージ「探査機を届けろ」に挑戦します。はじめの速さと向きを決めて探査機を打ち出し、目標の基地に届けます（軌道はルンゲ＝クッタ法で計算）。</li>
+      <li>全部の節のチャレンジで★を1つ以上取り、総合ステージをクリアすると、章のバッジ「微分方程式マスター」がもらえます。</li>
+    </ol>
+    <div class="goal-meta">チャレンジ 10か所 ・ 総合ステージ 5ステージ ・ ★の記録はこのブラウザの中だけに保存されます</div>
+  </div>
+
+  <section class="sec first" id="map">
+    <h2 class="h-sub"><span class="tag">地図</span>航路の地図と★</h2>
+
+    <div class="isl-meter" id="sp-meter">
+      <div class="isl-meter-top"><span class="isl-meter-k">各節のチャレンジで集めた★（＝探査機の進んだ距離）</span><span class="isl-meter-v" data-r="total">★ 0 / 150</span></div>
+      <div class="isl-bar" aria-hidden="true"><i data-r="bar"></i></div>
+    </div>
+
+    <div class="isl-map" id="sp-map">
+      <svg viewBox="0 0 600 380" role="img" aria-label="軌道の宇宙の地図。星から星へ航路がのび、最後に総合ステージの惑星がある">
+        <rect class="sp-sky" x="0" y="0" width="600" height="380" rx="14"/>
+        <g class="sp-dust"><circle cx="30" cy="40" r="1.6"/><circle cx="110" cy="20" r="1.2"/><circle cx="200" cy="50" r="1.8"/><circle cx="290" cy="18" r="1.2"/><circle cx="380" cy="40" r="1.5"/><circle cx="470" cy="22" r="1.3"/><circle cx="560" cy="60" r="1.7"/><circle cx="20" cy="200" r="1.3"/><circle cx="90" cy="300" r="1.6"/><circle cx="180" cy="360" r="1.2"/><circle cx="300" cy="340" r="1.5"/><circle cx="420" cy="370" r="1.3"/><circle cx="580" cy="300" r="1.4"/><circle cx="230" cy="200" r="1.1"/><circle cx="360" cy="150" r="1.2"/><circle cx="500" cy="200" r="1.1"/></g>
+        <circle class="sp-sun" cx="300" cy="200" r="26"/>
+        <ellipse class="sp-orbit" cx="300" cy="200" rx="110" ry="70"/>
+        <ellipse class="sp-orbit" cx="300" cy="200" rx="200" ry="130"/>
+        <ellipse class="sp-orbit" cx="300" cy="200" rx="275" ry="170"/>
+        <path class="isl-route" data-r="route" d="M70 330 L150 300 L230 285 L330 280 L410 250 L405 170 L340 120 L240 115 L160 150 L110 80 L190 40 L520 70"/>
+        <g class="sp-probe" data-r="probe"><path d="M-9 -5 L9 0 L-9 5 L-5 0 Z"/></g>
+        <circle class="sp-goal" cx="520" cy="70" r="16"/>
+      </svg>
+      <div class="isl-pins" data-r="pins"></div>
+    </div>
+
+    <div class="isl-spots" id="sp-spots"></div>
+  </section>
+
+  <section class="sec" id="final">
+    <h2 class="h-sub"><span class="tag">総合</span>総合ステージ：探査機を届けろ</h2>
+
+    <p>
+      恒星のまわりの惑星の基地（赤い点、$(1,\ 0)$）から探査機を打ち出し、目標の基地に届けます。引力の運動方程式は
+      $x''=-\dfrac{x}{r^3},\ y''=-\dfrac{y}{r^3}$（$r=\sqrt{x^2+y^2}$）で、軌道はルンゲ＝クッタ法（6.10節）で計算します。
+      決めるのは<b>はじめの速さ</b> $v_0$ と<b>向き</b>（恒星から見て外向きを 0°、進行方向（真上）を 90°）。目標から $0.15$ 以内を通れば成功です。3回まで挑戦できて、<b>1回目で成功すると★3</b>です。
+    </p>
+    <p>
+      使える道具：<b>エネルギー保存</b> $\dfrac12v^2-\dfrac1r=$ 一定（6.5節と同じ考え）。真上（90°）に打ち出すと、反対側でいちばん遠く（または近く）なり、そこでは速さが $\dfrac{v_0}{R}$ になります（面積速度一定。$R$ はそこの距離）。
+    </p>
+
+    <div class="widget ode-wide" id="w-game-probe">
+      <div class="widget-head">探査機を届けろ <span class="game-total" data-r="total"></span><span class="hint">速さと向きを決めて「打ち出す」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="isl-skills" data-r="skills"></div>
+      <div class="stage"><canvas aria-label="恒星と探査機の軌道"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="badge">
+    <h2 class="h-sub"><span class="tag">バッジ</span>章のバッジ</h2>
+    <div class="isl-badge" data-r="badge">
+      <div class="isl-medal" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path class="isl-ribbon" d="M30 58 L18 94 L34 86 L42 98 L50 66 Z M70 58 L82 94 L66 86 L58 98 L50 66 Z"/><circle class="isl-disc" cx="50" cy="42" r="32"/><circle class="isl-disc-in" cx="50" cy="42" r="24"/><path class="isl-wave" d="M30 42 C 34 30, 38 30, 42 42 S 50 54, 54 42 S 62 34, 66 42 S 70 46, 72 42"/><circle class="isl-dot" cx="30" cy="42" r="3.5"/></svg>
+      </div>
+      <div class="isl-badge-body">
+        <div class="isl-badge-ttl" data-r="bttl">微分方程式マスター</div>
+        <div class="isl-badge-st" data-r="bst">まだです</div>
+        <ul class="isl-check" data-r="blist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="移動">
+    <a class="prev" href="6-10.html"><span class="dir">← 前の節</span><span class="nm">6.10 数値解法</span></a>
+    <a class="next" href="index.html"><span class="dir">第6章の目次 →</span><span class="nm">微分方程式</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/game.js?v=202612161000"></script>
+</body>
+</html>

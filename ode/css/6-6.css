@@ -1,0 +1,7 @@
+/* 6.6節だけのスタイル */
+.pager .soon { opacity: .5; pointer-events: none; }
+
+/* この節では \violet（--violet）を虚数単位 i・虚部の紫にもどす（第6章のほかの節ではオレンジ） */
+:root { --violet: #8a4fd6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --violet: #b98cff; } }
+:root[data-theme="dark"] { --violet: #b98cff; }

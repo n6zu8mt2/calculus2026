@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.5 ばねと単振動 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.5節：ばねの運動方程式 y''=-ω²y・解 A cos ωt + B sin ωt・周期・エネルギー保存・振り子">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-5.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html" class="active" aria-current="page"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 6 H50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 6 V12 L24 16 L40 22 L24 28 L40 34 L32 38 V40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="40" width="20" height="16" rx="3" fill="currentColor"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.5節</div>
+      <h1><span class="chap-no">6.5</span>ばねと単振動：戻す力が距離に比例すると</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>ばねの運動を微分方程式 $y''=-\omega^2y$ で表し、解 $y=A\cos\omega t+B\sin\omega t$ を代入して確かめられる。</li>
+      <li>初期条件から $A,\ B$ を決め、振幅と周期 $T=2\pi\sqrt{\dfrac mk}$ を求められる。</li>
+      <li>エネルギー保存と、振り子の周期 $2\pi\sqrt{\dfrac Lg}$（小さい揺れの近似）を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 3つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-1.html">6.1節</a>の 2階の微分方程式と初期条件、<a href="../diff/4-3.html">4.3節</a>の $\sin,\ \cos$ の微分、<a href="../trig/3-5.html">3.5節</a>の 円運動と単振動、<a href="../trig/3-6.html">3.6節</a>の 三角関数の合成、<a href="../diff/4-7.html">4.7節</a>の 近似 $\sin\theta\approx\theta$</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      ばねにつるしたおもりを少し引いてはなすと、上下に揺れ続けます。時計の振り子、スマホの振動、建物の揺れ、ギターの弦。身のまわりの「揺れ」の多くは、この節の微分方程式で表されます。
+      3.5節では、円運動の影が単振動になることを見ました。この節では、<b>ばねの力から微分方程式を作り、解いて</b>単振動を導きます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>ばねの運動方程式</h2>
+
+    <p>
+      ばねにおもり（質量 $m$ kg）をつるし、止まってつりあう位置を $y=0$ とします。6.1節の約束どおり上向きを正とし、おもりの位置を $y=y(t)$ (m) で表します。
+      ばねは、のびたり縮んだりした長さに比例した力で、<b>もとに戻そうとします</b>（フックの法則）。つりあいの位置から $y$ だけずれると、おもりにはたらく力は
+    </p>
+    <div class="eq-box">$$F=-k\,y\qquad(k\text{ はばね定数。ばねの硬さ})$$</div>
+    <p>
+      です。マイナスは「ずれと反対向き」の意味です（上にずれたら下向き、下にずれたら上向き）。運動方程式 $my''=F$（6.1節の小話）に入れると
+    </p>
+    <div class="eq-box">$$\begin{aligned}my''&=-ky\\y''&=-\frac km\,y\end{aligned}$$</div>
+    <p>
+      $\dfrac km$ は正の数なので $\omega=\sqrt{\dfrac km}$ とおくと、
+    </p>
+    <div class="eq-box eq-hero">$$y''=-\omega^2y$$</div>
+    <p>
+      です。「加速度が、ずれに比例して逆向き」という微分方程式です。ばねを横に置いた場合も同じ式になります（物理の本では、横向きの位置を $x(t)$ と書くことも多い）。
+    </p>
+    <details class="more"><summary>補足：重力はどこへ行った？</summary>
+      <p>
+        つるしたおもりには重力 $mg$ もはたらきます。つりあいの位置では、ばねが $d$ だけのびていて、上向きのばねの力 $kd$ と重力 $mg$ がつりあっています（$kd=mg$）。
+        そこから $y$ だけ上にずれると、ばねののびは $d-y$ になるので、おもりにはたらく力は
+      </p>
+      <div class="eq-box">$$\begin{aligned}F&=k(d-y)-mg\\&=kd-ky-mg\\&=-ky\end{aligned}$$</div>
+      <p>となり、重力は打ち消されます。<b>つりあいの位置を $y=0$ にとれば、重力を考えなくてよい</b>のです。</p>
+    </details>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>解は $\cos$ と $\sin$：単振動</h2>
+
+    <p>
+      $y''=-\omega^2y$ は「2回微分すると、$-\omega^2$ 倍のもとの関数に戻る」関数をさがす式です。4.3節で見たように、$\cos\omega t$ と $\sin\omega t$ がそうなっています。
+      2つを組み合わせた $y=A\cos\omega t+B\sin\omega t$ を代入して確かめます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}y'&=-A\omega\sin\omega t+B\omega\cos\omega t\\y''&=-A\omega^2\cos\omega t-B\omega^2\sin\omega t\\&=-\omega^2\,(A\cos\omega t+B\sin\omega t)\\&=-\omega^2y\end{aligned}$$</div>
+    <p>
+      どんな $A,\ B$ でも解です。2階の微分方程式なので、任意の定数は2つ（6.1節）。<b>はじめの位置と速さ</b>で決まります。$t=0$ を入れると
+    </p>
+    <div class="eq-box">$$\begin{aligned}y(0)&=A\\y'(0)&=B\omega\end{aligned}$$</div>
+    <p>
+      なので、$A=y(0)$、$B=\dfrac{y'(0)}{\omega}$ です。さらに 3.6節の合成を使うと、$A\cos\omega t+B\sin\omega t=r\sin(\omega t+\alpha)$（ただし $r=\sqrt{A^2+B^2}$）と1つの $\sin$ の波にまとめられます。
+      $r$ が揺れの幅（<b>振幅</b>）です。$\omega t$ が $2\pi$ 進むと1往復なので、<b>周期</b>（1往復の時間）は
+    </p>
+    <div class="eq-box">$$T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac mk}$$</div>
+    <p>
+      です。<b>周期は振幅によらない</b>（大きく揺らしても小さく揺らしても同じ時間で1往復する）のが単振動の特徴です。
+      また、おもりが重い（$m$ が大きい）ほどゆっくり、ばねが硬い（$k$ が大きい）ほど速く揺れます。
+    </p>
+
+    <h3 class="h-mini ex">例1：$m=0.5$ kg、$k=50$ N/m のばね</h3>
+    <p>$\omega=\sqrt{\dfrac{50}{0.5}}=10$、周期は $T=\dfrac{2\pi}{10}\approx0.63$ 秒です。</p>
+    <ul>
+      <li>$10$ cm 持ち上げて静かにはなす（$y(0)=0.1$、$y'(0)=0$）：$A=0.1$、$B=0$ で $y=0.1\cos10t$。</li>
+      <li>つりあいの位置で、上向きに秒速 $1$ m ではじく（$y(0)=0$、$y'(0)=1$）：$A=0$、$B=\dfrac1{10}$ で $y=0.1\sin10t$。</li>
+      <li>両方（$y(0)=0.1$、$y'(0)=1$）：$y=0.1\cos10t+0.1\sin10t$ $=0.1\sqrt2\,\sin\left(10t+\dfrac\pi4\right)$。振幅は約 $0.14$ m。</li>
+    </ul>
+
+    <div class="widget ode-wide" id="w-spring">
+      <div class="widget-head">ばねの単振動 $y''=-\omega^2y$ <span class="hint">$m$・$k$・はじめの位置と速さを変えて ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ はなす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="ばねにつるしたおもりが上下に揺れるようす"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="おもりの位置 y のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">角振動数・周期</span><span class="tex" data-r="om"></span></div>
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">定数</span><span class="tex" data-r="AB"></span></div>
+          <div class="row"><span class="k">振幅</span><span class="tex" data-r="amp"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$m$</span><div><b>おもりの質量</b>。重いほど動かしにくいので、<b>ゆっくり揺れる</b>（周期が長い）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\teal{k}$</span><div><b>ばね定数</b>（ばねの硬さ）。硬いほど戻す力が強いので、<b>速く揺れる</b>（周期が短い）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\red{y_0}$</span><div><b>はじめの位置</b>。<b>グラフでは $t=0$ の高さ</b>（赤い点）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\violet{v_0}$</span><div><b>はじめの速さ</b>（上向きが正）。<b>グラフでは $t=0$ での傾き</b>。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\omega$</span><div><b>角振動数</b>：$\omega=\sqrt{\dfrac km}$。$\cos\omega t$ の中の角度 $\omega t$ が、1秒あたりに進む量（ラジアン）。<b>大きいほど速く揺れる</b>（グラフの波が細かくなる）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\amber{T}$</span><div><b>周期</b>：1往復にかかる時間（秒）。角度 $\omega t$ が $2\pi$（1周）進む時間なので $T=\dfrac{2\pi}{\omega}$。<b>グラフでは、下のオレンジの線の長さ</b>（波1つ分）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\red{A}$</span><div><b>$\cos$ の部分の大きさ</b>：$t=0$ で $\cos0=1$、$\sin0=0$ なので $y(0)=A$、つまり <b>$A$ ははじめの位置 $y_0$</b>。<b>グラフでは赤い点線 $A\cos\omega t$</b>。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\violet{B}$</span><div><b>$\sin$ の部分の大きさ</b>：$y'(0)=B\omega$ なので、<b>$B$ ははじめの速さ $v_0$ を $\omega$ で割ったもの</b>。<b>グラフではオレンジの点線 $B\sin\omega t$</b>。青い曲線は、赤とオレンジの点線を足したもの。</div></div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜単振動の微分方程式と解</div>
+      <p class="key-lead key-big">戻す力がずれに比例すると、解は $\cos$ と $\sin$ の組み合わせ。周期は振幅によらない</p>
+      $$\begin{aligned}&y''=-\omega^2y\quad\left(\omega=\sqrt{\frac km}\right)\\[4pt]&\Longrightarrow\quad y=A\cos\omega t+B\sin\omega t\end{aligned}$$
+      <p class="key-note">ただし $A=y(0)$、$B=\dfrac{y'(0)}{\omega}$。周期は $T=\dfrac{2\pi}{\omega}=2\pi\sqrt{\dfrac mk}$。</p>
+      <ul>
+        <li>合成すると $y=r\sin(\omega t+\alpha)$。$r=\sqrt{A^2+B^2}$ が振幅</li>
+        <li>重いほどゆっくり、硬いほど速く揺れる</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>エネルギー保存</h2>
+
+    <p>
+      揺れている間、おもりは速くなったり遅くなったりします。いちばん速いのはつりあいの位置、止まるのはいちばん端です。何が保たれているのでしょうか。
+      $y''=-\omega^2y$ の両辺に $y'$ をかけて、$y''+\omega^2y=0$ の形で考えます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}y'y''+\omega^2yy'&=0\\\left(\frac12(y')^2+\frac12\omega^2y^2\right)'&=0\end{aligned}$$</div>
+    <p>
+      （2行目は合成関数の微分 $\left(\frac12(y')^2\right)'=y'y''$、$\left(\frac12y^2\right)'=yy'$ を逆に使いました。）微分して $0$ なので、かっこの中は一定です。$m$ をかけ、$m\omega^2=k$、$y'=v$ を使うと
+    </p>
+    <div class="eq-box">$$\underbrace{\frac12mv^2}_{\text{運動エネルギー}}+\underbrace{\frac12ky^2}_{\text{ばねのエネルギー}}=\text{一定}$$</div>
+    <p>
+      です。端では $v=0$ で全部がばねのエネルギー、つりあいの位置では $y=0$ で全部が運動エネルギー。2つが入れ替わりながら、<b>合計は変わりません</b>。
+    </p>
+
+    <div class="widget ode-wide" id="w-energy">
+      <div class="widget-head">エネルギーの入れ替わり <span class="hint">▶ で揺らす（$m=0.5$、$k=50$、$y_0=0.1$）</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 揺らす</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="おもりとエネルギーの棒グラフ"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="運動エネルギーとばねのエネルギーのグラフ"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">いま</span><span class="tex" data-r="now"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜単振動のエネルギー保存</div>
+      <p class="key-lead key-big">運動エネルギーとばねのエネルギーが入れ替わり、合計は一定</p>
+      $$\frac12mv^2+\frac12ky^2=\text{一定}$$
+      <ul>
+        <li>導き方：$y''=-\omega^2y$ の両辺に $y'$ をかけると、$\left(\frac12(y')^2+\frac12\omega^2y^2\right)'=0$</li>
+        <li>端（$v=0$）とつりあいの位置（$y=0$）を比べると、最大の速さ $v_{\max}=\omega r$ がわかる</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>振り子：小さい揺れなら単振動</h2>
+
+    <p>
+      長さ $L$ (m) のひもにおもりをつるした振り子を考えます。ひもが鉛直から角 $\theta$（ラジアン）だけ傾いているとき、おもりを戻そうとする力は、重力の接線方向の成分 $-mg\sin\theta$ です。
+      おもりが円弧の上を動く長さは $L\theta$ なので、運動方程式は $m(L\theta)''=-mg\sin\theta$、つまり
+    </p>
+    <div class="eq-box">$$\theta''=-\frac gL\sin\theta$$</div>
+    <p>
+      です。$\sin\theta$ があるので、このままでは単振動の式ではありません。けれども、揺れが小さいときは 4.7節の近似 $\sin\theta\approx\theta$ が使えて
+    </p>
+    <div class="eq-box">$$\begin{aligned}\theta''&\approx-\frac gL\,\theta\\T&=2\pi\sqrt{\frac Lg}\end{aligned}$$</div>
+    <p>
+      となります（$\omega=\sqrt{\dfrac gL}$）。周期は<b>おもりの重さによらず、ひもの長さだけで決まり</b>ます。$L=1$ m、$g=9.8$ なら約 $2.0$ 秒。長さを $\frac14$ にすると、周期は半分になります。
+      これが振り子時計のしくみです（ガリレオは、教会のランプの揺れを自分の脈で測って、揺れ幅によらず周期が同じことに気づいたといわれます）。
+    </p>
+    <p>
+      ただし、これは<b>小さい揺れの近似</b>です。大きく揺らすと $\sin\theta\approx\theta$ が成り立たず、周期は長くなります。下の図では、本当の式 $\theta''=-\dfrac gL\sin\theta$ をコンピュータで解いて（6.10節の数値解法）比べています。
+    </p>
+
+    <div class="widget ode-wide" id="w-pendulum">
+      <div class="widget-head">振り子：小さい揺れと大きい揺れ <span class="hint">はじめの角度 $\theta_0$ と長さ $L$ を変えて ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ はなす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="2つの振り子が揺れるようす"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="角度 θ のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">近似の周期</span><span class="tex" data-r="t0"></span></div>
+          <div class="row"><span class="k">本当の周期</span><span class="tex" data-r="t1"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜振り子の周期</div>
+      <p class="key-lead key-big">小さい揺れなら $\sin\theta\approx\theta$ で単振動。周期はひもの長さだけで決まる</p>
+      $$\begin{aligned}&\theta''=-\frac gL\sin\theta\ \approx\ -\frac gL\,\theta\\[4pt]&\Longrightarrow\quad T=2\pi\sqrt{\frac Lg}\end{aligned}$$
+      <ul>
+        <li>おもりの重さによらない。長さを $4$ 倍にすると周期は $2$ 倍</li>
+        <li>大きく揺らすと周期は長くなる（近似が成り立たない）</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">身のまわりの単振動</div>
+      <ul>
+        <li><b>時計</b>：振り子時計や腕時計の「てんぷ」（渦巻きばねと輪）は、周期が振幅によらないことを使って時間を刻む。</li>
+        <li><b>建物の固有周期</b>：建物もばねのように揺れ、高い建物ほど周期が長い（数秒）。地震の揺れの周期と合うと大きく揺れる（6.8節の共振）。</li>
+        <li><b>楽器の音</b>：ギターの弦をはじくと、弦が単振動に近い揺れをする。弦を強く張る（$k$ が大きい）ほど周期が短く、高い音になる。</li>
+        <li><b>スマホの振動</b>：中の小さなおもりをばねで揺らして、ブルブルという振動を作っている。</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>運動方程式</th><td>$my''=-ky$、$\omega=\sqrt{\dfrac km}$ として $y''=-\omega^2y$（つりあいの位置を $y=0$）</td></tr>
+        <tr><th>解</th><td>$y=A\cos\omega t+B\sin\omega t$（ただし $A=y(0)$、$B=\dfrac{y'(0)}{\omega}$）。合成すると $r\sin(\omega t+\alpha)$</td></tr>
+        <tr><th>周期</th><td>$T=2\pi\sqrt{\dfrac mk}$。振幅によらない</td></tr>
+        <tr><th>エネルギー</th><td>$\dfrac12mv^2+\dfrac12ky^2=$ 一定</td></tr>
+        <tr><th>振り子</th><td>$\theta''=-\dfrac gL\sin\theta\approx-\dfrac gL\theta$、$T=2\pi\sqrt{\dfrac Lg}$（小さい揺れ）</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：周期をそろえろ</h2>
+
+    <p>
+      左の灰色のばねと同じ周期で揺れるように、右の青いばねの質量 $m$ とばね定数 $\teal{k}$ を決めて「これで揺らす」を押しましょう。周期の差が 2% 以内なら成功です。
+      ステージによっては、どちらか一方が決められています。$T=2\pi\sqrt{\dfrac mk}$ を使って計算してから合わせるのがおすすめです。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-period">
+      <div class="widget-head">周期をそろえろ <span class="game-total" data-r="total"></span><span class="hint">$m$ と $\teal{k}$ を決めて「これで揺らす」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="灰色の目標のばねと、青い自分のばね"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">$\pi\approx3.14$、$g=9.8$ m/秒² とする。</p>
+    <ol class="quiz">
+      <li>微分方程式 $y''=-4y$、初期条件 $y(0)=3$、$y'(0)=4$ について答えよ。<br>
+        (1) 解 $y$ を求めよ。　(2) 振幅と周期を求めよ。</li>
+      <li>質量 $2$ kg のおもりを、ばね定数 $18$ N/m のばねにつるす。つりあいの位置から $0.2$ m 持ち上げて静かにはなす。<br>
+        (1) $y$ を $t$ の式で表し、周期を求めよ。　(2) エネルギー保存を使って、いちばん速いときの速さを求めよ。</li>
+      <li>関数 $y=\cos t+\sqrt3\sin t$ について答えよ。<br>
+        (1) $y''=-y$ の解であることを確かめ、$y(0)$ と $y'(0)$ を求めよ。　(2) $r\sin(t+\alpha)$ の形に合成し、振幅を答えよ。</li>
+      <li>振り子（小さい揺れ）について答えよ。<br>
+        (1) 長さ $0.25$ m の振り子の周期を求めよ。　(2) 周期がちょうど $2$ 秒になる長さを求めよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $\omega^2=4$ より $\omega=2$。$A=y(0)=3$、$B=\dfrac{y'(0)}{\omega}=\dfrac42=2$。<br>
+          $y=3\cos2t+2\sin2t$<br>
+          確かめ：$y''=-12\cos2t-8\sin2t$ $=-4(3\cos2t+2\sin2t)$ $=-4y$。<br>
+          (2) 振幅 $r=\sqrt{3^2+2^2}=\sqrt{13}\approx3.61$、周期 $T=\dfrac{2\pi}{2}=\pi\approx3.14$</li>
+        <li>(1) $\omega=\sqrt{\dfrac{18}{2}}=3$。$A=0.2$、$B=0$ なので $y=0.2\cos3t$。<br>
+          周期 $T=\dfrac{2\pi}{3}\approx2.09$ 秒<br>
+          (2) 端（$y=0.2$、$v=0$）のエネルギーは $\dfrac12\cdot18\cdot0.2^2=0.36$ J。<br>
+          つりあいの位置（$y=0$）では全部が運動エネルギーなので $\dfrac12\cdot2\cdot v^2=0.36$。<br>
+          $v^2=0.36$、$v=0.6$ m/秒（$=\omega r=3\times0.2$ と一致）
+          <div class="stage quiz-fig"><canvas data-q="2" aria-label="y = 0.2cos3t のグラフ"></canvas></div></li>
+        <li>(1) $y'=-\sin t+\sqrt3\cos t$、$y''=-\cos t-\sqrt3\sin t=-y$。<br>
+          $y(0)=1$、$y'(0)=\sqrt3$<br>
+          (2) $r=\sqrt{1^2+(\sqrt3)^2}=2$。$\sqrt3\sin t+\cos t$ $=2\left(\dfrac{\sqrt3}2\sin t+\dfrac12\cos t\right)$ で、<br>
+          $\cos\alpha=\dfrac{\sqrt3}2$、$\sin\alpha=\dfrac12$ より $\alpha=\dfrac\pi6$。<br>
+          $y=2\sin\left(t+\dfrac\pi6\right)$、振幅は $2$</li>
+        <li>(1) $T=2\pi\sqrt{\dfrac{0.25}{9.8}}$ $\approx6.28\times0.160$ $\approx1.0$ 秒<br>
+          (2) $2\pi\sqrt{\dfrac L{9.8}}=2$ より $\sqrt{\dfrac L{9.8}}=\dfrac1\pi$。<br>
+          $L=\dfrac{9.8}{\pi^2}\approx0.99$ m（約 1 m）</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-4.html"><span class="dir">← 前の節</span><span class="nm">6.4 変数分離形</span></a>
+    <a class="next" href="6-6.html"><span class="dir">次の節 →</span><span class="nm">6.6 複素数とオイラーの公式</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-5.js?v=202612161000"></script>
+</body>
+</html>

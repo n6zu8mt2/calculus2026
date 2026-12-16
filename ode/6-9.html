@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.9 連立微分方程式と相平面 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.9節：2つの量が影響しあう連立微分方程式・相平面と矢印の図・捕食者と被食者（ロトカ＝ヴォルテラ）・感染症の SIR モデルと基本再生産数">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-9.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html" class="active" aria-current="page"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 56 V8 M8 56 H58" stroke="currentColor" stroke-width="2" opacity=".45"/><ellipse cx="32" cy="32" rx="18" ry="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M48 26 l4 6 l-7 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 14 l5 3 M24 12 l6 1 M40 12 l6 -1 M14 48 l5 -3 M46 50 l6 -3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.9節</div>
+      <h1><span class="chap-no">6.9</span>連立微分方程式と相平面：2つの量が影響しあうと？</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>2つの量が互いの変化を決める連立微分方程式 $x'=f(x,y),\ y'=g(x,y)$ を、相平面の矢印と軌跡で読める。</li>
+      <li>捕食者と被食者のモデルで、平衡点と「増減をくり返し、捕食者の山が遅れる」ことを説明できる。</li>
+      <li>感染症の SIR モデルで、基本再生産数 $R_0=\dfrac\beta\gamma$ と流行のピーク・集団免疫の関係を説明できる。</li>
+    </ol>
+    <div class="goal-meta">図 2つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-5.html">6.5節</a>の 単振動とエネルギー保存、<a href="6-7.html">6.7節</a>の 減衰振動、<a href="6-4.html">6.4節</a>の ロジスティック方程式、<a href="../integral/5-10.html">5.10節</a>の 少しずつ足して計算する考え</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      これまでは、求める関数が1つでした。けれども自然や社会では、<b>2つ以上の量が互いに影響しあって</b>変わることがよくあります。ウサギが増えるとキツネが増え、キツネが増えるとウサギが減る。感染者が増えると、まだかかっていない人が減る。
+      この節では、2つの量 $x(t),\ y(t)$ の微分方程式を、<b>相平面</b>という図で読む方法を学びます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>連立微分方程式と相平面</h2>
+
+    <p>
+      2つの量 $x=x(t)$、$y=y(t)$ について、それぞれの変化の速さが $x$ と $y$ で決まるとします。
+    </p>
+    <div class="eq-box eq-hero">$$\begin{aligned}x'&=f(x,\ y)\\y'&=g(x,\ y)\end{aligned}$$</div>
+    <p>
+      これを<b>連立微分方程式</b>といいます。時刻 $t$ ごとの点 $(x,\ y)$ を平面に打っていくと、点は時間とともに曲線を描いて動きます。この平面を<b>相平面</b>、描く曲線を<b>軌跡</b>といいます。
+      点 $(x,\ y)$ での速度は $(x',\ y')=(f,\ g)$ なので、平面の各点に矢印 $(f,\ g)$ を描いておくと、<b>軌跡はいつも矢印に沿って流れます</b>。川の流れの上に浮かべた葉っぱのようなものです。
+    </p>
+
+    <h3 class="h-mini ex">例1：ばねを相平面で見る</h3>
+    <p>
+      6.5節の単振動 $x''=-\omega^2x$ は、速度 $v=x'$ を2つめの量にすると、1階の連立微分方程式になります（物理の本にならって、ばねでは位置を $x$、速度を $v$ と書きます）。
+    </p>
+    <div class="eq-box">$$\begin{aligned}x'&=v\\v'&=-\omega^2x\end{aligned}$$</div>
+    <p>
+      6.5節のエネルギー保存から $\dfrac12v^2+\dfrac12\omega^2x^2$ は一定なので、相平面 $(x,\ v)$ の軌跡は<b>楕円</b>（$\omega=1$ なら円）です。右へ行くと（$v&gt;0$）下向きの力で $v$ が減り、…と、時計回りに回り続けます。
+      6.7節の抵抗 $-bv$ を加えた $v'=-\omega^2x-bv$ では、エネルギーが減っていくので、軌跡は<b>原点に巻きこまれるらせん</b>になります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜相平面</div>
+      <p class="key-lead key-big">2つの量の組 $(x,\ y)$ を点で表すと、点は矢印 $(f,\ g)$ に沿って流れる</p>
+      $$x'=f(x,\ y),\qquad y'=g(x,\ y)$$
+      <ul>
+        <li>2階の方程式 $x''=\cdots$ は、$v=x'$ とおくと1階の連立になる</li>
+        <li>単振動は楕円、減衰振動は原点へのらせん</li>
+        <li>矢印が $0$（$f=g=0$）の点が<b>平衡点</b>。そこに置くと動かない</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>ウサギとキツネ：捕食者と被食者</h2>
+
+    <p>
+      ウサギの数を $x$、キツネの数を $y$ とします。ウサギは、キツネがいなければ $x'=ax$ で増えます（6.2節）。キツネに出会うと食べられるので、出会う回数 $xy$ に比例して減ります。
+      キツネは、エサがなければ $y'=-cy$ で減り、ウサギを食べた分 $xy$ に比例して増えます。
+    </p>
+    <div class="eq-box eq-hero">$$\begin{aligned}x'&=ax-bxy\\y'&=-cy+dxy\end{aligned}$$</div>
+    <p>
+      （$a,\ b,\ c,\ d$ は正の定数。<b>ロトカ＝ヴォルテラ方程式</b>とよばれます。）
+      平衡点は $x'=x(a-by)=0$、$y'=y(-c+dx)=0$ から $x=\dfrac cd$、$y=\dfrac ab$ です。
+    </p>
+    <h3 class="h-mini ex">例2：$a=1,\ b=0.1,\ c=0.5,\ d=0.02$</h3>
+    <p>
+      平衡点は $\left(\dfrac{0.5}{0.02},\ \dfrac1{0.1}\right)=(25,\ 10)$。ウサギ $25$、キツネ $10$ ならずっとそのまま。ほかの点から始めると、軌跡は平衡点のまわりを<b>反時計回りに回る閉じた曲線</b>になり、2つの数は周期的に増減します。
+    </p>
+    <ul>
+      <li>ウサギが多い → キツネが増える → ウサギが減る → キツネが減る → ウサギが増える …</li>
+      <li>時間のグラフでは、<b>キツネの山がウサギの山より遅れて</b>来る（カナダの毛皮の記録で、ウサギとオオヤマネコの数に実際に見られた）。</li>
+    </ul>
+
+    <div class="widget ode-wide" id="w-phase">
+      <div class="widget-head">相平面で見る <span class="hint">左の図をクリック（タップ）すると、そこから流れ出す</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row" data-r="sys"><button class="btn primary" type="button" data-s="0">単振動</button><button class="btn" type="button" data-s="1">減衰振動</button><button class="btn" type="button" data-s="2">ウサギとキツネ</button><button class="btn" type="button" data-r="clear">消す</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="相平面と矢印、軌跡"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="2つの量の時間のグラフ"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">方程式</span><span class="tex" data-r="eq"></span></div>
+          <div class="row"><span class="k">いま</span><span class="tex" data-r="now"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜捕食者と被食者</div>
+      <p class="key-lead key-big">平衡点のまわりを回り、2つの数は周期的に増減する。捕食者の山が遅れる</p>
+      $$\begin{aligned}x'&=ax-bxy\\y'&=-cy+dxy\end{aligned}$$
+      <p class="key-note">平衡点は $\left(\dfrac cd,\ \dfrac ab\right)$。</p>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>感染症の広がり：SIR モデル</h2>
+
+    <p>
+      集団を3つに分け、全体を $1$ とした割合で表します。$S$：まだかかっていない人（Susceptible）、$I$：感染している人（Infected）、$R$：回復して免疫をもつ人（Recovered）。
+      感染は $S$ の人と $I$ の人が出会うと起き（$\beta SI$）、感染した人は一定の割合 $\gamma$ で回復します。
+    </p>
+    <div class="eq-box eq-hero">$$\begin{aligned}S'&=-\beta SI\\I'&=\beta SI-\gamma I\\R'&=\gamma I\end{aligned}$$</div>
+    <p>
+      3つを足すと $S'+I'+R'=0$ なので、$S+I+R=1$ のままです。$\beta$ は<b>うつしやすさ</b>、$\dfrac1\gamma$ は<b>感染している平均の日数</b>です。
+    </p>
+    <p>
+      感染者が増えるかどうかは $I'=I(\beta S-\gamma)$ の符号で決まります。
+    </p>
+    <div class="eq-box">$$\begin{aligned}I'>0&\iff\beta S>\gamma\\&\iff R_0S>1\quad\left(R_0=\frac\beta\gamma\right)\end{aligned}$$</div>
+    <p>
+      $R_0$ を<b>基本再生産数</b>といい、「1人の感染者が、みんながかかっていない集団で、治るまでに何人にうつすか」を表します。
+    </p>
+    <ul>
+      <li>$R_0&gt;1$ なら、はじめ（$S\approx1$）は感染者が増える。$S$ が減って $R_0S=1$、つまり $S=\dfrac1{R_0}$ になったところが<b>流行のピーク</b>。</li>
+      <li>はじめから $S&lt;\dfrac1{R_0}$ なら流行は広がらない。$R_0=3$ なら、集団の $1-\dfrac13=\dfrac23$ が免疫をもてばよい（<b>集団免疫</b>）。</li>
+    </ul>
+    <p>
+      この方程式は式では解けないので、図はコンピュータで少しずつ計算しています（6.10節の数値解法）。
+    </p>
+
+    <div class="widget ode-wide" id="w-sir">
+      <div class="widget-head">SIR モデル <span class="hint">$\beta$ と $\gamma$ を動かす（はじめ $I=0.001$）</span></div>
+      <div class="stage"><canvas aria-label="S, I, R の割合の時間のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">基本再生産数</span><span class="tex" data-r="r0"></span></div>
+          <div class="row"><span class="k">ピーク</span><span class="tex" data-r="peak"></span></div>
+          <div class="row"><span class="k">最後まで</span><span class="tex" data-r="fin"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$\red{\beta}$</span><div><b>うつしやすさ</b>（1日に、出会いを通して何人にうつすか）。マスクや距離をとると小さくなる。<b>大きいほどピークが高く早い</b>。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\teal{\gamma}$</span><div><b>回復の速さ</b>。$\dfrac1\gamma$ が感染している平均の日数（$\gamma=0.1$ なら 10 日）。</div></div>
+        <div class="pl-row"><span class="pl-sym">$R_0$</span><div><b>基本再生産数</b> $\dfrac\beta\gamma$。<b>グラフの灰色の点線が $S=\dfrac1{R_0}$</b>。青い $S$ がこの線を下まわった時刻が、赤い $I$ のピーク。</div></div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜SIR モデルと基本再生産数</div>
+      <p class="key-lead key-big">$R_0S&gt;1$ の間は感染者が増える。$S=\dfrac1{R_0}$ でピーク</p>
+      $$\begin{aligned}S'&=-\beta SI\\I'&=\beta SI-\gamma I\\R'&=\gamma I\\[4pt]R_0&=\frac\beta\gamma\end{aligned}$$
+      <ul>
+        <li>集団免疫に必要な割合は $1-\dfrac1{R_0}$</li>
+        <li>$\beta$ を下げる対策は、ピークを低く遅くする</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">連立微分方程式はどこで使われている？</div>
+      <ul>
+        <li><b>感染症の予測</b>：SIR を年齢や地域で細かく分けたモデルで、対策の効果を見積もる。</li>
+        <li><b>生態系と漁業</b>：魚とエサの数のモデルから、とりすぎない漁獲量を決める。</li>
+        <li><b>化学反応</b>：いくつかの物質の濃度が互いに影響しあって変わる。</li>
+        <li><b>天気と気候</b>：気温・気圧・風などの量を、たくさんの連立微分方程式でつないで計算する（6.10節）。</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>連立</th><td>$x'=f(x,y)$、$y'=g(x,y)$。相平面の点は矢印 $(f,\ g)$ に沿って流れる</td></tr>
+        <tr><th>ばね</th><td>$x'=v$、$v'=-\omega^2x$ は楕円。抵抗があると原点へのらせん</td></tr>
+        <tr><th>ウサギとキツネ</th><td>$x'=ax-bxy$、$y'=-cy+dxy$。平衡点 $\left(\dfrac cd,\ \dfrac ab\right)$ のまわりを回る</td></tr>
+        <tr><th>SIR</th><td>$R_0=\dfrac\beta\gamma$。$R_0S&gt;1$ の間は増え、$S=\dfrac1{R_0}$ でピーク</td></tr>
+        <tr><th>解き方</th><td>多くは式で解けないので、数値解法（6.10節）で計算する</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>チャレンジ：流行のピークを下げろ</h2>
+
+    <p>
+      SIR モデル（$\beta=0.3$、$\gamma=0.1$、$R_0=3$）で、何もしないと感染者のピークは約 $0.30$（集団の 30%）になります。
+      うつしやすさ $\beta$ を下げる<b>対策</b>を行って、ピークを目標より低くしましょう。決めるのは対策を<b>始める日</b>と<b>強さ</b>（$\beta$ を何％下げるか）。ステージによって、どちらかと対策の期間が決められています。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-sir">
+      <div class="widget-head">流行のピークを下げろ <span class="game-total" data-r="total"></span><span class="hint">始める日と強さを決めて「対策する」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="対策をしたときと、しないときの感染者の割合"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$x''+4x=0$ を、$v=x'$ とおいて連立微分方程式で表せ。$x(0)=1$、$v(0)=0$ のとき、相平面 $(x,\ v)$ の軌跡はどんな曲線か。</li>
+      <li>$x'=2x-0.5xy$、$y'=-y+0.25xy$ の平衡点（$x&gt;0$、$y&gt;0$）を求めよ。</li>
+      <li>SIR モデルで $\beta=0.4$、$\gamma=0.2$ とする。<br>
+        (1) $R_0$ と、感染している平均の日数を求めよ。　(2) 流行のピークでの $S$ と、集団免疫に必要な割合を求めよ。</li>
+      <li>SIR モデルで $R_0=2.5$ の病気について、ワクチンで集団の 70% が免疫をもっているとき（$S=0.3$）、流行は広がるか。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>$x'=v$、$v'=-4x$。<br>
+          $\dfrac12v^2+\dfrac12\cdot4x^2$ が一定。はじめ $x=1,\ v=0$ で $2$ なので $v^2+4x^2=4$、つまり $x^2+\dfrac{v^2}{4}=1$。<br>
+          $x$ 方向に半径 $1$、$v$ 方向に半径 $2$ の<b>楕円</b>（解は $x=\cos2t$、$v=-2\sin2t$）
+          <div class="stage quiz-fig"><canvas data-q="1" aria-label="楕円 x^2 + v^2/4 = 1"></canvas></div></li>
+        <li>$x'=x(2-0.5y)=0$ より $y=4$。$y'=y(-1+0.25x)=0$ より $x=4$。<br>
+          平衡点は $(4,\ 4)$（$\left(\dfrac cd,\ \dfrac ab\right)=\left(\dfrac1{0.25},\ \dfrac2{0.5}\right)$）</li>
+        <li>(1) $R_0=\dfrac{0.4}{0.2}=2$。平均の日数 $\dfrac1{0.2}=5$ 日。<br>
+          (2) ピークは $S=\dfrac1{R_0}=0.5$。集団免疫に必要な割合は $1-\dfrac12=0.5$（50%）</li>
+        <li>$R_0S=2.5\times0.3=0.75&lt;1$ なので、$I'&lt;0$ で感染者ははじめから減る。<b>広がらない</b>（必要な割合 $1-\dfrac1{2.5}=0.6$ を超えている）</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-8.html"><span class="dir">← 前の節</span><span class="nm">6.8 強制振動と共振</span></a>
+    <a class="next" href="6-10.html"><span class="dir">次の節 →</span><span class="nm">6.10 数値解法</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-9.js?v=202612161000"></script>
+</body>
+</html>

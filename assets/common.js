@@ -180,6 +180,7 @@
       { id: 'trig', href: rootPath + 'trig/index.html', title: '三角関数' },
       { id: 'diff', href: rootPath + 'diff/index.html', title: '微分' },
       { id: 'integral', href: rootPath + 'integral/index.html', title: '積分' },
+      { id: 'ode', href: rootPath + 'ode/index.html', title: '微分方程式' },
     ];
     host.className = 'site-header';
     host.innerHTML =

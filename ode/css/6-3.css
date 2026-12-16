@@ -1,0 +1,4 @@
+/* 6.3節だけのスタイル */
+.pager .soon { opacity: .5; pointer-events: none; }
+/* 長い式を狭い画面で少しだけ小さくする */
+@media (max-width: 420px) { .eq-tight mjx-container[display="true"] { font-size: 92% !important; } }

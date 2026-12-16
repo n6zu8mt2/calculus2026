@@ -1,0 +1,5 @@
+/* 6.1節だけのスタイル */
+#w-field canvas { cursor: crosshair; }
+.pager .soon { opacity: .5; pointer-events: none; }
+/* チャレンジで外した候補 */
+#w-game-which [data-r="cands"] .chip:disabled { opacity: .4; text-decoration: line-through; cursor: not-allowed; }

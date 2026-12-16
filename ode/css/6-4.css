@@ -1,0 +1,4 @@
+/* 6.4節だけのスタイル */
+.pager .soon { opacity: .5; pointer-events: none; }
+#w-game-sep [data-r="cands"] .chip:disabled { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+#w-chain canvas { cursor: grab; }

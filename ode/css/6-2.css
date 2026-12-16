@@ -1,0 +1,9 @@
+/* 6.2節だけのスタイル */
+.pager .soon { opacity: .5; pointer-events: none; }
+/* チャレンジの年数の入力欄 */
+#w-game-fossil .num-answer { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+#w-game-fossil .num-answer input {
+  width: 8em; padding: 6px 8px; font: inherit; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+}
+#w-game-fossil .num-answer input:disabled { opacity: .6; }

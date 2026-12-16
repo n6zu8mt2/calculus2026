@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.6 複素数とオイラーの公式 | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.6節：複素数平面・i をかけると 90° 回転・オイラーの公式 e^{iθ}=cosθ+i sinθ（z'=iz とテイラー展開）・加法定理・y''=-ω²y と e^{±iωt}">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-6.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html" class="active" aria-current="page"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/><path d="M6 32 H58 M32 6 V58" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M32 32 L46 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="18" r="5" fill="currentColor"/><path d="M42 32 A10 10 0 0 0 39 25" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.6節</div>
+      <h1><span class="chap-no">6.6</span>複素数とオイラーの公式：$e$ の $i\theta$ 乗とは何？</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>複素数を平面の点で表し、$i$ をかけると 90° 回ること、かけ算は「長さはかけ算、角度は足し算」であることを説明できる。</li>
+      <li>微分方程式 $z'=iz$ とテイラー展開の2通りで、オイラーの公式 $e^{i\theta}=\cos\theta+i\sin\theta$ を導ける。</li>
+      <li>オイラーの公式から加法定理を出し、$y''=-\omega^2y$ の解を $e^{\pm i\omega t}$ と結びつけられる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 4問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-2.html">6.2節</a>の $y'=ky$ と $e^{kx}$、<a href="6-5.html">6.5節</a>の 単振動 $y''=-\omega^2y$、<a href="../trig/3-3.html">3.3節</a>の 単位円とラジアン、<a href="../trig/3-5.html">3.5節</a>の 回転と加法定理、<a href="../diff/4-7.html">4.7節</a>の テイラー展開</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      6.2節では、$y'=ky$ の解が $e^{kx}$ でした。6.5節のばね $y''=-\omega^2y$ にも $y=e^{\lambda t}$ の形の解をさがすと、$\lambda^2=-\omega^2$ という「2乗してマイナスになる数」が必要になります。
+      この節では、そのために<b>複素数</b>を導入し、$e$ の $i\theta$ 乗が<b>回転</b>を表すこと（オイラーの公式）を見ます。三角関数と指数関数が、ここで1つにつながります。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>複素数と複素数平面：$i$ をかけると 90° 回る</h2>
+
+    <p>
+      2乗すると $-1$ になる数を $\violet{i}$ と書き、<b>虚数単位</b>とよびます。
+    </p>
+    <div class="eq-box eq-hero">$$\violet{i}^2=-1$$</div>
+    <p>
+      $a+b\violet{i}$（$a,\ b$ は実数）の形の数を<b>複素数</b>といい、$a$ を<b>実部</b>、$b$ を<b>虚部</b>とよびます。計算は、文字 $i$ をふくむ式として普通に計算し、$i^2$ が出たら $-1$ にします。
+    </p>
+    <div class="eq-box">$$\begin{aligned}(1+2i)+(3-i)&=4+i\\(1+2i)(3-i)&=3-i+6i-2i^2\\&=3+5i+2\\&=5+5i\end{aligned}$$</div>
+    <p>
+      複素数 $a+bi$ を、平面の点 $(a,\ b)$（原点からの矢印）で表します。横軸が実部、縦軸が虚部です。これを<b>複素数平面</b>といいます。
+      足し算は、実部どうし・虚部どうしを足すので、<b>矢印の足し算</b>（ベクトルの和）です。
+    </p>
+
+    <h3 class="h-mini ex">$i$ をかけると？</h3>
+    <p>$a+bi$ に $i$ をかけると</p>
+    <div class="eq-box">$$\begin{aligned}i(a+bi)&=ai+bi^2\\&=-b+ai\end{aligned}$$</div>
+    <p>
+      点 $(a,\ b)$ が点 $(-b,\ a)$ に移ります。これは<b>原点のまわりの 90° 回転</b>です（3.5節の回転。たとえば $(1,\ 0)\to(0,\ 1)$、$(0,\ 1)\to(-1,\ 0)$）。
+      $1$ に $i$ を次々にかけると、$1\to i\to-1\to-i\to1$ と 90° ずつ回って1周します。
+      「$-1$ をかける」は 180° の回転（向きを反対にする）なので、<b>$i^2=-1$ は「90° 回転を2回すると 180° 回転」</b>と読めます。
+    </p>
+
+    <div class="widget ode-wide" id="w-rot">
+      <div class="widget-head">$i$ をかけると 90° 回る <span class="hint">青い点 $z$ を動かして「$\times i$」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="mul">$\times\, i$</button><button class="btn" type="button" data-r="neg">$\times\,(-1)$</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="stage"><canvas aria-label="複素数平面で、点 z と iz を表す図"></canvas></div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">いまの点</span><span class="tex" data-r="z"></span></div>
+          <div class="row"><span class="k">$i$ をかけると</span><span class="tex" data-r="iz"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini ex">長さと角度で表す</h3>
+    <p>
+      点 $z=a+bi$ の原点からの長さを<b>絶対値</b> $|z|=\sqrt{a^2+b^2}$、実軸の正の向きから測った角を<b>偏角</b>といいます。長さ $r$、偏角 $\alpha$ なら、単位円（3.3節）のように
+    </p>
+    <div class="eq-box">$$z=r(\cos\alpha+i\sin\alpha)$$</div>
+    <p>
+      と書けます。2つの複素数 $z=r(\cos\alpha+i\sin\alpha)$ と $w=s(\cos\beta+i\sin\beta)$ をかけると
+    </p>
+    <div class="eq-box">$$\begin{aligned}zw&=rs\,\big\{(\cos\alpha\cos\beta-\sin\alpha\sin\beta)\\&\qquad+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\big\}\\&=rs\,\big\{\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big\}\end{aligned}$$</div>
+    <p>
+      最後は 3.5節の加法定理です。<b>長さはかけ算（$rs$）、角度は足し算（$\alpha+\beta$）</b>。複素数をかけることは、<b>伸ばして回すこと</b>なのです。$i$ は長さ $1$、偏角 90° なので「90° 回すだけ」になります。
+    </p>
+
+    <div class="widget ode-wide" id="w-mult">
+      <div class="widget-head">かけ算は「伸ばして回す」 <span class="hint">青い $z$ と紫の $w$ を動かす</span></div>
+      <div class="stage"><canvas aria-label="複素数平面で z, w と積 zw を表す図"></canvas></div>
+      <div class="panel">
+        <div class="readout">
+          <div class="row"><span class="k">$z,\ w$</span><span class="tex" data-r="zw"></span></div>
+          <div class="row"><span class="k">積</span><span class="tex" data-r="prod"></span></div>
+          <div class="row"><span class="k">長さ</span><span class="tex" data-r="len"></span></div>
+          <div class="row"><span class="k">角度</span><span class="tex" data-r="ang"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜複素数のかけ算は「伸ばして回す」</div>
+      <p class="key-lead key-big">$i$ をかけると 90° 回転。かけ算は、長さはかけ算・角度は足し算</p>
+      $$\begin{aligned}&i^2=-1,\qquad i(a+bi)=-b+ai\\[4pt]&|zw|=|z|\,|w|,\qquad\text{偏角は }\alpha+\beta\end{aligned}$$
+      <ul>
+        <li>$a+bi$ は平面の点 $(a,\ b)$。足し算は矢印の足し算</li>
+        <li>$1\to i\to-1\to-i\to1$ と 90° ずつ回る。$-1$ をかけるのは 180° 回転</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>$e^{i\theta}$ を微分方程式で決める</h2>
+
+    <p>
+      「$e$ を $i\theta$ 回かける」には意味がありません。そこで、6.2節の性質を<b>定義</b>として使います。$e^{k\theta}$ は
+    </p>
+    <div class="eq-box">$$z'=kz,\qquad z(0)=1$$</div>
+    <p>
+      の解でした。$k=i$ のときも同じ性質をもつ関数を $e^{i\theta}$ とよぶことにします。つまり $e^{i\theta}$ は
+    </p>
+    <div class="eq-box eq-hero">$$z'=iz,\qquad z(0)=1$$</div>
+    <p>
+      の解 $z(\theta)$ です。$z(\theta)$ は、$\theta$ を時間と思うと<b>複素数平面を動く点</b>で、$z'$ はその<b>速度</b>（実部と虚部をそれぞれ微分した矢印）です。
+      $z'=iz$ は「<b>速度は、位置の矢印を 90° 回したもの</b>」と言っています。
+    </p>
+    <ul>
+      <li>速度がいつも原点からの矢印と直角なので、原点からの距離は変わらない。はじめ $z(0)=1$ なので、点は<b>単位円の上</b>を動く。</li>
+      <li>速さは $|iz|=|z|=1$。速さ $1$ で円の上を動くので、時間 $\theta$ の間に進む弧の長さは $\theta$。</li>
+      <li>単位円で弧の長さ $\theta$ の点は、ラジアンの定義（3.3節）から $(\cos\theta,\ \sin\theta)$。</li>
+    </ul>
+    <p>したがって</p>
+    <div class="eq-box eq-hero">$$e^{i\theta}=\cos\theta+i\sin\theta$$</div>
+    <p>
+      です。これを<b>オイラーの公式</b>といいます。代入して確かめると、
+    </p>
+    <div class="eq-box">$$\begin{aligned}(\cos\theta+i\sin\theta)'&=-\sin\theta+i\cos\theta\\&=i(\cos\theta+i\sin\theta)\end{aligned}$$</div>
+    <p>
+      （2行目は $i\cdot i\sin\theta=-\sin\theta$。）$\theta=0$ で $1$ なので、確かに $z'=iz,\ z(0)=1$ の解です。
+      $e^{kx}$ は $k>0$ なら増え、$k\lt 0$ なら減りましたが、<b>$k=i$ だと増えも減りもせず、回る</b>のです。
+    </p>
+
+    <div class="widget ode-wide" id="w-move">
+      <div class="widget-head">$z'=iz$：速度は位置を 90° 回したもの <span class="hint">▶ で動かす・$\theta$ を動かす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ 動かす</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="単位円の上を動く点 e^{iθ} と、その速度の矢印"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="実部 cosθ と虚部 sinθ のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">位置</span><span class="tex" data-r="pos"></span></div>
+          <div class="row"><span class="k">速度</span><span class="tex" data-r="vel"></span></div>
+        </div>
+      </div>
+      <div class="param-legend">
+        <div class="pl-row"><span class="pl-sym">$\theta$</span><div><b>時間（＝進んだ弧の長さ）</b>。速さが $1$ なので、時間 $\theta$ で弧を $\theta$ だけ進み、<b>角も $\theta$ ラジアン</b>になる。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\blue{z}$</span><div><b>位置</b> $e^{i\theta}$（青い矢印）。<b>右のグラフでは、実部 $\cos\theta$ が赤、虚部 $\sin\theta$ が紫</b>。</div></div>
+        <div class="pl-row"><span class="pl-sym">$\amber{z'}$</span><div><b>速度</b> $iz$（黄色の矢印）。いつも位置と直角で、長さは $1$。だから点は円からはずれない。</div></div>
+      </div>
+    </div>
+
+    <details class="more"><summary>補足：$e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$（指数法則）も成り立つ</summary>
+      <p>
+        $\alpha$ を決めて、$\beta$ の関数 $u(\beta)=e^{i\alpha}e^{i\beta}$ と $v(\beta)=e^{i(\alpha+\beta)}$ を比べます。どちらも $\beta$ で微分すると $i$ 倍になり（$u'=iu$、$v'=iv$）、$\beta=0$ で $e^{i\alpha}$ です。
+        6.2節の補足と同じく、$w=(u-v)e^{-i\beta}$ とおくと $w'=0$、$\beta=0$ で $w=0$ なので、$u=v$ です。
+        図で言えば「$\alpha$ だけ回してから $\beta$ だけ回す」＝「$\alpha+\beta$ だけ回す」です。
+      </p>
+    </details>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>テイラー展開で見る</h2>
+
+    <p>
+      4.7節のテイラー展開 $e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ に、思い切って $x=i\theta$ を入れてみます。$i$ のべき乗は $i,\ -1,\ -i,\ 1$ をくり返すので
+    </p>
+    <div class="eq-box">$$\begin{aligned}e^{i\theta}&=1+i\theta+\frac{(i\theta)^2}{2!}+\frac{(i\theta)^3}{3!}\\&\qquad+\frac{(i\theta)^4}{4!}+\frac{(i\theta)^5}{5!}+\cdots\\&=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}\\&\qquad+\frac{\theta^4}{4!}+i\frac{\theta^5}{5!}-\cdots\end{aligned}$$</div>
+    <p>$i$ のつかない項（実部）と、$i$ のつく項（虚部）に分けると</p>
+    <div class="eq-box">$$\begin{aligned}e^{i\theta}&=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)\\&\qquad+i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)\\&=\cos\theta+i\sin\theta\end{aligned}$$</div>
+    <p>
+      かっこの中は、4.7節の $\cos\theta$ と $\sin\theta$ のテイラー展開そのものです。(2) と同じ答えになりました。
+      図にすると、項を1つ足すたびに矢印が<b>90° ずつ向きを変え</b>（$i$ をかけるから）、長さ $\dfrac{\theta^n}{n!}$ はどんどん短くなるので、折れ線は<b>らせんを描いて単位円上の点に近づき</b>ます。
+    </p>
+
+    <div class="widget ode-wide" id="w-taylor">
+      <div class="widget-head">テイラー展開の項を足していく <span class="hint">$\theta$ と項の数 $n$ を動かす</span></div>
+      <div class="stage"><canvas aria-label="テイラー展開の項を矢印にしてつないだ折れ線が、単位円上の点に近づく図"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">足した和</span><span class="tex" data-r="sum"></span></div>
+          <div class="row"><span class="k">目標</span><span class="tex" data-r="goal"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini ex">$\theta=\pi$ のとき</h3>
+    <p>
+      $\theta=\pi$ では $\cos\pi=-1$、$\sin\pi=0$ なので、$e^{i\pi}=-1$。移項すると
+    </p>
+    <div class="eq-box eq-hero">$$e^{i\pi}+1=0$$</div>
+    <p>
+      微分の $e$、複素数の $i$、円の $\pi$、かけ算の $1$、足し算の $0$ が1つの式に入っています。「時間 $\pi$ だけ回ると半周して $-1$ に着く」という意味です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜オイラーの公式</div>
+      <p class="key-lead key-big">$e^{i\theta}$ は、単位円の上で角 $\theta$ の点</p>
+      $$\begin{aligned}&e^{i\theta}=\cos\theta+i\sin\theta\\[4pt]&e^{i\pi}+1=0\end{aligned}$$
+      <ul>
+        <li>微分方程式で：$z'=iz$、$z(0)=1$ の解。速度が位置と直角なので円を回る</li>
+        <li>テイラー展開で：$e^x$ の展開に $x=i\theta$ を入れると、実部が $\cos\theta$、虚部が $\sin\theta$</li>
+        <li>長さ $r$、偏角 $\alpha$ の複素数は $re^{i\alpha}$ と書ける</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>加法定理と $\cos,\ \cosh$</h2>
+
+    <p>
+      指数法則 $e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$（(2) の補足）の両辺を、オイラーの公式で書きます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}e^{i(\alpha+\beta)}&=\cos(\alpha+\beta)+i\sin(\alpha+\beta)\\e^{i\alpha}e^{i\beta}&=(\cos\alpha+i\sin\alpha)\\&\qquad\times(\cos\beta+i\sin\beta)\\&=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)\\&\qquad+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\end{aligned}$$</div>
+    <p>
+      実部と虚部をそれぞれ比べると、3.5節の<b>加法定理</b>が出てきます。
+    </p>
+    <div class="eq-box">$$\begin{aligned}\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta\\\sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta\end{aligned}$$</div>
+    <p>
+      加法定理を忘れても、「$e^{i\alpha}e^{i\beta}$ を展開する」と思い出せます。
+      また、$e^{-i\theta}=\cos\theta-i\sin\theta$（$\theta$ を $-\theta$ にした）と足したり引いたりすると
+    </p>
+    <div class="eq-box">$$\begin{aligned}\cos\theta&=\frac{e^{i\theta}+e^{-i\theta}}{2}\\\sin\theta&=\frac{e^{i\theta}-e^{-i\theta}}{2i}\end{aligned}$$</div>
+    <p>
+      です。4.3節の双曲線関数 $\cosh x=\dfrac{e^x+e^{-x}}{2}$ とそっくりです。$e^{x}$ だと<b>伸び縮み</b>（$\cosh$ はカテナリー）、$e^{i\theta}$ だと<b>回転</b>（$\cos$ は円と波）。$i$ があるかないかの違いです。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜指数法則と加法定理</div>
+      <p class="key-lead key-big">回転を2回 ＝ 角度を足して1回。これが加法定理</p>
+      $$\begin{aligned}&e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}\\[4pt]&\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2}\end{aligned}$$
+      <ul>
+        <li>左辺を展開して実部・虚部を比べると、$\cos(\alpha+\beta)$ と $\sin(\alpha+\beta)$ の加法定理</li>
+        <li>$\cosh x=\dfrac{e^x+e^{-x}}{2}$ と見比べる</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>単振動をもう一度：$y''=-\omega^2y$ と $e^{\pm i\omega t}$</h2>
+
+    <p>
+      6.5節のばね $y''=-\omega^2y$ に、6.2節と同じ形の $y=e^{\lambda t}$ を入れてみます。$y''=\lambda^2e^{\lambda t}$ なので
+    </p>
+    <div class="eq-box">$$\begin{aligned}\lambda^2e^{\lambda t}&=-\omega^2e^{\lambda t}\\\lambda^2&=-\omega^2\\\lambda&=\pm i\omega\end{aligned}$$</div>
+    <p>
+      実数の $\lambda$ はありませんが、複素数なら見つかります。$e^{i\omega t}$ は (2) の点を速さ $\omega$ で回したもので、$(e^{i\omega t})'=i\omega e^{i\omega t}$ です。オイラーの公式で書くと
+    </p>
+    <div class="eq-box">$$e^{i\omega t}=\cos\omega t+i\sin\omega t$$</div>
+    <p>
+      $z=e^{i\omega t}$ は $z''=-\omega^2z$ をみたします。$z=u+iv$（$u,\ v$ は実数の関数）とすると $u''+iv''=-\omega^2u-i\,\omega^2v$ なので、実部と虚部をそれぞれ比べて
+      $u''=-\omega^2u$、$v''=-\omega^2v$。<b>実部 $\cos\omega t$ も虚部 $\sin\omega t$ も、それぞれ解</b>です。組み合わせると
+    </p>
+    <div class="eq-box">$$y=A\cos\omega t+B\sin\omega t$$</div>
+    <p>
+      6.5節の解が、もう一度出てきました。<b>円の上を回る点 $e^{i\omega t}$ の影（実部）が単振動</b>です。3.5節で見た「円運動の影が単振動」は、オイラーの公式の言いかえだったのです。
+    </p>
+    <p>
+      6.7節では、抵抗のあるばねで $\lambda=-p\pm iq$ という複素数が出てきます。そのときは
+      $e^{(-p+iq)t}=e^{-pt}e^{iqt}$ $=e^{-pt}(\cos qt+i\sin qt)$ と分けて、「小さくなりながら回る」と読みます。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜単振動と $e^{i\omega t}$</div>
+      <p class="key-lead key-big">$e^{\lambda t}$ を入れると $\lambda=\pm i\omega$。実部と虚部が $\cos\omega t,\ \sin\omega t$</p>
+      $$\begin{aligned}&y''=-\omega^2y,\quad y=e^{\lambda t}\\[4pt]&\Longrightarrow\quad\lambda=\pm i\omega\\[4pt]&\Longrightarrow\quad y=A\cos\omega t+B\sin\omega t\end{aligned}$$
+      <ul>
+        <li>$e^{i\omega t}=\cos\omega t+i\sin\omega t$ は円を回る点。その影（実部）が単振動</li>
+        <li>方程式の係数が実数なら、複素数の解の実部と虚部はどちらも解</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">複素数はどこで使われている？</div>
+      <ul>
+        <li><b>交流回路</b>：家庭の電気は 1 秒に 50 回（または 60 回）向きが変わる。電圧や電流を $e^{i\omega t}$ で表すと、微分が「$i\omega$ をかける」だけになり、回路の計算がかけ算・割り算になる。</li>
+        <li><b>音声・画像の処理</b>：音をいろいろな高さの波 $e^{i\omega t}$ に分ける（フーリエ変換）。スマホの音声圧縮や雑音の除去に使われる。</li>
+        <li><b>画像やゲームの回転</b>：平面の回転は、複素数 $e^{i\theta}$ をかけるだけで計算できる。</li>
+      </ul>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>複素数</th><td>$i^2=-1$。$a+bi$ を平面の点 $(a,\ b)$ で表す</td></tr>
+        <tr><th>かけ算</th><td>$i$ をかけると 90° 回転。長さはかけ算、角度は足し算</td></tr>
+        <tr><th>オイラーの公式</th><td>$e^{i\theta}=\cos\theta+i\sin\theta$（$z'=iz,\ z(0)=1$ の解・テイラー展開）。$e^{i\pi}+1=0$</td></tr>
+        <tr><th>加法定理</th><td>$e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$ の実部と虚部。$\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$</td></tr>
+        <tr><th>単振動</th><td>$y''=-\omega^2y$ に $e^{\lambda t}$ を入れると $\lambda=\pm i\omega$。実部と虚部が $\cos\omega t,\ \sin\omega t$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(6)</span>チャレンジ：回転させろ</h2>
+
+    <p>
+      青い点 $z$ に複素数 $w$ をかけて、赤い目標の点に移しましょう。$w$ は長さ $|w|$ と角度（偏角）で決めます。「長さはかけ算、角度は足し算」を使って、必要な $w$ を計算してから合わせるのがおすすめです。
+      目標との距離が $0.12$ 以内なら成功。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-rot">
+      <div class="widget-head">回転させろ <span class="game-total" data-r="total"></span><span class="hint">$|w|$ と角度を決めて「かける」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="複素数平面の点 z と目標の点"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <ol class="quiz">
+      <li>$z=1+2i$、$w=3-i$ について答えよ。<br>
+        (1) $z+w$ と $zw$ を求めよ。　(2) $iz$ を求め、$z$ と $iz$ を複素数平面にかいて 90° 回っていることを確かめよ。</li>
+      <li>$z=1+\sqrt3\,i$ について答えよ。<br>
+        (1) 絶対値 $|z|$ と偏角を求めよ。　(2) 「長さはかけ算、角度は足し算」を使って、$z^2$ と $z^3$ を求めよ。</li>
+      <li>オイラーの公式について答えよ。<br>
+        (1) $e^{i\pi/2}$、$e^{i\pi/3}$、$e^{2\pi i}$ を $a+bi$ の形で表せ。　(2) $(e^{i\theta})^2=e^{2i\theta}$ の両辺をオイラーの公式で書き、$\cos2\theta$ と $\sin2\theta$ の公式（2倍角の公式）を導け。</li>
+      <li>微分方程式 $y''=-9y$ について答えよ。<br>
+        (1) $y=e^{\lambda t}$ を代入して、$\lambda$ を求めよ。　(2) $e^{3it}$ の実部と虚部を書き、それぞれが解であることを確かめて、一般解を書け。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $z+w=4+i$<br>
+          $zw=3-i+6i-2i^2$ $=3+5i+2$ $=5+5i$<br>
+          (2) $iz=i+2i^2=-2+i$。点 $(1,\ 2)$ が点 $(-2,\ 1)$ に移る（下の図）。2つの矢印の内積は $1\cdot(-2)+2\cdot1=0$ で直角、長さはどちらも $\sqrt5$。
+          <div class="stage quiz-fig"><canvas data-q="1" aria-label="z=1+2i と iz=-2+i の矢印"></canvas></div></li>
+        <li>(1) $|z|=\sqrt{1+3}=2$。$\cos\alpha=\dfrac12$、$\sin\alpha=\dfrac{\sqrt3}2$ より偏角は $\dfrac\pi3$（60°）。<br>
+          (2) $z^2$：長さ $2^2=4$、角度 $\dfrac{2\pi}3$（120°）。<br>
+          $z^2=4\left(\cos\dfrac{2\pi}3+i\sin\dfrac{2\pi}3\right)$ $=-2+2\sqrt3\,i$<br>
+          確かめ：$(1+\sqrt3i)^2=1+2\sqrt3i+3i^2$ $=-2+2\sqrt3\,i$<br>
+          $z^3$：長さ $8$、角度 $\pi$（180°）なので $z^3=-8$</li>
+        <li>(1) $e^{i\pi/2}=\cos\dfrac\pi2+i\sin\dfrac\pi2=i$<br>
+          $e^{i\pi/3}=\dfrac12+\dfrac{\sqrt3}2i$<br>
+          $e^{2\pi i}=\cos2\pi+i\sin2\pi=1$（1周して戻る）<br>
+          (2) 左辺 $(\cos\theta+i\sin\theta)^2$ $=\cos^2\theta-\sin^2\theta+2i\sin\theta\cos\theta$<br>
+          右辺 $e^{2i\theta}=\cos2\theta+i\sin2\theta$<br>
+          実部と虚部を比べて $\cos2\theta=\cos^2\theta-\sin^2\theta$、$\sin2\theta=2\sin\theta\cos\theta$</li>
+        <li>(1) $\lambda^2e^{\lambda t}=-9e^{\lambda t}$ より $\lambda^2=-9$、$\lambda=\pm3i$<br>
+          (2) $e^{3it}=\cos3t+i\sin3t$。実部 $\cos3t$、虚部 $\sin3t$。<br>
+          $(\cos3t)''=-9\cos3t$、$(\sin3t)''=-9\sin3t$ なので、どちらも解。<br>
+          一般解 $y=A\cos3t+B\sin3t$</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-5.html"><span class="dir">← 前の節</span><span class="nm">6.5 ばねと単振動</span></a>
+    <a class="next" href="6-7.html"><span class="dir">次の節 →</span><span class="nm">6.7 減衰振動</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-6.js?v=202612161000"></script>
+</body>
+</html>

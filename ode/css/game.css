@@ -1,0 +1,7 @@
+/* 第6章 ミニゲーム「軌道の宇宙」だけのスタイル（地図の部品。ピン・カード・バッジは chapter.css の isl-*） */
+.sp-sky { fill: color-mix(in srgb, var(--primary) 16%, var(--plot-bg)); }
+.sp-dust circle { fill: var(--amber); opacity: .7; }
+.sp-sun { fill: var(--amber); opacity: .85; }
+.sp-orbit { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 5; opacity: .55; }
+.sp-goal { fill: color-mix(in srgb, var(--teal) 55%, var(--plot-bg)); stroke: var(--teal); stroke-width: 2; }
+.sp-probe path { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }

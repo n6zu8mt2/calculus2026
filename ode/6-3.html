@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.3 y'=ky+g(x)（1階線形微分方程式） | 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式 6.3節：y'=ky+g(x) の解き方（e^{-kx} をかけて積分する）・一般解＝特殊解＋Ce^{kx}・点滴・終端速度・RC 回路・積立">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-3.css?v=202612161000">
+</head>
+<body class="chapter ch1 calm">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html" class="active" aria-current="page"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero">
+    <div class="chap-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 54 H60 M8 58 V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M8 22 H58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" opacity=".6"/><path d="M8 50 C 18 30, 30 24, 58 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 8 C 18 18, 30 21, 58 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg></div>
+    <div>
+      <div class="eyebrow">第6章 微分方程式 ／ 6.3節</div>
+      <h1><span class="chap-no">6.3</span>$y'=ky+g(x)$：外からの出入りがある変化（1階線形微分方程式）</h1>
+    </div>
+  </header>
+
+  <div class="goal">
+    <div class="goal-ttl">この節のゴール</div>
+    <ol>
+      <li>$y'=ky+g(x)$、さらに一般の $y'=p(x)\,y+q(x)$ を、積分因子（$e^{-kx}$、$e^{-P(x)}$）をかけて積分する方法で解ける。</li>
+      <li>一般解が「特殊解 ＋ $Ce^{kx}$」の形になる理由を説明できる。</li>
+      <li>点滴・落下の終端速度・RC 回路・積立預金を式で表し、落ち着く値や時間を求められる。</li>
+    </ol>
+    <div class="goal-meta">図 4つ ・ チャレンジ 5ステージ ・ 確認問題 5問</div>
+  </div>
+
+  <p class="prereq">この節で使うこと：<a href="6-2.html">6.2節</a>の $y'=ky$ の解と補足の「$e^{-kt}$ をかける」工夫、<a href="6-1.html">6.1節</a>の 一般解と初期条件、<a href="../diff/4-4.html">4.4節</a>の 積の微分、<a href="../integral/5-4.html">5.4節</a>の 置換積分、<a href="../integral/5-5.html">5.5節</a>の 部分積分</p>
+
+  <section class="sec first" id="main">
+
+    <p>
+      6.2節の $y'=ky$ は、「変化の速さが今の量だけで決まる」ルールでした。けれども、実際には<b>外から入ってくる分・出ていく分</b>があることがよくあります。
+    </p>
+    <ul>
+      <li><b>点滴</b>：薬は体から量に比例して出ていく（$-ky$）が、点滴で1時間に一定量 $c$ ずつ入ってくる → $y'=-ky+c$</li>
+      <li><b>積立預金</b>：お金は利息で増える（$0.05y$）うえに、毎年 12 万円ずつ積み立てる → $y'=0.05y+12$</li>
+      <li><b>6.2節の冷却</b>：$y'=-k(y-a)$ も、展開すると $y'=-ky+ka$ で同じ形</li>
+    </ul>
+    <p>
+      どれも「$y'=ky$ に、$y$ を含まない項が足された形」です。この節では、これを一般に
+    </p>
+    <div class="eq-box eq-hero">$$y'=\teal{k}\,y+\violet{g(x)}$$</div>
+    <p>
+      と書いて解きます（$\teal{k}$ は定数、$\violet{g(x)}$ は $x$ の関数）。$y$ と $y'$ について1次式なので、<b>1階線形微分方程式</b>といいます。$\violet{g(x)}$ が「外からの出入り」です。
+      (1)〜(3) は一般の話なので 6.1節の約束どおり $y=y(x)$ と書き、(4) の応用では横軸を時間 $t$ にします。(3) では、係数 $k$ も $x$ の関数になった $y'=p(x)\,y+q(x)$ を解きます。
+    </p>
+
+    <h2 class="h-sub"><span class="tag">(1)</span>解き方：$e^{-kx}$ をかけて積分する</h2>
+
+    <p>
+      6.2節の補足では、$y'=ky$ の解 $y$ に $e^{-kx}$ をかけると、積の微分で
+    </p>
+    <div class="eq-box">$$\begin{aligned}\left(y\,e^{-kx}\right)'&=y'e^{-kx}+y\cdot(-k)e^{-kx}\\&=(y'-ky)\,e^{-kx}\end{aligned}$$</div>
+    <p>
+      となることを使いました。$y'=ky+g(x)$ なら $y'-ky=\violet{g(x)}$ なので、
+    </p>
+    <div class="eq-box">$$\left(y\,e^{-kx}\right)'=\violet{g(x)}\,e^{-kx}$$</div>
+    <p>
+      です。右辺には $y$ が入っていません。6.1節で見たように、右辺に $y$ がなければ<b>積分するだけ</b>です。
+    </p>
+    <div class="eq-box">$$\begin{aligned}y\,e^{-kx}&=\int g(x)\,e^{-kx}\,dx+C\\y&=e^{kx}\left(\int g(x)\,e^{-kx}\,dx+C\right)\end{aligned}$$</div>
+
+    <h3 class="h-mini ex">例1：$y'=-2y+6$、$y(0)=1$</h3>
+    <p>$k=-2$ なので、両辺に $e^{2x}$ をかけます（$e^{-kx}=e^{2x}$）。</p>
+    <div class="eq-box">$$\begin{aligned}\left(y\,e^{2x}\right)'&=6e^{2x}\\y\,e^{2x}&=3e^{2x}+C\\y&=3+Ce^{-2x}\end{aligned}$$</div>
+    <p>
+      $y(0)=3+C=1$ より $C=-2$、解は $y=3-2e^{-2x}$ です。
+      確かめ：左辺 $y'=4e^{-2x}$、右辺 $-2y+6=-6+4e^{-2x}+6=4e^{-2x}$ で等しく、$y(0)=1$ です。
+    </p>
+
+    <h3 class="h-mini ex">例2：$y'=y+x$</h3>
+    <p>$k=1$ なので、両辺に $e^{-x}$ をかけます。$\left(y\,e^{-x}\right)'=x\,e^{-x}$ の右辺は、部分積分（5.5節）で</p>
+    <div class="eq-box">$$\begin{aligned}\int x\,e^{-x}\,dx&=-x\,e^{-x}-\int\left(-e^{-x}\right)dx\\&=-x\,e^{-x}-e^{-x}\\&=-(x+1)\,e^{-x}\end{aligned}$$</div>
+    <p>
+      よって $y\,e^{-x}=-(x+1)e^{-x}+C$、$y=-(x+1)+Ce^{x}$ です。
+      確かめ：左辺 $y'=-1+Ce^{x}$、右辺 $y+x=-x-1+Ce^{x}+x=-1+Ce^{x}$ で等しくなります。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜$y'=ky+g(x)$ の解き方</div>
+      <p class="key-lead key-big">両辺に $e^{-kx}$ をかけると、左辺が $\left(y\,e^{-kx}\right)'$ になるので、積分すればよい</p>
+      $$\begin{aligned}&y'-ky=g(x)\\[4pt]&\Longrightarrow\quad\left(y\,e^{-kx}\right)'=g(x)\,e^{-kx}\\[4pt]&\Longrightarrow\quad y=e^{kx}\left(\int g(x)\,e^{-kx}\,dx+C\right)\end{aligned}$$
+      <ul>
+        <li>$e^{-kx}$ は、$y'$ の項と $-ky$ の項を「積の微分」1つにまとめるためのかけ算（6.2節の補足と同じ工夫）</li>
+        <li>$C$ は任意の定数。初期条件で決める。最後に代入して確かめる</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(2)</span>一般解は「特殊解 ＋ $Ce^{kx}$」</h2>
+
+    <p>
+      例1の一般解は $y=3+Ce^{-2x}$、例2は $y=-(x+1)+Ce^{x}$ でした。どちらも
+    </p>
+    <div class="eq-box">$$y=\underbrace{\blue{y_p(x)}}_{\text{特殊解（解の1つ）}}+\underbrace{Ce^{kx}}_{y'=ky\ \text{の一般解}}$$</div>
+    <p>
+      の形です。$C=0$ としたもの $\blue{y_p}$ を<b>特殊解</b>といいます（$y_p$ の $p$ は、特殊解の英語 particular solution の頭文字です。(3) の係数 $p(x)$ とは関係ありません）。例1なら $y_p=3$、例2なら $y_p=-(x+1)$ です。
+      こうなる理由は、2つの解 $y$ と $y_p$ の差 $w=y-y_p$ を考えるとわかります。
+    </p>
+    <div class="eq-box">$$\begin{aligned}w'&=y'-y_p'\\&=\bigl(ky+g(x)\bigr)-\bigl(ky_p+g(x)\bigr)\\&=k\,(y-y_p)=k\,w\end{aligned}$$</div>
+    <p>
+      外からの出入り $g(x)$ が引き算で消え、$w$ は $y'=ky$ と同じ式をみたします。6.2節より $w=Ce^{kx}$、つまり $y=y_p+Ce^{kx}$ です。
+      この「一般解 ＝ 特殊解1つ ＋ 右辺を $0$ にした式の一般解」という形は、6.8節の強制振動でもう一度使います。
+    </p>
+    <p>
+      $\teal{k}\lt0$ のときは $Ce^{kx}\to0$ なので、<b>どんな初期条件から出発しても、解は特殊解 $y_p$ に近づいていきます</b>（はじめの値の影響は、指数関数的に消えていく）。
+      $\teal{k}\gt0$ なら逆に、特殊解から離れていきます。下の図で確かめましょう。
+    </p>
+
+    <div class="widget ode-wide" id="w-family">
+      <div class="widget-head">一般解 ＝ 特殊解 ＋ $Ce^{kx}$ <span class="hint">式を選ぶ／赤い点（初期条件）を上下に動かす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><span class="lbl-sm">式</span><div class="chips" data-r="eqs"></div></div></div>
+      <div class="stage"><canvas aria-label="一般解の曲線の仲間と、特殊解（点線）"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">一般解</span><span class="tex" data-r="gen"></span></div>
+          <div class="row"><span class="k">初期条件</span><span class="tex" data-r="init"></span></div>
+          <div class="row"><span class="k">選ばれた解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      $y'=-y+2\cos x$ では、特殊解 $y_p=\sin x+\cos x$ が揺れ続け、どの解もやがてその揺れにそろいます。
+      外から揺らし続けると、はじめの状態によらず、外からの揺れと同じリズムで揺れる。6.8節の強制振動の予告です。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜一般解 ＝ 特殊解 ＋ $Ce^{kx}$</div>
+      <p class="key-lead key-big">$y'=ky+g(x)$ の一般解は、解の1つ $y_p$ に、$y'=ky$ の一般解 $Ce^{kx}$ を足したもの</p>
+      $$y=y_p(x)+Ce^{kx}$$
+      <ul>
+        <li>理由：2つの解の差 $w=y-y_p$ は $w'=kw$ をみたす（$g(x)$ が消える）</li>
+        <li>$k\lt0$ なら $Ce^{kx}\to0$ で、どの解も $y_p$ に近づく。$g$ が定数 $b$ なら $y_p=-\dfrac bk$（$y'=0$ となる値）</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(3)</span>係数が $x$ の関数のとき：$y'=p(x)\,y+q(x)$</h2>
+
+    <p>
+      ここまでは $y$ の係数が定数 $k$ でした。係数も $x$ によって変わる
+    </p>
+    <div class="eq-box eq-hero">$$y'=\teal{p(x)}\,y+\violet{q(x)}$$</div>
+    <p>
+      も、同じ考え方で解けます。これが<b>1階線形微分方程式</b>の一般の形です（$p(x)=k$、$q(x)=g(x)$ なら (1) の式）。
+      $e^{-kx}$ の代わりに、$P'(x)=p(x)$ となる関数 $P(x)$（$p(x)$ の不定積分の1つ）を使って $e^{-P(x)}$ をかけます。
+      合成関数の微分（4.4節）で $\left(e^{-P(x)}\right)'$ $=-P'(x)\,e^{-P(x)}$ $=-p(x)\,e^{-P(x)}$ なので、
+    </p>
+    <div class="eq-box">$$\begin{aligned}\left(y\,e^{-P(x)}\right)'&=y'e^{-P(x)}-p(x)\,y\,e^{-P(x)}\\&=\bigl(y'-p(x)\,y\bigr)\,e^{-P(x)}\\&=\violet{q(x)}\,e^{-P(x)}\end{aligned}$$</div>
+    <p>
+      となり、(1) と同じく右辺に $y$ がありません。両辺を積分して
+    </p>
+    <div class="eq-box eq-tight">$$\begin{aligned}y\,e^{-P(x)}&=\int q(x)e^{-P(x)}dx+C\\y&=e^{P(x)}\left(\int q(x)e^{-P(x)}dx+C\right)\end{aligned}$$</div>
+    <p>
+      かける $e^{-P(x)}$ を<b>積分因子</b>といいます。$p(x)=k$ なら $P(x)=kx$ で、(1) の $e^{-kx}$ に戻ります。
+      教科書によっては $y'+p(x)\,y=q(x)$ と書き、$e^{P(x)}$ をかけます（$p$ の符号の付け方が違うだけで、同じ方法です）。
+    </p>
+
+    <h3 class="h-mini ex">例3：$y'=2xy+x$</h3>
+    <p>$p(x)=2x$ なので $P(x)=x^2$。両辺に $e^{-x^2}$ をかけます。</p>
+    <div class="eq-box">$$\left(y\,e^{-x^2}\right)'=x\,e^{-x^2}$$</div>
+    <p>右辺の積分は、$u=-x^2$ とおく置換積分（5.4節）で $\displaystyle\int x\,e^{-x^2}dx=-\frac12e^{-x^2}+C$ なので</p>
+    <div class="eq-box">$$\begin{aligned}y\,e^{-x^2}&=-\frac12e^{-x^2}+C\\y&=-\frac12+Ce^{x^2}\end{aligned}$$</div>
+    <p>
+      確かめ：左辺 $y'=2Cxe^{x^2}$、右辺 $2xy+x$ $=-x+2Cxe^{x^2}+x$ $=2Cxe^{x^2}$ で等しくなります。
+    </p>
+
+    <h3 class="h-mini ex">例4：$y'=-\dfrac yx+1$（$x\gt0$）</h3>
+    <p>
+      $p(x)=-\dfrac1x$ なので $P(x)=-\log x$、$e^{-P(x)}=e^{\log x}=x$ です。両辺に $x$ をかけると
+    </p>
+    <div class="eq-box">$$\begin{aligned}(x\,y)'&=x\\x\,y&=\frac{x^2}2+C\\y&=\frac x2+\frac Cx\end{aligned}$$</div>
+    <p>
+      確かめ：左辺 $y'=\dfrac12-\dfrac C{x^2}$、右辺 $-\dfrac yx+1$ $=-\dfrac12-\dfrac C{x^2}+1$ $=\dfrac12-\dfrac C{x^2}$ で等しくなります。
+      $(xy)'=y+xy'$ なので、もとの式に $x$ をかけた $xy'+y=x$ の左辺が、ちょうど積の微分になっていたのです。
+    </p>
+
+    <div class="key"><div class="key-ttl">覚える｜1階線形微分方程式 $y'=p(x)\,y+q(x)$ の解き方</div>
+      <p class="key-lead key-big">$P'(x)=p(x)$ となる $P(x)$ をとり、両辺に積分因子 $e^{-P(x)}$ をかけて積分する</p>
+      $$\begin{aligned}&\left(y\,e^{-P(x)}\right)'=q(x)\,e^{-P(x)}\\[4pt]&\Longrightarrow\quad y=e^{P(x)}\left(\int q(x)\,e^{-P(x)}\,dx+C\right)\end{aligned}$$
+      <ul>
+        <li>$p(x)=k$（定数）なら $P(x)=kx$ で、$e^{-kx}$ をかける (1) の方法と同じ</li>
+        <li>$y'+p(x)\,y=q(x)$ と書く教科書では、積分因子は $e^{P(x)}$</li>
+      </ul>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(4)</span>応用：一定の値に落ち着く変化</h2>
+
+    <p>
+      ここからは時間の変化なので $y=y(t)$ と書きます。外からの出入りが一定 $b$ の場合 $y'=-ky+b$（$k\gt0$）を考えます。
+      $y'=0$ となる値 $y=\dfrac bk$ が特殊解で、一般解は
+    </p>
+    <div class="eq-box">$$y=\frac bk+\left(y_0-\frac bk\right)e^{-kt}$$</div>
+    <p>
+      です。$t$ が大きくなると $y\to\dfrac bk$。この落ち着く値を<b>定常状態</b>（入る量と出る量がつりあった状態）といいます。
+      差 $y-\dfrac bk$ は 6.2節の冷却と同じく、半減期 $\dfrac{\log2}{k}$ ごとに半分になります。
+    </p>
+    <ul>
+      <li><b>点滴</b>：薬の量 $y$ (mg) が $y'=c-ky$。1時間に $c=20$ mg 入れ、薬の半減期が 4 時間（$k=\frac{\log2}4\approx0.173$）なら、定常状態は $\frac ck\approx115$ mg。
+        定常状態の 90% に届くのは $e^{-kt}=0.1$ より $t=\frac{\log10}{k}\approx13.3$ 時間後（半減期の約 3.3 倍）。</li>
+      <li><b>落下の終端速度</b>：空気抵抗が速さに比例するとき、落ちる速さ $v$ (m/秒、下向きを正) は $v'=10-kv$。$v(0)=0$ なら $v=\frac{10}{k}\left(1-e^{-kt}\right)$。
+        $k=0.5$ なら終端速度は $20$ m/秒で、その 95% に届くのは $t=\frac{\log20}{0.5}\approx6.0$ 秒後。ボールが実際に落ちるようすは、6.4節(3) のアニメーションで比べられます。</li>
+      <li><b>RC 回路の充電</b>：電池の電圧 $E$、抵抗 $R$、コンデンサー $C$ のとき、コンデンサーの電圧 $V$ は $V'=\frac{1}{RC}(E-V)$、$V(0)=0$ なら $V=E\left(1-e^{-t/RC}\right)$。
+        時間 $RC$（時定数）で $1-e^{-1}\approx63\%$、$5RC$ で約 $99\%$ まで充電されます。カメラのフラッシュの充電がこれです。</li>
+    </ul>
+
+    <p>
+      点滴のようすを絵で見てみましょう。上の袋から入るしずくの数（$\violet{c}$）は一定ですが、体から出ていくしずくの数（$ky$）は、体の中の薬の量 $y$ に比例します。
+      はじめは入るほうが多いので $y$ が増え、$y$ が増えると出るほうも増えて、やがて<b>入る数と出る数が同じ</b>になります。そこが定常状態です。
+    </p>
+
+    <div class="widget ode-wide" id="w-drip-anim">
+      <div class="widget-head">点滴のイメージ $y'=\violet{c}-ky$ <span class="hint">$\violet{c}$・$\red{y_0}$ を決めて ▶</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><button class="btn primary" type="button" data-r="play">▶ スタート</button><button class="btn" type="button" data-r="reset">はじめから</button></div></div>
+      <div class="ode-duo">
+        <div class="stage"><canvas class="pic" aria-label="点滴の袋から入り、体から出ていく薬のしずく"></canvas></div>
+        <div class="stage"><canvas class="graph" aria-label="体の中の薬の量のグラフ"></canvas></div>
+      </div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">いま</span><span class="tex" data-r="now"></span></div>
+          <div class="row"><span class="k">入る・出る</span><span class="tex" data-r="io"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget ode-wide" id="w-apps">
+      <div class="widget-head">一定の値に落ち着く $y'=-ky+b$ <span class="hint">例を選ぶ／スライダーを動かす</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="btn-row"><span class="lbl-sm">例</span><div class="chips" data-r="ex"></div></div></div>
+      <div class="stage"><canvas aria-label="定常状態に近づくグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">微分方程式</span><span class="tex" data-r="eq"></span></div>
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">定常状態</span><span class="tex" data-r="steady"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h-mini">増えながら積み立てる：$k\gt0$ の場合</h3>
+    <p>
+      年 5% の連続複利で、毎年 12 万円ずつ（少しずつ連続的に）積み立てると、金額 $y$（万円）は $y'=0.05y+12$ です。
+      両辺に $e^{-0.05t}$ をかけて $\left(ye^{-0.05t}\right)'=12e^{-0.05t}$、積分して $ye^{-0.05t}=-240e^{-0.05t}+C$。$y(0)=0$ なら $C=240$ で
+    </p>
+    <div class="eq-box">$$y=240\left(e^{0.05t}-1\right)$$</div>
+    <p>
+      20 年後は $240(e-1)\approx412$ 万円で、積み立てた合計 240 万円の約 1.7 倍です。$k\gt0$ なので、特殊解 $y_p=-240$ からどんどん離れて増えていきます。
+    </p>
+
+    <div class="widget ode-wide" id="w-saving">
+      <div class="widget-head">利息と積立 $y'=ry+a$ <span class="hint">年利 $\teal{r}$ と積立 $\violet{a}$ を変える</span></div>
+      <div class="stage"><canvas aria-label="積立預金の金額のグラフ"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">解</span><span class="tex big" data-r="sol"></span></div>
+          <div class="row"><span class="k">30年後</span><span class="tex" data-r="end"></span></div>
+          <div class="row"><span class="k">見方</span><span class="note-txt" data-r="how"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key"><div class="key-ttl">覚える｜一定の値に落ち着く変化 $y'=-ky+b$</div>
+      <p class="key-lead key-big">入る量と出る量がつりあう値 $\dfrac bk$（定常状態）に、指数関数的に近づく</p>
+      $$\begin{aligned}&y'=-ky+b\quad(k\gt0)\\[4pt]&\Longrightarrow\quad y=\frac bk+\left(y_0-\frac bk\right)e^{-kt}\end{aligned}$$
+      <ul>
+        <li>定常状態は $y'=0$ とおいて $y=\dfrac bk$。差は半減期 $\dfrac{\log2}k$ ごとに半分（90% に届くのは $\dfrac{\log10}{k}$ 後）</li>
+        <li>例：点滴 $y'=c-ky$、終端速度 $v'=10-kv$、RC 回路 $V'=\dfrac1{RC}(E-V)$、冷却 $y'=-k(y-a)$</li>
+      </ul>
+    </div>
+
+    <div class="callout point">
+      <div class="ttl">小話：「定数変化法」という見方</div>
+      <p>
+        教科書によっては、同じ解き方を「定数変化法」とよびます。$y'=ky$ の一般解 $Ce^{kx}$ の定数 $C$ を、$x$ の関数 $C(x)$ に変えて $y=C(x)e^{kx}$ とおき、代入すると $C'(x)e^{kx}=g(x)$、つまり $C'(x)=g(x)e^{-kx}$ です。
+        これを積分すると、この節の式とまったく同じになります。$C(x)=y\,e^{-kx}$ なので、「$e^{-kx}$ をかける」のと同じことをしているのです。
+      </p>
+    </div>
+
+    <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>1階線形</th><td>$y'=ky+g(x)$。$g(x)$ は外からの出入り</td></tr>
+        <tr><th>解き方</th><td>$e^{-kx}$ をかけて $\left(ye^{-kx}\right)'=g(x)e^{-kx}$、積分して $y=e^{kx}\left(\displaystyle\int g(x)e^{-kx}dx+C\right)$</td></tr>
+        <tr><th>係数が関数</th><td>$y'=p(x)\,y+q(x)$ は、$P'=p$ として積分因子 $e^{-P(x)}$ をかけ、$y=e^{P(x)}\left(\displaystyle\int q(x)e^{-P(x)}dx+C\right)$</td></tr>
+        <tr><th>一般解の形</th><td>特殊解 $y_p$ ＋ $Ce^{kx}$。$k\lt0$ ならどの解も $y_p$ に近づく</td></tr>
+        <tr><th>定常状態</th><td>$y'=-ky+b$ は $y\to\dfrac bk$。例：点滴・終端速度・RC 回路・冷却</td></tr>
+        <tr><th>記号</th><td>一般論は $y=y(x)$、時間の変化（応用）は $y=y(t)$</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <h2 class="h-sub"><span class="tag">(5)</span>チャレンジ：点滴の量をねらえ</h2>
+
+    <p>
+      薬の量 $y$ (mg) は $y'=c-ky$（$k=\dfrac{\log2}{\text{半減期}}$）にしたがいます。1時間に入れる量 $\violet{c}$（ステージ5でははじめに入れる量 $\red{y_0}$ も）を決めて「投与する」を押し、指定の時刻の薬の量を目標の帯（±3%）に入れましょう。
+      グラフを見ながら合わせることもできますが、まず式で $c$ を計算してみてください。1回目で成功なら★3、2回目なら★2、3回目なら★1。
+    </p>
+    <div class="widget ode-wide" id="w-game-drip">
+      <div class="widget-head">点滴の量をねらえ <span class="game-total" data-r="total"></span><span class="hint">$\violet{c}$ を決めて「投与する」</span></div>
+      <div class="panel" style="padding-bottom:0"><div class="chips" data-r="stages"></div></div>
+      <div class="mission" data-r="mission"></div>
+      <div class="stage"><canvas aria-label="薬の量のグラフと目標の帯"></canvas></div>
+      <div class="panel two">
+        <div class="controls"></div>
+        <div class="readout">
+          <div class="row"><span class="k">残りの回数</span><span class="throws" data-r="throws"></span></div>
+          <div class="row"><span class="k">結果</span><span class="result" data-r="result"></span></div>
+          <div class="row"><span class="k">ヒント</span><span class="game-hint" data-r="hint"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sec" id="check">
+    <h2 class="h-sub"><span class="tag">確認</span>確認問題</h2>
+    <p class="note-txt">$C$ は任意の定数。数値は電卓を使ってよい（$e^{-1}\approx0.368$、$e^{0.2}\approx1.221$、$\log10\approx2.303$）。</p>
+    <ol class="quiz">
+      <li>微分方程式 $y'=-3y+6$ について答えよ。<br>
+        (1) 両辺に $e^{3x}$ をかけて一般解を求めよ。　(2) $y(0)=0$ をみたす解を求め、代入して確かめよ。　(3) $x\to\infty$ のとき $y$ はどんな値に近づくか。</li>
+      <li>微分方程式 $y'=y+x$、初期条件 $y(0)=0$ の解を求めよ（$\displaystyle\int xe^{-x}dx=-(x+1)e^{-x}+C$ を使ってよい）。</li>
+      <li>微分方程式 $y'=-2xy+2x$、初期条件 $y(0)=3$ の解を、積分因子 $e^{x^2}$ をかけて求めよ。</li>
+      <li>電圧 $5$ V の電池で、時定数 $RC=2$ 秒の回路のコンデンサーを充電する。電圧 $V$ (V) は $V'=\dfrac12(5-V)$、$V(0)=0$ にしたがう。<br>
+        (1) $V$ を $t$ の式で表せ。　(2) $t=2$ 秒のときの電圧を求めよ。　(3) $4.5$ V になるのは何秒後か。</li>
+      <li>年 2% の連続複利で、毎年 10 万円ずつ連続的に積み立てる。金額 $y$（万円）は $y'=0.02y+10$、$y(0)=0$ にしたがう。<br>
+        (1) $y$ を $t$ の式で表せ。　(2) 10 年後の金額を求め、積み立てた合計と比べよ。</li>
+    </ol>
+    <details class="think">
+      <summary>答え（クリックで表示）</summary>
+      <ol class="quiz-ans">
+        <li>(1) $y'+3y=6$ の両辺に $e^{3x}$ をかけると、左辺は $\left(ye^{3x}\right)'$。<br>
+          $\left(ye^{3x}\right)'=6e^{3x}$ を積分して $ye^{3x}=2e^{3x}+C$、$y=2+Ce^{-3x}$<br>
+          (2) $y(0)=2+C=0$ より $C=-2$、$y=2-2e^{-3x}$。<br>
+          確かめ：左辺 $y'=6e^{-3x}$、右辺 $-3y+6$ $=-6+6e^{-3x}+6$ $=6e^{-3x}$ で等しい。$y(0)=0$。<br>
+          (3) $e^{-3x}\to0$ なので $y\to2$（$y'=0$ となる値 $-3y+6=0$ と同じ）</li>
+        <li>両辺に $e^{-x}$ をかけて $\left(ye^{-x}\right)'=xe^{-x}$。<br>
+          積分して $ye^{-x}=-(x+1)e^{-x}+C$、$y=-(x+1)+Ce^{x}$。<br>
+          $y(0)=-1+C=0$ より $C=1$、$y=e^{x}-x-1$<br>
+          確かめ：左辺 $y'=e^x-1$、右辺 $y+x$ $=e^x-x-1+x$ $=e^x-1$ で等しい。</li>
+        <li>$p(x)=-2x$ なので $P(x)=-x^2$、積分因子は $e^{-P(x)}=e^{x^2}$。<br>
+          $\left(ye^{x^2}\right)'=2xe^{x^2}$ を積分して（$u=x^2$ の置換積分）$ye^{x^2}=e^{x^2}+C$、$y=1+Ce^{-x^2}$。<br>
+          $y(0)=1+C=3$ より $C=2$、$y=1+2e^{-x^2}$<br>
+          確かめ：左辺 $y'=-4xe^{-x^2}$、右辺 $-2xy+2x$ $=-2x-4xe^{-x^2}+2x$ $=-4xe^{-x^2}$ で等しい。</li>
+        <li>(1) $V'=-\dfrac12V+\dfrac52$。定常状態は $V=5$ なので $V=5+(0-5)e^{-t/2}$ $=5\left(1-e^{-t/2}\right)$<br>
+          (2) $V(2)=5\left(1-e^{-1}\right)$ $\approx5\times0.632$ $=3.16$ V<br>
+          (3) $5\left(1-e^{-t/2}\right)=4.5$ より $e^{-t/2}=0.1$、$t=2\log10\approx4.61$ 秒後
+          <div class="stage quiz-fig"><canvas data-q="3" aria-label="V = 5(1 − e^(−t/2)) のグラフ"></canvas></div></li>
+        <li>(1) 両辺に $e^{-0.02t}$ をかけて $\left(ye^{-0.02t}\right)'=10e^{-0.02t}$。<br>
+          積分して $ye^{-0.02t}=-500e^{-0.02t}+C$、$y(0)=0$ より $C=500$。<br>
+          $y=500\left(e^{0.02t}-1\right)$<br>
+          (2) $y(10)=500\left(e^{0.2}-1\right)$ $\approx500\times0.221$ $=110.7$ 万円。積み立てた合計は 100 万円なので、利息で約 10.7 万円増えた。</li>
+      </ol>
+    </details>
+  </section>
+
+
+  <nav class="pager" aria-label="前後の節">
+    <a class="prev" href="6-2.html"><span class="dir">← 前の節</span><span class="nm">6.2 $y'=ky$：指数的な増加と減衰</span></a>
+    <a class="next" href="6-4.html"><span class="dir">次の節 →</span><span class="nm">6.4 変数分離形</span></a>
+  </nav>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 図はすべてブラウザ上で計算・描画しています</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+<script src="../assets/plot.js?v=202612161000"></script>
+<script src="../assets/game.js?v=202612161000"></script>
+<script src="../diff/js/diff-common.js?v=202612161000"></script>
+<script src="js/ode-common.js?v=202612161000"></script>
+<script src="js/6-3.js?v=202612161000"></script>
+</body>
+</html>

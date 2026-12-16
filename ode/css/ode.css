@@ -1,0 +1,38 @@
+/* 第6章 微分方程式 共通のスタイル */
+.stage.ode-sub { border-top: 1px solid var(--border); }
+table.ode-tab { font-variant-numeric: tabular-nums; }
+table.ode-tab th, table.ode-tab td { padding: 6px 10px; white-space: nowrap; }
+
+/* 第6章の色：速度 v・2つめの量（--violet の枠）をオレンジにする（第5章の F と同じ色）。 */
+:root { --violet: #e8590c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --violet: #ff922b; } }
+:root[data-theme="dark"] { --violet: #ff922b; }
+
+.widget.ode-fig { padding: 0; }
+.ode-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ode-duo > .stage + .stage { border-left: 1px solid var(--border); }
+@media (max-width: 560px) { .ode-duo { grid-template-columns: minmax(0, 1fr); } .ode-duo > .stage + .stage { border-left: 0; border-top: 1px solid var(--border); } }
+
+/* 読み出し欄の長い式は、狭い画面では1行まるごと使う */
+.ode-wide .panel.two { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  .ode-wide .readout .row { flex-wrap: wrap; row-gap: 2px; }
+  .ode-wide .readout .row > .tex { flex-basis: 100%; }
+}
+
+/* 目次の「準備中」の節 */
+.card.chap-card.soon { opacity: .5; cursor: default; }
+.card.chap-card.soon:hover { transform: none; box-shadow: none; }
+.chapnav .soon { opacity: .45; pointer-events: none; }
+
+/* 本文の「例1：…」の見出しを四角で囲む */
+.chapter .h-mini.ex {
+  display: inline-block; margin: 24px 0 6px; padding: 4px 12px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent); border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+/* 図のパラメータの意味の説明 */
+.param-legend { border-top: 1px solid var(--border); padding: 10px 14px 12px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.6; }
+.param-legend .pl-row { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 8px; align-items: start; }
+.param-legend .pl-sym { font-size: 120%; text-align: center; padding-top: 1px; }

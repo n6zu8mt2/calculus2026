@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覚えることのまとめ | 第6章 微分方程式 | 解析学 2026</title>
+<meta name="description" content="第6章 微分方程式の各節の「覚える」をまとめたページ（印刷用）">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../assets/mathjax.js?v=202612161000"></script>
+<link rel="stylesheet" href="../assets/style.css?v=202612161000">
+<link rel="stylesheet" href="../assets/chapter.css?v=202612161000">
+<link rel="stylesheet" href="css/ode.css?v=202612161000">
+<link rel="stylesheet" href="css/6-1.css?v=202612161000">
+</head>
+<body class="chapter calm keys-page">
+<header id="site-header" data-root="../" data-current="ode"></header>
+
+<div class="layout">
+  <nav class="toc chapnav" aria-label="第6章の節の一覧">
+    <div class="toc-title">第6章 微分方程式</div>
+    <a href="index.html"><span class="cn">≡</span><span class="ct">第6章の目次</span></a>
+    <a href="6-1.html"><span class="cn">6.1</span><span class="ct">微分方程式とは</span></a>
+    <a href="6-2.html"><span class="cn">6.2</span><span class="ct">$y'=ky$</span></a>
+    <a href="6-3.html"><span class="cn">6.3</span><span class="ct">$y'=ky+g(x)$</span></a>
+    <a href="6-4.html"><span class="cn">6.4</span><span class="ct">変数分離形</span></a>
+    <a href="6-5.html"><span class="cn">6.5</span><span class="ct">ばねと単振動</span></a>
+    <a href="6-6.html"><span class="cn">6.6</span><span class="ct">オイラーの公式</span></a>
+    <a href="6-7.html"><span class="cn">6.7</span><span class="ct">減衰振動</span></a>
+    <a href="6-8.html"><span class="cn">6.8</span><span class="ct">強制振動と共振</span></a>
+    <a href="6-9.html"><span class="cn">6.9</span><span class="ct">連立と相平面</span></a>
+    <a href="6-10.html"><span class="cn">6.10</span><span class="ct">数値解法</span></a>
+  </nav>
+
+<main>
+  <header class="chap-hero"><div><div class="eyebrow">第6章 微分方程式</div><h1>覚えることのまとめ</h1></div></header>
+  <p class="keys-intro">各節の「覚える｜この節のまとめ」を集めたページです。節の名前を押すとその節に移動します。<button class="btn small" type="button" onclick="window.print()">🖨 このページを印刷</button></p>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-1.html">6.1微分方程式とは：変化のルールから未来を予測する</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>微分方程式</th><td>わからない関数とその導関数の関係式。解は関数。例 $y''=10$、$y'=2y$</td></tr>
+        <tr><th>初期条件</th><td>はじめの値。微分方程式と初期条件で解が1つに決まる。例 $y''=-10$、$y(0)=y_0$、$y'(0)=v_0$ の解は $y=y_0+v_0t-5t^2$</td></tr>
+        <tr><th>確かめ方</th><td>代入して、すべての $x$ で両辺が等しいか。例 $y=e^{2x}$ は $y'=2y$ の解</td></tr>
+        <tr><th>記号</th><td>求める関数はいつも $y$。一般には $y=y(x)$、$y'=\dfrac{dy}{dx}$。時間の変化では横軸を時間 $t$ にして $y=y(t)$、$y'=\dfrac{dy}{dt}$</td></tr>
+        <tr><th>一般解</th><td>任意の定数を含む解の仲間。$y'=2y$ なら $y=Ce^{2x}$。1階は定数1つ、2階は2つ</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-2.html">6.2$y&#x27;=ky$：指数的な増加と減衰</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>$y'=ky$</th><td>変化の速さが今の量に比例。解は $y=y_0e^{kt}$。$k\gt0$ で増加、$k\lt0$ で減衰</td></tr>
+        <tr><th>確かめ方</th><td>$(y_0e^{kt})'=ky_0e^{kt}=ky$、$y(0)=y_0$</td></tr>
+        <tr><th>倍になる時間・半減期</th><td>$T=\dfrac{\log2}{|k|}$。$y_0$ によらず、$T$ ごとに2倍（半分）。半減期 $T$ なら $y=y_0\left(\dfrac12\right)^{t/T}$</td></tr>
+        <tr><th>年代測定</th><td>残りの割合 $p$ から $t=T\times\dfrac{\log(1/p)}{\log2}$（炭素14 は $T=5730$ 年）</td></tr>
+        <tr><th>冷却の法則</th><td>$y'=-k(y-a)$。差 $y-a$ が $y'=ky$ にしたがい、$y=a+(y_0-a)e^{-kt}$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-3.html">6.3$y&#x27;=ky+g(x)$：外からの出入りがある変化（1階線形微分方程式）</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>1階線形</th><td>$y'=ky+g(x)$。$g(x)$ は外からの出入り</td></tr>
+        <tr><th>解き方</th><td>$e^{-kx}$ をかけて $\left(ye^{-kx}\right)'=g(x)e^{-kx}$、積分して $y=e^{kx}\left(\displaystyle\int g(x)e^{-kx}dx+C\right)$</td></tr>
+        <tr><th>係数が関数</th><td>$y'=p(x)\,y+q(x)$ は、$P'=p$ として積分因子 $e^{-P(x)}$ をかけ、$y=e^{P(x)}\left(\displaystyle\int q(x)e^{-P(x)}dx+C\right)$</td></tr>
+        <tr><th>一般解の形</th><td>特殊解 $y_p$ ＋ $Ce^{kx}$。$k\lt0$ ならどの解も $y_p$ に近づく</td></tr>
+        <tr><th>定常状態</th><td>$y'=-ky+b$ は $y\to\dfrac bk$。例：点滴・終端速度・RC 回路・冷却</td></tr>
+        <tr><th>記号</th><td>一般論は $y=y(x)$、時間の変化（応用）は $y=y(t)$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-4.html">6.4変数分離形：$x$ と $y$ を左右に分けて積分する</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>変数分離形</th><td>$\dfrac{dy}{dx}=f(x)g(y)$ は $\displaystyle\int\frac{dy}{g(y)}=\int f(x)\,dx$。$g(y)=0$ の定数解に注意</td></tr>
+        <tr><th>ロジスティック</th><td>$y'=ry\left(1-\dfrac yK\right)$ の解は $y=\dfrac{K}{1+Ae^{-rt}}$（ただし $A=\dfrac{K-y_0}{y_0}$）。S字で上限 $K$、$y=\dfrac K2$ で最も速く増える</td></tr>
+        <tr><th>終端速度</th><td>$v'=10-kv^2$ の解は $v=\sqrt{\dfrac{10}{k}}\tanh\left(\sqrt{10k}\,t\right)$。終端速度 $\sqrt{\dfrac{10}{k}}$</td></tr>
+        <tr><th>カテナリー</th><td>$y'=\dfrac sa$ から $y''=\dfrac1a\sqrt{1+(y')^2}$、解は $y=a\cosh\dfrac xa+C$</td></tr>
+        <tr><th>記号</th><td>一般論は $y=y(x)$、時間の変化は $y=y(t)$、形の問題は $y=f(x)$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-5.html">6.5ばねと単振動：戻す力が距離に比例すると</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>運動方程式</th><td>$my''=-ky$、$\omega=\sqrt{\dfrac km}$ として $y''=-\omega^2y$（つりあいの位置を $y=0$）</td></tr>
+        <tr><th>解</th><td>$y=A\cos\omega t+B\sin\omega t$（ただし $A=y(0)$、$B=\dfrac{y'(0)}{\omega}$）。合成すると $r\sin(\omega t+\alpha)$</td></tr>
+        <tr><th>周期</th><td>$T=2\pi\sqrt{\dfrac mk}$。振幅によらない</td></tr>
+        <tr><th>エネルギー</th><td>$\dfrac12mv^2+\dfrac12ky^2=$ 一定</td></tr>
+        <tr><th>振り子</th><td>$\theta''=-\dfrac gL\sin\theta\approx-\dfrac gL\theta$、$T=2\pi\sqrt{\dfrac Lg}$（小さい揺れ）</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-6.html">6.6複素数とオイラーの公式：$e$ の $i\theta$ 乗とは何？</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>複素数</th><td>$i^2=-1$。$a+bi$ を平面の点 $(a,\ b)$ で表す</td></tr>
+        <tr><th>かけ算</th><td>$i$ をかけると 90° 回転。長さはかけ算、角度は足し算</td></tr>
+        <tr><th>オイラーの公式</th><td>$e^{i\theta}=\cos\theta+i\sin\theta$（$z'=iz,\ z(0)=1$ の解・テイラー展開）。$e^{i\pi}+1=0$</td></tr>
+        <tr><th>加法定理</th><td>$e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$ の実部と虚部。$\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$</td></tr>
+        <tr><th>単振動</th><td>$y''=-\omega^2y$ に $e^{\lambda t}$ を入れると $\lambda=\pm i\omega$。実部と虚部が $\cos\omega t,\ \sin\omega t$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-7.html">6.7減衰振動：抵抗があると、揺れはどう消える？</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>運動方程式</th><td>$my''=-ky-\gamma y'$ → $y''+by'+cy=0$（$b=\dfrac\gamma m$、$c=\dfrac km$）</td></tr>
+        <tr><th>解き方</th><td>$y=e^{\lambda t}$ を代入して特性方程式 $\lambda^2+b\lambda+c=0$。重ね合わせで一般解</td></tr>
+        <tr><th>過減衰</th><td>$D&gt;0$：$y=Ae^{\lambda_1t}+Be^{\lambda_2t}$</td></tr>
+        <tr><th>臨界減衰</th><td>$D=0$：$y=(A+Bt)e^{\lambda t}$（$b=2\sqrt c$）</td></tr>
+        <tr><th>減衰振動</th><td>$D&lt;0$、$\lambda=-p\pm iq$：$y=e^{-pt}(A\cos qt+B\sin qt)$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-8.html">6.8強制振動と共振：外から揺らし続けると？</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>強制振動</th><td>$y''+\omega_0^2y=F\cos\omega t$。$\omega_0$ はばね自身、$\omega$ は外からのリズム</td></tr>
+        <tr><th>解き方</th><td>一般解＝特殊解＋$(A\cos\omega_0t+B\sin\omega_0t)$</td></tr>
+        <tr><th>特殊解</th><td>$y_p=K\cos\omega t$（ただし $K=\dfrac{F}{\omega_0^2-\omega^2}$）</td></tr>
+        <tr><th>共振</th><td>$\omega=\omega_0$ で $y_p=\dfrac{F}{2\omega_0}t\sin\omega_0t$。揺れ幅が時間に比例</td></tr>
+        <tr><th>共振曲線</th><td>抵抗があると揺れ幅 $\dfrac{F}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega)^2}}$。$\omega_0$ の近くで山</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-9.html">6.9連立微分方程式と相平面：2つの量が影響しあうと？</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>連立</th><td>$x'=f(x,y)$、$y'=g(x,y)$。相平面の点は矢印 $(f,\ g)$ に沿って流れる</td></tr>
+        <tr><th>ばね</th><td>$x'=v$、$v'=-\omega^2x$ は楕円。抵抗があると原点へのらせん</td></tr>
+        <tr><th>ウサギとキツネ</th><td>$x'=ax-bxy$、$y'=-cy+dxy$。平衡点 $\left(\dfrac cd,\ \dfrac ab\right)$ のまわりを回る</td></tr>
+        <tr><th>SIR</th><td>$R_0=\dfrac\beta\gamma$。$R_0S&gt;1$ の間は増え、$S=\dfrac1{R_0}$ でピーク</td></tr>
+        <tr><th>解き方</th><td>多くは式で解けないので、数値解法（6.10節）で計算する</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+    <section class="sec keys-ch">
+      <h2 class="h-sub"><a href="6-10.html">6.10数値解法：公式で解けない方程式は？</a></h2>
+      <div class="key summary"><div class="key-ttl">覚える｜この節のまとめ</div>
+      <div class="table-wrap"><table class="key-table"><tbody>
+        <tr><th>傾きの場</th><td>$y'=f(t,y)$ の各点に傾き $f$ の線。解の曲線は線に沿って流れる</td></tr>
+        <tr><th>オイラー法</th><td>$y_{n+1}=y_n+hf(t_n,y_n)$。誤差は $h$ に比例</td></tr>
+        <tr><th>よりよい方法</th><td>ホイン法（$h^2$）、ルンゲ＝クッタ法（$h^4$）。傾きを平均する</td></tr>
+        <tr><th>ゲームの物理</th><td>半陰的オイラー法：$v\leftarrow v+ah$ のあと $x\leftarrow x+vh$</td></tr>
+      </tbody></table></div>
+    </div>
+    </section>
+</main>
+</div>
+
+<footer class="site-footer">解析学 2026 ／ 第6章 微分方程式 ／ 覚えることのまとめ（tools/build.py で自動生成）</footer>
+
+<script src="../assets/common.js?v=202612161000"></script>
+</body>
+</html>
